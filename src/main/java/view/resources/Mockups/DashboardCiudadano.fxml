@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" >
+   <children>
+      <ImageView fitHeight="460.0" fitWidth="606.0" layoutX="-4.0" layoutY="-7.0">
+         <image>
+            <Image url="@../Imágenes/fondo.png" />
+         </image>
+      </ImageView>
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#596b4e99" height="408.0" layoutX="-1.0" layoutY="-3.0" stroke="TRANSPARENT" strokeType="INSIDE" width="44.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#596b4e" height="44.0" layoutX="-2.0" stroke="TRANSPARENT" strokeType="INSIDE" width="606.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#0e4d001a" height="332.0" layoutX="53.0" layoutY="64.0" stroke="TRANSPARENT" strokeType="INSIDE" style="-fx-arc-height: 35;" width="250.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#0e4d001c" height="127.0" layoutX="366.0" layoutY="218.0" stroke="BLACK" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeType="OUTSIDE" width="176.0" />
+      <Label layoutX="378.0" layoutY="87.0" prefHeight="18.0" prefWidth="133.0" text="Riesgo de incendio" />
+      <Label layoutX="382.0" layoutY="229.0" prefHeight="18.0" prefWidth="94.0" text="Alertas activas" />
+      <TextField accessibleText="jsjsjjs" floatText="Ciudadano 1" layoutX="429.0" layoutY="1.0" prefHeight="37.0" prefWidth="114.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#0e4d001c" height="16.0" layoutX="375.0" layoutY="88.0" stroke="TRANSPARENT" strokeType="INSIDE" width="138.0" />
+      <Circle fill="DODGERBLUE" layoutX="399.0" layoutY="151.0" radius="21.0" stroke="BLACK" strokeType="INSIDE" />
+      <Circle fill="DODGERBLUE" layoutX="454.0" layoutY="151.0" radius="21.0" stroke="BLACK" strokeType="INSIDE" />
+      <Circle fill="DODGERBLUE" layoutX="511.0" layoutY="151.0" radius="21.0" stroke="BLACK" strokeType="INSIDE" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#0e4d001c" height="127.0" layoutX="366.0" layoutY="76.0" stroke="BLACK" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeType="OUTSIDE" width="176.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#0e4d001c" height="16.0" layoutX="376.0" layoutY="230.0" stroke="TRANSPARENT" strokeType="INSIDE" width="138.0" />
+      <Label layoutX="107.0" layoutY="74.0" prefHeight="27.0" prefWidth="133.0" text="Condiciones actuales" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#0e4d001c" height="127.0" layoutX="90.0" layoutY="118.0" stroke="BLACK" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeType="OUTSIDE" width="176.0" />
+      <Text layoutX="137.0" layoutY="234.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Temperatura" wrappingWidth="100.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#0e4d001c" height="127.0" layoutX="90.0" layoutY="258.0" stroke="BLACK" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeType="OUTSIDE" width="176.0" />
+      <Text layoutX="117.0" layoutY="374.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Humedad de suelo" wrappingWidth="122.66668701171875" />
+      <Label layoutX="33.0" layoutY="1.0" text="FOREST SHIELD">
+         <font>
+            <Font name="Academy Engraved LET Plain:1.0" size="27.0" />
+         </font>
+      </Label>
+      <ImageView fitHeight="69.0" fitWidth="76.0" layoutX="525.0" layoutY="331.0" opacity="0.62" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../Imágenes/logo.png" />
+         </image>
+      </ImageView>
+      <Label layoutX="454.0" layoutY="15.0" prefHeight="18.0" prefWidth="106.0" style="-fx-font-weight: bold;" text="Ciudadano 1 ">
+         <font>
+            <Font size="15.0" />
+         </font>
+      </Label>
+      <ImageView fitHeight="27.0" fitWidth="44.0" layoutX="552.0" layoutY="9.0">
+         <image>
+            <Image url="@../Imágenes/user.png" />
+         </image>
+      </ImageView>
+   </children>
+</Pane>

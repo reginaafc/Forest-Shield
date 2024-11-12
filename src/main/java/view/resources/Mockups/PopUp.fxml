@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Text?>
+
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" >
+   <children>
+      <ImageView fitHeight="467.0" fitWidth="611.0" layoutX="-2.0" layoutY="-10.0">
+         <image>
+            <Image url="@../Imágenes/fondo.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="67.0" fitWidth="71.0" layoutX="529.0" layoutY="330.0">
+         <image>
+            <Image url="@../Imágenes/logo.png" />
+         </image>
+      </ImageView>
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="201.0" layoutX="180.0" layoutY="93.0" opacity="0.7" stroke="WHITE" strokeType="INSIDE" width="241.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#a81313ea" height="67.0" layoutX="180.0" layoutY="45.0" stroke="WHITE" strokeMiterLimit="0.0" strokeType="INSIDE" strokeWidth="0.0" width="241.0" />
+      <ImageView fitHeight="60.0" fitWidth="62.0" layoutX="270.0" layoutY="49.0">
+         <image>
+            <Image url="@../Imágenes/alertaAmarilla.png" />
+         </image>
+      </ImageView>
+      <Text fill="#a91111" layoutX="225.0" layoutY="167.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 40;" text="¡Peligro!" wrappingWidth="149.98313331604004" />
+      <Text layoutX="237.0" layoutY="197.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Incendio en tu zona, tomar precauciones." wrappingWidth="126.81643676757812" />
+      <Label layoutX="247.0" layoutY="253.0" prefHeight="27.0" prefWidth="108.0" style="-fx-background-color: #A91111;" />
+      <Text fill="WHITE" layoutX="272.0" layoutY="271.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Enterad@" />
+   </children>
+</Pane>
