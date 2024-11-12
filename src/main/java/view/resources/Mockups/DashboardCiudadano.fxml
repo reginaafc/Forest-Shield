@@ -22,7 +22,6 @@
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#0e4d001c" height="127.0" layoutX="366.0" layoutY="218.0" stroke="BLACK" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeType="OUTSIDE" width="176.0" />
       <Label layoutX="378.0" layoutY="87.0" prefHeight="18.0" prefWidth="133.0" text="Riesgo de incendio" />
       <Label layoutX="382.0" layoutY="229.0" prefHeight="18.0" prefWidth="94.0" text="Alertas activas" />
-      <TextField accessibleText="jsjsjjs" floatText="Ciudadano 1" layoutX="429.0" layoutY="1.0" prefHeight="37.0" prefWidth="114.0" />
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#0e4d001c" height="16.0" layoutX="375.0" layoutY="88.0" stroke="TRANSPARENT" strokeType="INSIDE" width="138.0" />
       <Circle fill="DODGERBLUE" layoutX="399.0" layoutY="151.0" radius="21.0" stroke="BLACK" strokeType="INSIDE" />
       <Circle fill="DODGERBLUE" layoutX="454.0" layoutY="151.0" radius="21.0" stroke="BLACK" strokeType="INSIDE" />

@@ -19,12 +19,6 @@
             <Image url="@../Imágenes/fondo.png" />
          </image>
       </ImageView>
-      <ExpansionPanel.ExpandedPanel layoutY="44.0" opacity="0.58" prefHeight="358.0" prefWidth="38.0" style="-fx-background-color: #596b4e;">
-         <opaqueInsets>
-            <Insets />
-         </opaqueInsets>
-      </ExpansionPanel.ExpandedPanel>
-      <ExpansionPanel.ExpandedPanel layoutY="-5.0" prefHeight="55.0" prefWidth="600.0" style="-fx-background-color: #596b4e;" />
       <Pane layoutY="190.0" prefHeight="212.0" prefWidth="38.0">
          <children>
             <ImageView fitHeight="35.0" fitWidth="32.0" layoutX="3.0" layoutY="121.0">
@@ -39,16 +33,6 @@
             </ImageView>
          </children>
       </Pane>
-      <ExpansionPanel.ExpandedPanel layoutX="108.0" layoutY="83.0" opacity="0.6" prefHeight="276.0" prefWidth="184.0" style="-fx-background-color: white;">
-         <opaqueInsets>
-            <Insets />
-         </opaqueInsets>
-      </ExpansionPanel.ExpandedPanel>
-      <ExpansionPanel.ExpandedPanel layoutX="350.0" layoutY="83.0" opacity="0.6" prefHeight="276.0" prefWidth="209.0" style="-fx-background-color: white;">
-         <opaqueInsets>
-            <Insets />
-         </opaqueInsets>
-      </ExpansionPanel.ExpandedPanel>
       <ImageView fitHeight="69.0" fitWidth="76.0" layoutX="526.0" layoutY="329.0" opacity="0.62" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../Imágenes/logo.png" />
