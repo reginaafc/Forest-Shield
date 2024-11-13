@@ -11,19 +11,19 @@
    <children>
       <ImageView fitHeight="467.0" fitWidth="611.0" layoutX="-2.0" layoutY="-10.0">
          <image>
-            <Image url="@../Imágenes/fondo.png" />
+            <Image url="@../Images/fondo.png" />
          </image>
       </ImageView>
       <ImageView fitHeight="67.0" fitWidth="71.0" layoutX="529.0" layoutY="330.0">
          <image>
-            <Image url="@../Imágenes/logo.png" />
+            <Image url="@../Images/logo.png" />
          </image>
       </ImageView>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="201.0" layoutX="180.0" layoutY="93.0" opacity="0.7" stroke="WHITE" strokeType="INSIDE" width="241.0" />
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#a81313ea" height="67.0" layoutX="180.0" layoutY="45.0" stroke="WHITE" strokeMiterLimit="0.0" strokeType="INSIDE" strokeWidth="0.0" width="241.0" />
       <ImageView fitHeight="60.0" fitWidth="62.0" layoutX="270.0" layoutY="49.0">
          <image>
-            <Image url="@../Imágenes/alertaAmarilla.png" />
+            <Image url="@../Images/alertaAmarilla.png" />
          </image>
       </ImageView>
       <Text fill="#a91111" layoutX="225.0" layoutY="167.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 40;" text="¡Peligro!" wrappingWidth="149.98313331604004" />

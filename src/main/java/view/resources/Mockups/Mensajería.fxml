@@ -12,12 +12,12 @@
    <children>
       <ImageView fitHeight="458.0" fitWidth="607.0" layoutY="-6.0">
          <image>
-            <Image url="@../Imágenes/fondo.png" />
+            <Image url="@../Images/fondo.png" />
          </image>
       </ImageView>
       <ImageView fitHeight="67.0" fitWidth="71.0" layoutX="529.0" layoutY="330.0">
          <image>
-            <Image url="@../Imágenes/logo.png" />
+            <Image url="@../Images/logo.png" />
          </image>
       </ImageView>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="326.0" layoutX="265.0" layoutY="37.0" opacity="0.7" stroke="WHITE" strokeType="INSIDE" width="313.0" />
@@ -30,39 +30,39 @@
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#596b4e91" height="45.0" layoutX="265.0" layoutY="36.0" stroke="WHITE" strokeMiterLimit="0.0" strokeType="INSIDE" strokeWidth="0.0" width="313.0" />
       <ImageView fitHeight="25.0" fitWidth="37.0" layoutX="40.0" layoutY="93.0">
          <image>
-            <Image url="@../Imágenes/user.png" />
+            <Image url="@../Images/user.png" />
          </image>
       </ImageView>
       <Text layoutX="322.0" layoutY="64.0" strokeType="OUTSIDE" strokeWidth="0.0" text="GUARDIA FORESTAL 1" wrappingWidth="211.99999451637268" />
       <Label layoutX="278.0" layoutY="318.0" prefHeight="25.0" prefWidth="289.0" style="-fx-background-color: #D9D9D9;" />
       <ImageView fitHeight="25.0" fitWidth="24.0" layoutX="14.0" layoutY="14.0">
          <image>
-            <Image url="@../Imágenes/back.png" />
+            <Image url="@../Images/back.png" />
          </image>
       </ImageView>
       <ImageView fitHeight="16.0" fitWidth="15.0" layoutX="550.0" layoutY="323.0">
          <image>
-            <Image url="@../Imágenes/enviar.png" />
+            <Image url="@../Images/enviar.png" />
          </image>
       </ImageView>
       <ImageView fitHeight="25.0" fitWidth="37.0" layoutX="40.0" layoutY="137.0">
          <image>
-            <Image url="@../Imágenes/user.png" />
+            <Image url="@../Images/user.png" />
          </image>
       </ImageView>
       <ImageView fitHeight="25.0" fitWidth="37.0" layoutX="40.0" layoutY="181.0">
          <image>
-            <Image url="@../Imágenes/user.png" />
+            <Image url="@../Images/user.png" />
          </image>
       </ImageView>
       <ImageView fitHeight="25.0" fitWidth="37.0" layoutX="40.0" layoutY="225.0">
          <image>
-            <Image url="@../Imágenes/user.png" />
+            <Image url="@../Images/user.png" />
          </image>
       </ImageView>
       <ImageView fitHeight="31.0" fitWidth="43.0" layoutX="276.0" layoutY="43.0">
          <image>
-            <Image url="@../Imágenes/user.png" />
+            <Image url="@../Images/user.png" />
          </image>
       </ImageView>
    </children>
