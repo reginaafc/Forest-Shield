@@ -35,4 +35,9 @@ public class DasboardGuardiaController {
     public void actualizarDatos() {
         // Método a implementar
     }
+
+    public void cargarHistorialSensores() {
+        // Lógica para cargar datos históricos en las gráficas.
+    }
+
 }

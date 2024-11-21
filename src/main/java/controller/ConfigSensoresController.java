@@ -29,4 +29,9 @@ public class ConfigSensoresController {
     private void handleAceptar() {
         // Método a implementar
     }
+
+    private void guardarUmbrales() {
+        // Lógica para almacenar los nuevos valores de umbrales.
+    }
+
 }

@@ -31,4 +31,9 @@ public class DashboardAdminController {
     public void manejarSeleccionSensores() {
         // Método a implementar
     }
+
+    public void cargarHistorialCambios() {
+        // Lógica para obtener y mostrar el historial de cambios.
+    }
+
 }

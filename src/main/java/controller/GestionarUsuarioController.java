@@ -30,4 +30,15 @@ public class GestionarUsuarioController {
     private void handleCrearUsuario() {
         // Método a implementar
     }
+
+    @FXML
+    private void handleEditarUsuario() {
+        // Implementar la lógica para editar un usuario seleccionado.
+    }
+
+    @FXML
+    private void handleEliminarUsuario() {
+        // Implementar la lógica para eliminar un usuario seleccionado.
+    }
+
 }
