@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
@@ -11,7 +10,8 @@
 <?import javafx.scene.paint.Color?>
 <?import javafx.scene.text.Font?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" >
+<Pane fx:controller = "controller.LoginController" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0"
+      prefWidth="600.0" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
    <children>
       <ImageView fitHeight="619.0" fitWidth="613.0" layoutX="-7.0" layoutY="-142.0" pickOnBounds="true" preserveRatio="true">
          <image>
@@ -35,12 +35,12 @@
                   <Font name="System Bold" size="13.0" />
                </font>
             </Label>
-            <Button layoutX="14.0" layoutY="219.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="173.0" style="-fx-background-color: 0; -fx-background-radius: 30; -fx-font-size: 10; -fx-text-fill: #000000;" text="¿No tiene cuenta? Registrarse.">
+            <Button layoutX="14.0" layoutY="219.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="173.0" style="-fx-background-color: 0; -fx-background-radius: 30; -fx-font-size: 10; -fx-text-fill: #000000;" text="¿No tiene cuenta? Registrarse." onAction="#redireccionar">
                <font>
                   <Font size="10.0" />
                </font>
             </Button>
-            <Button blendMode="SRC_ATOP" layoutX="27.0" layoutY="182.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="147.0" style="-fx-background-color: D9D9D9; -fx-background-radius: 30; -fx-font-size: 12; -fx-text-fill: #000000;" text="INICIAR SESIÓN" textAlignment="CENTER">
+            <Button blendMode="SRC_ATOP" layoutX="27.0" layoutY="182.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="147.0" style="-fx-background-color: D9D9D9; -fx-background-radius: 30; -fx-font-size: 12; -fx-text-fill: #000000;" text="INICIAR SESIÓN" textAlignment="CENTER" onAction="#iniciarSesion">
                <effect>
                   <DropShadow />
                </effect>
@@ -48,7 +48,7 @@
                   <Font name="System Bold" size="10.0" />
                </font>
             </Button>
-            <TextField layoutX="19.0" layoutY="121.0" opacity="0.4" prefHeight="31.0" prefWidth="164.0" style="-fx-background-color: D9D9D9; -fx-background-radius: 30; -fx-border-radius: 30; -fx-font-size: 13;" text="Contraseña">
+            <TextField fx:id="txtPassword" layoutX="19.0" layoutY="121.0" opacity="0.4" prefHeight="31.0" prefWidth="164.0" style="-fx-background-color: D9D9D9; -fx-background-radius: 30; -fx-border-radius: 30; -fx-font-size: 13; -fx-prompt-text-fill: #333333; " promptText="Contraseña">
                <effect>
                   <InnerShadow>
                      <color>
@@ -60,7 +60,7 @@
                   <Font size="10.0" />
                </font>
             </TextField>
-            <TextField layoutX="18.0" layoutY="74.0" opacity="0.4" prefHeight="31.0" prefWidth="164.0" style="-fx-background-color: D9D9D9; -fx-background-radius: 30; -fx-border-radius: 30; -fx-font-size: 13;" text="Email">
+            <TextField fx:id="txtEmail" layoutX="18.0" layoutY="74.0" opacity="0.4" prefHeight="31.0" prefWidth="164.0" style="-fx-background-color: D9D9D9; -fx-background-radius: 30; -fx-border-radius: 30; -fx-font-size: 13; -fx-prompt-text-fill: #333333; " promptText="Email">
                <effect>
                   <InnerShadow>
                      <color>
