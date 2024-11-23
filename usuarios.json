@@ -1,1 +1,20 @@
-[{"password":"Contraseña","tipo":"Administrador","nombre":"Nombre","email":"Email"},{"password":"Contraseña","tipo":"Ciudadano","nombre":"Nombre","email":"Email"}]
+[
+    {
+        "tipo": "Administrador",
+        "password": "1",
+        "nombre": "1",
+        "email": "1"
+    },
+    {
+        "tipo": "Ciudadano",
+        "password": "2",
+        "nombre": "2",
+        "email": "2"
+    },
+    {
+        "tipo": "Administrador",
+        "password": "q",
+        "nombre": "q",
+        "email": "q"
+    }
+]
