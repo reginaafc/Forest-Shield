@@ -4,8 +4,15 @@ import javafx.fxml.FXML;
 import javafx.scene.control.MenuButton;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Button;
+import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
+import javafx.stage.Stage;
+
+import java.io.IOException;
 
 public class GestionarUsuarioController {
+    @FXML
+    private ImageView imvwDatosUsuario;
 
     @FXML
     private MenuButton menuTipoUsuario;
@@ -39,6 +46,45 @@ public class GestionarUsuarioController {
     @FXML
     private void handleEliminarUsuario() {
         // Implementar la lógica para eliminar un usuario seleccionado.
+    }
+
+
+    // Navegción entre pantallas
+    public void navegar(MouseEvent event) {
+        ImageView selectedImageView = (ImageView) event.getSource();
+        PantallasController pc = new PantallasController();
+
+        // Obtener el ID del ImageView seleccionado
+        String selectedImageId = selectedImageView.getId();
+        System.out.println(selectedImageId);
+        String path = "";
+
+        switch (selectedImageId) {
+            case "imvwDashboardPrivilegiado":
+                path = "/Mockups/DashboardPrivilegiadoAdmin.fxml";
+                break;
+            case "imvwMensajeria":
+                path = "/Mockups/Mensajeria.fxml";
+                break;
+            case "imvwDashboard":
+                path = "/Mockups/DashboardAdmin.fxml";
+                break;
+            case "imvwDatosUsuario":
+                path = "/Mockups/DatosUsuario.fxml";
+                break;
+            case "imvwGestionarUsuario":
+                path = "/Mockups/GestionarUsuario.fxml";
+                break;
+        }
+
+        try {
+            Stage stage = (Stage)this.imvwDatosUsuario.getScene().getWindow();
+            pc.navegar(path, stage);
+        } catch (IOException var3) {
+            IOException e = var3;
+            System.err.println("Error al redireccionar: " + e.getMessage());
+        }
+
     }
 
 }

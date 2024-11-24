@@ -1,6 +1,7 @@
 package controller;
 
 import javafx.scene.control.ChoiceBox;
+import model.Usuario;
 import org.json.JSONObject;
 import org.json.JSONArray;
 import javafx.fxml.FXMLLoader;
@@ -24,7 +25,6 @@ public class LoginController {
     private TextField txtPassword;
     @javafx.fxml.FXML
     private TextField txtNombre;
-
 
     public void initialize() {
 
@@ -84,18 +84,17 @@ public class LoginController {
                     }
 
                     // Cambiar de pantalla
-                    try {
-                        FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlFile));
-                        Parent root = loader.load();
+                    try{
+                        PantallasController pc = new PantallasController();
                         Stage stage = (Stage) txtEmail.getScene().getWindow();
-                        Scene scene = new Scene(root);
-                        stage.setScene(scene);
-                        stage.show();
+                        pc.navegar(fxmlFile, stage);
                     } catch (IOException e) {
-                        System.err.println("Error al redirigir a la pantalla: " + e.getMessage());
+                        System.err.println("Error al redireccionar: " + e.getMessage());
                     }
 
-                    break;
+                    // Manejo de sesión
+                    Usuario ul = new Usuario(usuario.getString("nombre"), usuario.getString("tipo"), usuario.getString("email"), usuario.getString("password"));
+                    SesionController.setUsuarioLogueado(ul);
                 }
             }
 
@@ -109,26 +108,15 @@ public class LoginController {
     }
 
 
+    // Redireccionar
     public void redireccionar() {
-        try {
-            // Cargar el archivo FXML correspondiente
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Mockups/Registro.fxml"));
-            Parent root = loader.load(); // Cargar el contenido FXML en la escena
-
-            // Obtener el stage (ventana) actual
+        try{
+            PantallasController pc = new PantallasController();
             Stage stage = (Stage) txtEmail.getScene().getWindow();
-
-            // Crear una nueva escena con el contenido FXML cargado
-            Scene scene = new Scene(root);
-
-            // Establecer la nueva escena en el stage
-            stage.setScene(scene);
-            stage.show(); // Mostrar la nueva escena
-
+            pc.navegar("/Mockups/Registro.fxml", stage);
         } catch (IOException e) {
-            System.err.println("Error al redirigir a la pantalla: " + e.getMessage());
+            System.err.println("Error al redireccionar: " + e.getMessage());
         }
-
     }
 
 

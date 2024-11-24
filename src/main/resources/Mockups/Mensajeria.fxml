@@ -8,7 +8,7 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Text?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" >
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.MensajeriaController">
    <children>
       <ImageView fitHeight="458.0" fitWidth="607.0" layoutY="-6.0">
          <image>
@@ -35,7 +35,7 @@
       </ImageView>
       <Text layoutX="322.0" layoutY="64.0" strokeType="OUTSIDE" strokeWidth="0.0" text="GUARDIA FORESTAL 1" wrappingWidth="211.99999451637268" />
       <Label layoutX="278.0" layoutY="318.0" prefHeight="25.0" prefWidth="289.0" style="-fx-background-color: #D9D9D9;" />
-      <ImageView fitHeight="25.0" fitWidth="24.0" layoutX="14.0" layoutY="14.0">
+      <ImageView fx:id="imvwBack" fitHeight="25.0" fitWidth="24.0" layoutX="14.0" layoutY="14.0" onMouseClicked="#navegar">
          <image>
             <Image url="@../Images/back.png" />
          </image>

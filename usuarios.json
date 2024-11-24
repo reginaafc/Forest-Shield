@@ -6,15 +6,15 @@
         "email": "1"
     },
     {
-        "tipo": "Ciudadano",
+        "tipo": "Guardia Forestal",
         "password": "2",
         "nombre": "2",
         "email": "2"
     },
     {
-        "tipo": "Administrador",
-        "password": "q",
-        "nombre": "q",
-        "email": "q"
+        "tipo": "Ciudadano",
+        "password": "3",
+        "nombre": "3",
+        "email": "3"
     }
 ]

@@ -8,10 +8,8 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.io.FileWriter;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.stage.Stage;
+
 
 public class RegisterController {
     // Declaración de variables de instancia
@@ -32,6 +30,7 @@ public class RegisterController {
     // Registrar usuario
     public void registrarUsuario() {
         boolean valido = true;
+        PantallasController pc = new PantallasController();
 
         // Verificar que todos los campos estén llenos
         if (txtNombre.getText().isEmpty() || txtEmail.getText().isEmpty() || txtPassword.getText().isEmpty() || tipoUsuario.getValue() == null) {
@@ -80,34 +79,13 @@ public class RegisterController {
                 try (FileWriter file = new FileWriter("usuarios.json")) {
                     file.write(usuariosArray.toString(4)); // Sangría para que se escriba formateado
                     System.out.println("Usuario registrado con éxito.");
-                    redireccionar();
+                    Stage stage = (Stage) txtEmail.getScene().getWindow();
+                    pc.navegar("/Mockups/IniciarSesion.fxml", stage);
                 }
             } catch (IOException e) {
                 System.err.println("Error al guardar el usuario: " + e.getMessage());
             }
         }
-    }
-
-    public void redireccionar() {
-        try {
-            // Cargar el archivo FXML correspondiente
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Mockups/IniciarSesion.fxml"));
-            Parent root = loader.load(); // Cargar el contenido FXML en la escena
-
-            // Obtener el stage (ventana) actual
-            Stage stage = (Stage) txtEmail.getScene().getWindow();
-
-            // Crear una nueva escena con el contenido FXML cargado
-            Scene scene = new Scene(root);
-
-            // Establecer la nueva escena en el stage
-            stage.setScene(scene);
-            stage.show(); // Mostrar la nueva escena
-
-        } catch (IOException e) {
-            System.err.println("Error al redirigir a la pantalla: " + e.getMessage());
-        }
-
     }
 
 

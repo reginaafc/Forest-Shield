@@ -3,6 +3,9 @@ package controller;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
+import javafx.stage.Stage;
 
 public class ConfigSensoresController {
 
@@ -14,6 +17,9 @@ public class ConfigSensoresController {
 
     @FXML
     private Button btnAceptar;
+
+    @FXML
+    private ImageView imvwRegresar;
 
     /**
      * Inicializa el controlador.
@@ -32,6 +38,12 @@ public class ConfigSensoresController {
 
     private void guardarUmbrales() {
         // Lógica para almacenar los nuevos valores de umbrales.
+    }
+
+    public void navegar(MouseEvent event) {
+        PantallasController pc = new PantallasController();
+        Stage stage = (Stage)this.imvwRegresar.getScene().getWindow();
+        pc.regresar(stage);
     }
 
 }

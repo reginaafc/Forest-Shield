@@ -1,22 +1,17 @@
 package controller;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.TextField;
-import javafx.scene.control.SplitMenuButton;
+import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
+import javafx.stage.Stage;
+
+import java.io.IOException;
 
 public class DashboardAdminController {
 
     @FXML
-    private TextField txtSensores;
+    private ImageView imvwDatosUsuario;
 
-    @FXML
-    private TextField txtUltimosDatos;
-
-    @FXML
-    private SplitMenuButton menuSensoresDisponibles;
-
-    @FXML
-    private SplitMenuButton menuSensoresInactivos;
 
     /**
      * Inicializa el controlador.
@@ -35,5 +30,45 @@ public class DashboardAdminController {
     public void cargarHistorialCambios() {
         // Lógica para obtener y mostrar el historial de cambios.
     }
+
+    // Navegción entre pantallas
+    public void navegar(MouseEvent event) {
+        ImageView selectedImageView = (ImageView) event.getSource();
+        PantallasController pc = new PantallasController();
+
+        // Obtener el ID del ImageView seleccionado
+        String selectedImageId = selectedImageView.getId();
+        System.out.println(selectedImageId);
+        String path = "";
+
+        switch (selectedImageId) {
+            case "imvwDashboardPrivilegiado":
+                 path = "/Mockups/DashboardPrivilegiadoAdmin.fxml";
+                 break;
+            case "imvwMensajeria":
+                 path = "/Mockups/Mensajeria.fxml";
+                 break;
+            case "imvwDashboard":
+                  path = "/Mockups/DashboardAdmin.fxml";
+                  break;
+            case "imvwDatosUsuario":
+                  path = "/Mockups/DatosUsuario.fxml";
+                  break;
+            case "imvwGestionarUsuario":
+                path = "/Mockups/GestionarUsuario.fxml";
+                break;
+        }
+
+        try {
+            Stage stage = (Stage)this.imvwDatosUsuario.getScene().getWindow();
+            pc.navegar(path, stage);
+        } catch (IOException var3) {
+            IOException e = var3;
+            System.err.println("Error al redireccionar: " + e.getMessage());
+        }
+
+    }
+
+
 
 }

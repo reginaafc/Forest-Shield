@@ -1,14 +1,12 @@
 package model;
 
 public class Usuario {
-    private String id;
     private String nombre;
     private String rol; // ADMIN, GUARDIA, CIUDADANO
     private String email;
     private String password;
 
-    public Usuario(String id, String nombre, String rol, String email, String telefono, String password) {
-        this.id = id;
+    public Usuario(String nombre, String rol, String email, String password) {
         this.nombre = nombre;
         this.rol = rol;
         this.email = email;
@@ -16,12 +14,6 @@ public class Usuario {
     }
 
     // Getters y Setters
-    public String getId() {
-        return id;
-    }
-    public void setId(String id) {
-        this.id = id;
-    }
     public String getNombre() {
         return nombre;
     }
