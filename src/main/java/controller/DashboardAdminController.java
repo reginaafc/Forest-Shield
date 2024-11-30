@@ -5,6 +5,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 
+import java.awt.*;
 import java.io.IOException;
 
 public class DashboardAdminController {
@@ -12,12 +13,16 @@ public class DashboardAdminController {
     @FXML
     private ImageView imvwDatosUsuario;
 
+    @FXML
+    private Label lblDatosUsuario;
+
 
     /**
      * Inicializa el controlador.
      */
     public void initialize() {
-        // Método a implementar
+        System.out.println(SesionController.getUsuarioLogueado().getNombre());
+        //lblDatosUsuario.setText(SesionController.getUsuarioLogueado().getNombre()); // Mostrar el nombre del usuario logueado
     }
 
     /**

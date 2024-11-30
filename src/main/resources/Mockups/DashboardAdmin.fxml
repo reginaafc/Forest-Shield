@@ -43,7 +43,7 @@
             <Image url="@../Images/logo.png" />
          </image>
       </ImageView>
-      <Label layoutX="454.0" layoutY="15.0" prefHeight="18.0" prefWidth="106.0" style="-fx-font-weight: bold;" text="Administrador">
+      <Label layoutX="454.0" layoutY="15.0" prefHeight="18.0" prefWidth="106.0" style="-fx-font-weight: bold;" text="Administrador" >
          <font>
             <Font size="15.0" />
          </font>

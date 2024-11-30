@@ -54,12 +54,13 @@ public class LoginController {
                             break;
                     }
 
+                    // Guardar sesión
+                    SesionController.setUsuarioLogueado(u);
+
                     PantallasController pc = new PantallasController();
                     Stage stage = (Stage) txtEmail.getScene().getWindow();
                     pc.navegar(fxmlFile, stage);
 
-                    // Guardar sesión
-                    SesionController.setUsuarioLogueado(u);
                     break;
                 }
             }
