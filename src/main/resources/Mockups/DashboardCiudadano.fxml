@@ -1,15 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.shape.Circle?>
-<?import javafx.scene.shape.Rectangle?>
-<?import javafx.scene.text.Font?>
-<?import javafx.scene.text.Text?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
 
-<Pane fx:controller = "controller.DashboardCiudadanoController" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DashboardCiudadanoController">
    <children>
       <ImageView fitHeight="460.0" fitWidth="606.0" layoutX="-4.0" layoutY="-7.0">
          <image>
@@ -43,7 +40,7 @@
             <Image url="@../Images/logo.png" />
          </image>
       </ImageView>
-      <Label layoutX="454.0" layoutY="15.0" prefHeight="18.0" prefWidth="106.0" style="-fx-font-weight: bold;" text="Ciudadano 1 ">
+      <Label fx:id="lblDatosUsuario" alignment="CENTER_RIGHT" layoutX="450.0" layoutY="14.0" prefHeight="18.0" prefWidth="106.0" style="-fx-font-weight: bold;" text="Ciudadano 1 ">
          <font>
             <Font size="15.0" />
          </font>

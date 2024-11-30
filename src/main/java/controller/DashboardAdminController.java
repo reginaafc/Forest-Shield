@@ -16,13 +16,12 @@ public class DashboardAdminController {
     @FXML
     private Label lblDatosUsuario;
 
-
     /**
      * Inicializa el controlador.
      */
     public void initialize() {
-        System.out.println(SesionController.getUsuarioLogueado().getNombre());
-        //lblDatosUsuario.setText(SesionController.getUsuarioLogueado().getNombre()); // Mostrar el nombre del usuario logueado
+        //lblDatosUsuario.setText(SesionController.getUsuarioLogueado().getNombre()); // Cambiar por el nombre del usuario logueado
+
     }
 
     /**

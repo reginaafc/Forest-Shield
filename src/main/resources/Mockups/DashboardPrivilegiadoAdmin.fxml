@@ -6,7 +6,7 @@
 <?import javafx.scene.shape.*?>
 <?import javafx.scene.text.*?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DashboardPrivilegiadoAdminController">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DashboardPrivilegiadoAdminController">
    <children>
       <ImageView fitHeight="452.0" fitWidth="600.0">
          <image>
@@ -130,7 +130,7 @@
             <Font name="Academy Engraved LET Plain:1.0" size="27.0" />
          </font>
       </Label>
-      <Label layoutX="443.0" layoutY="15.0" prefHeight="18.0" prefWidth="117.0" style="-fx-font-weight: bold;" text="Administrador 1 ">
+      <Label fx:id="lblDatosUsuario" alignment="CENTER_RIGHT" layoutX="430.0" layoutY="14.0" prefHeight="18.0" prefWidth="117.0" style="-fx-font-weight: bold;" text="Administrador 1 ">
          <font>
             <Font size="15.0" />
          </font>

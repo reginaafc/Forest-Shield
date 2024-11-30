@@ -1,5 +1,6 @@
 package controller;
 import javafx.fxml.FXML;
+import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
@@ -10,6 +11,17 @@ import java.io.IOException;
 public class DashboardPrivilegiadoAdminController {
     @FXML
     private ImageView imvwDatosUsuario;
+
+    @FXML
+    private Label lblDatosUsuario;
+
+    /**
+     * Inicializa el controlador.
+     */
+    public void initialize() {
+        lblDatosUsuario.setText(SesionController.getUsuarioLogueado().getNombre()); // Cambiar por el nombre del usuario logueado
+
+    }
 
 
     // Navegción entre pantallas

@@ -30,11 +30,15 @@ public class DasboardGuardiaController {
     @FXML
     private Label lblAlertasActivas;
 
+    @FXML
+    private Label lblDatosUsuario;
+
     /**
      * Inicializa el controlador.
      */
     public void initialize() {
-        // Método a implementar
+        lblDatosUsuario.setText(SesionController.getUsuarioLogueado().getNombre()); // Cambiar por el nombre del usuario logueado
+
     }
 
     /**

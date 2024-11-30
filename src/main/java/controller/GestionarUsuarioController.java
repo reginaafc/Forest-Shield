@@ -1,6 +1,7 @@
 package controller;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Label;
 import javafx.scene.control.MenuButton;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Button;
@@ -23,11 +24,15 @@ public class GestionarUsuarioController {
     @FXML
     private Button btnCrear;
 
+    @FXML
+    private Label lblDatosUsuario;
+
     /**
      * Inicializa el controlador.
      */
     public void initialize() {
-        // Método a implementar
+        lblDatosUsuario.setText(SesionController.getUsuarioLogueado().getNombre()); // Cambiar por el nombre del usuario logueado
+
     }
 
     /**
