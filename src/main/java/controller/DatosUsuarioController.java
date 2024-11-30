@@ -36,4 +36,20 @@ public class DatosUsuarioController {
         Stage stage = (Stage)this.imvwBack.getScene().getWindow();
         pc.regresar(stage);
     }
+
+    public void cerrarSesion() {
+        // Cambiar de pantalla
+        PantallasController pc = new PantallasController();
+        try {
+            Stage stage = (Stage)this.imvwBack.getScene().getWindow();
+            pc.navegar("/Mockups/IniciarSesion.fxml", stage);
+        } catch (IOException var3) {
+            IOException e = var3;
+            System.err.println("Error al redireccionar: " + e.getMessage());
+        }
+
+        // Cerrar sesión
+        SesionController.cerrarSesion();
+
+    }
 }

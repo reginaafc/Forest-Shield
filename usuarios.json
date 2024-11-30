@@ -1,20 +1,20 @@
 [
-    {
-        "tipo": "Administrador",
-        "password": "1",
-        "nombre": "1",
-        "email": "1"
-    },
-    {
-        "tipo": "Guardia Forestal",
-        "password": "2",
-        "nombre": "2",
-        "email": "2"
-    },
-    {
-        "tipo": "Ciudadano",
-        "password": "3",
-        "nombre": "3",
-        "email": "3"
-    }
+  {
+    "nombre": "1",
+    "rol": "Administrador",
+    "email": "1",
+    "password": "1"
+  },
+  {
+    "nombre": "2",
+    "rol": "Guardia Forestal",
+    "email": "2",
+    "password": "2"
+  },
+  {
+    "nombre": "3",
+    "rol": "Ciudadano",
+    "email": "3",
+    "password": "3"
+  }
 ]

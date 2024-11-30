@@ -71,9 +71,14 @@
             </TextField>
          </children>
       </Pane>
-      <ImageView fx:id="imvwBack" fitHeight="31.0" fitWidth="29.0" layoutX="14.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true" onMouseClicked="#navegar">
+      <ImageView fx:id="imvwBack" fitHeight="31.0" fitWidth="29.0" layoutX="14.0" layoutY="14.0" onMouseClicked="#navegar" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../Images/back.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="imvwLogOut" fitHeight="17.0" fitWidth="21.0" layoutX="562.0" layoutY="20.0" onMouseClicked="#cerrarSesion" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../Images/logout.png" />
          </image>
       </ImageView>
    </children>

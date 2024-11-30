@@ -1,20 +1,11 @@
 package controller;
 
-import javafx.scene.control.ChoiceBox;
+
 import model.Usuario;
-import org.json.JSONObject;
-import org.json.JSONArray;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.stage.Stage;
-
 import javafx.scene.control.TextField;
-
-import java.io.BufferedReader;
-import java.io.FileReader;
+import java.util.List;
 import java.io.IOException;
-
 
 
 public class LoginController {
@@ -31,77 +22,51 @@ public class LoginController {
     }
 
     public void iniciarSesion() {
-        boolean valido = true;
+        try {
+            List<Usuario> usuarios = GSONController.leerArchivo("usuarios.json", Usuario.class);
 
-        // Verificar que los campos no estén vacíos
-        if (txtEmail.getText().isEmpty() || txtPassword.getText().isEmpty()) {
-            System.out.println("El email y la contraseña son obligatorios.");
-            valido = false;
-        }
+            // Validar credenciales
+            boolean valido = false;
+            String emailIngresado = txtEmail.getText().trim();
+            String passwordIngresada = txtPassword.getText().trim();
 
-        // Obtener los datos ingresados
-        String email = txtEmail.getText();
-        String password = txtPassword.getText();
-
-        // Leer archivo completo y parsear a JSON
-        try (BufferedReader reader = new BufferedReader(new FileReader("usuarios.json"))) {
-            StringBuilder jsonContent = new StringBuilder();
-            String linea;
-            while ((linea = reader.readLine()) != null) {
-                jsonContent.append(linea); // Concatenar todo el archivo en una sola cadena
-            }
-
-            // Convertir el contenido a un JSONArray
-            JSONArray usuariosArray = new JSONArray(jsonContent.toString());
-
-            // Verificar si las credenciales son correctas
-            for (int i = 0; i < usuariosArray.length(); i++) {
-                JSONObject usuario = usuariosArray.getJSONObject(i);
-
-                // Comparar credenciales
-                if (usuario.getString("email").equals(email) && usuario.getString("password").equals(password)) {
+            for (Usuario u : usuarios) {
+                // Verificar si el correo y la contraseña coinciden
+                if (u.getEmail().equalsIgnoreCase(emailIngresado) && u.getPassword().equals(passwordIngresada)) {
                     valido = true;
+                    System.out.println("Inicio de sesión exitoso. Tipo de usuario: " + u.getRol());
 
-                    // Mostrar información del usuario según su tipo
-                    String tipoUsuario = usuario.getString("tipo");
-                    System.out.println("Inicio de sesión exitoso. Tipo de usuario: " + tipoUsuario);
+                    // Redirigir según el tipo
+                    String fxmlFile;
 
-                    // Redirigir a diferentes vistas según el tipo de usuario
-                    String fxmlFile = "";
-                    switch (tipoUsuario) {
+                    switch (u.getRol()) {
                         case "Administrador":
                             fxmlFile = "/Mockups/DashboardAdmin.fxml";
-                            System.out.println("Redirigiendo a la vista de Administrador...");
                             break;
                         case "Ciudadano":
                             fxmlFile = "/Mockups/DashboardCiudadano.fxml";
-                            System.out.println("Redirigiendo a la vista de Ciudadano...");
                             break;
                         case "Guardia Forestal":
                             fxmlFile = "/Mockups/DashboardGuardia.fxml";
-                            System.out.println("Redirigiendo a la vista de Guardia Forestal...");
+                            break;
+                        default:
+                            fxmlFile = "";
                             break;
                     }
 
-                    // Cambiar de pantalla
-                    try{
-                        PantallasController pc = new PantallasController();
-                        Stage stage = (Stage) txtEmail.getScene().getWindow();
-                        pc.navegar(fxmlFile, stage);
-                    } catch (IOException e) {
-                        System.err.println("Error al redireccionar: " + e.getMessage());
-                    }
+                    PantallasController pc = new PantallasController();
+                    Stage stage = (Stage) txtEmail.getScene().getWindow();
+                    pc.navegar(fxmlFile, stage);
 
-                    // Manejo de sesión
-                    Usuario ul = new Usuario(usuario.getString("nombre"), usuario.getString("tipo"), usuario.getString("email"), usuario.getString("password"));
-                    SesionController.setUsuarioLogueado(ul);
+                    // Guardar sesión
+                    SesionController.setUsuarioLogueado(u);
+                    break;
                 }
             }
 
             if (!valido) {
                 System.out.println("Credenciales incorrectas. Verifica tu email y contraseña.");
             }
-
         } catch (IOException e) {
             System.err.println("Error al leer el archivo de usuarios: " + e.getMessage());
         }

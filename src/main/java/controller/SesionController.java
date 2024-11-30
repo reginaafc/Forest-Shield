@@ -14,4 +14,8 @@ public class SesionController {
         usuarioLogueado = usuario;
     }
 
+    public static void cerrarSesion() {
+        usuarioLogueado = null;
+    }
+
 }
