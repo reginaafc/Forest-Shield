@@ -40,7 +40,7 @@
             <Image url="@../Images/logo.png" />
          </image>
       </ImageView>
-      <Label alignment="CENTER_RIGHT" layoutX="450.0" layoutY="14.0" prefHeight="18.0" prefWidth="106.0" style="-fx-font-weight: bold;" text="xxxx">
+      <Label fx:id="lblDatosUsuario" alignment="CENTER_RIGHT" layoutX="427.0" layoutY="13.0" prefHeight="18.0" prefWidth="117.0" style="-fx-font-weight: bold;" text="Admin" textAlignment="RIGHT">
          <font>
             <Font size="15.0" />
          </font>
@@ -50,22 +50,22 @@
             <Image url="@../Images/user.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="imvwDashboard" fitHeight="35.0" fitWidth="32.0" layoutX="5.0" layoutY="360.0" onMouseClicked="#navegar">
+      <ImageView fx:id="imvwDashboard" fitHeight="35.0" fitWidth="32.0" layoutX="6.0" layoutY="357.0" onMouseClicked="#navegar">
          <image>
             <Image url="@../Images/home.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="imvwMensajeria" fitHeight="36.0" fitWidth="32.0" layoutX="5.0" layoutY="322.0" onMouseClicked="#navegar">
+      <ImageView fx:id="imvwMensajeria" fitHeight="36.0" fitWidth="32.0" layoutX="6.0" layoutY="319.0" onMouseClicked="#navegar">
          <image>
             <Image url="@../Images/mensaje.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="imvwDashboardPrivilegiado" fitHeight="35.0" fitWidth="32.0" layoutX="5.0" layoutY="281.0" onMouseClicked="#navegar">
+      <ImageView fx:id="imvwDashboardPrivilegiado" fitHeight="35.0" fitWidth="32.0" layoutX="6.0" layoutY="278.0" onMouseClicked="#navegar">
          <image>
             <Image url="@../Images/stats.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="imvwGestionarUsuario" fitHeight="35.0" fitWidth="32.0" layoutX="5.0" layoutY="240.0" onMouseClicked="#navegar">
+      <ImageView fx:id="imvwGestionarUsuario" fitHeight="35.0" fitWidth="32.0" layoutX="6.0" layoutY="237.0" onMouseClicked="#navegar">
          <image>
             <Image url="@../Images/add.png" />
          </image>
