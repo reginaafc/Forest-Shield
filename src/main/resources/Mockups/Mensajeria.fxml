@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.paint.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
+
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.MensajeriaController">
+   <children>
+      <!-- Fondo de la imagen -->
+      <ImageView fitHeight="458.0" fitWidth="607.0" layoutY="-6.0">
+         <image>
+            <Image url="@../Images/fondo.png" />
+         </image>
+      </ImageView>
+
+      <!-- Icono de logo -->
+      <ImageView fitHeight="67.0" fitWidth="71.0" layoutX="529.0" layoutY="330.0">
+         <image>
+            <Image url="@../Images/logo.png" />
+         </image>
+      </ImageView>
+
+      <!-- Primer rectángulo (izquierda) -->
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="326.0" layoutX="265.0" layoutY="37.0" opacity="0.7" stroke="WHITE" strokeType="INSIDE" width="313.0" />
+
+      <!-- Segundo rectángulo (derecha) -->
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="326.0" layoutX="32.0" layoutY="37.0" opacity="0.7" stroke="WHITE" strokeType="INSIDE" width="212.0">
+         
+      </Rectangle>
+
+      <!-- Elementos dentro del segundo rectángulo (derecha) -->
+      <!-- Aquí puedes poner cualquier otro componente que estaba en el segundo rectángulo, como botones, textos, imágenes, etc. -->
+      <ImageView fx:id="imvwBack" fitHeight="25.0" fitWidth="24.0" layoutX="14.0" layoutY="14.0" onMouseClicked="#navegar">
+         <image>
+            <Image url="@../Images/back.png" />
+         </image>
+      </ImageView>
+
+      <!-- ScrollPane para los botones -->
+      <ScrollPane hbarPolicy="NEVER" layoutX="32.0" layoutY="81.0" prefHeight="282.0" prefWidth="212.0" vbarPolicy="AS_NEEDED">
+         <content>
+            <VBox fx:id="vBox" spacing="10" />
+         </content>
+      </ScrollPane>
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#596b4e91" height="45.0" layoutX="265.0" layoutY="37.0" stroke="WHITE" strokeMiterLimit="0.0" strokeType="INSIDE" strokeWidth="0.0" width="313.0" />
+      <Text fx:id="nombreChat" layoutX="323.0" layoutY="63.0" strokeType="OUTSIDE" strokeWidth="0.0" text=" " wrappingWidth="211.99999451637268">
+         <font>
+            <Font name="American Typewriter" size="13.0" />
+         </font>
+      </Text>
+      <Label layoutX="278.0" layoutY="319.0" prefHeight="25.0" prefWidth="289.0" style="-fx-background-color: #ffffff; -fx-background-radius: 30;" textFill="#e1e1e1">
+         <effect>
+            <InnerShadow>
+               <color>
+                  <Color opacity="0.1606118530035019" />
+               </color>
+            </InnerShadow>
+         </effect>
+      </Label>
+      <ImageView fitHeight="16.0" fitWidth="15.0" layoutX="542.0" layoutY="323.0">
+         <image>
+            <Image url="@../Images/enviar.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="25.0" fitWidth="39.0" layoutX="276.0" layoutY="46.0">
+         <image>
+            <Image url="@../Images/user.png" />
+         </image>
+      </ImageView>
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#596b4e91" height="45.0" layoutX="32.0" layoutY="37.0" stroke="WHITE" strokeMiterLimit="0.0" strokeType="INSIDE" strokeWidth="0.0" width="212.0" />
+
+   </children>
+</Pane>
