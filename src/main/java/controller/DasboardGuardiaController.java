@@ -1,0 +1,218 @@
+package controller;
+
+
+import javafx.fxml.FXML;
+import javafx.scene.chart.BarChart;
+import javafx.scene.chart.StackedBarChart;
+import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
+import javafx.stage.Stage;
+import java.io.IOException;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.scene.chart.CategoryAxis;
+import javafx.scene.chart.NumberAxis;
+import javafx.scene.chart.XYChart;
+
+public class DasboardGuardiaController {
+    @FXML
+    private BarChart<String, Number> barChartTemperatura;
+    @FXML
+    private StackedBarChart<String, Number> stackedBarChart;  // Referencia al gráfico
+    @FXML
+    private CategoryAxis xAxis;  // Eje X
+    @FXML
+    private NumberAxis yAxis;    // Eje Y
+    @FXML
+    private Label lblUltimaTemperatura;
+    @FXML
+    private ImageView imvwDatosUsuario;
+
+    @FXML
+    private Label lblCondicionesActuales;
+
+    @FXML
+    private Label lblRiesgoIncendio;
+
+    @FXML
+    private Label lblAlertasActivas;
+
+    @FXML
+    private Label lblDatosUsuario;
+
+    @FXML
+    private Label lblUltimaHumedad;
+
+
+    /**
+     * Inicializa el controlador.
+     */
+    public void initialize() {
+        lblDatosUsuario.setText(SesionController.getUsuarioLogueado().getNombre()); // Cambiar por el nombre del usuario logueado
+        // Obtener instancia de DatosManager
+        DatosSensoresController datosManager = DatosSensoresController.getInstance();
+        // Imprimir las temperaturas
+        System.out.println("Temperaturas:");
+        for (int temperatura : datosManager.getTemperaturas()) {
+            System.out.println(temperatura);
+        }
+
+        // Imprimir las humedades
+        System.out.println("Humedades:");
+        for (int humedad : datosManager.getHumedades()) {
+            System.out.println(humedad);
+        }
+        mostrarUltimaTemperatura();
+        mostrarUltimaHumedad();
+        mostrarGraficoDeHumedades();
+        mostrarGraficoDeTemperaturas();
+    }
+
+
+
+    // Método para mostrar la última temperatura en el Label
+    public void mostrarUltimaTemperatura() {
+        DatosSensoresController datosManager = DatosSensoresController.getInstance();
+
+        // Obtener la última temperatura usando el método obtenerUltimaTemperatura
+        Integer ultimaTemperatura = datosManager.obtenerUltimaTemperatura();
+
+        if (ultimaTemperatura != null) {
+            // Actualizar el texto del Label con el símbolo º
+            lblUltimaTemperatura.setText(ultimaTemperatura + "º");
+            System.out.println("La última temperatura es: " + ultimaTemperatura + "º"); // Agregar el símbolo º
+        } else {
+            lblUltimaTemperatura.setText("No hay datos de temperatura disponibles.");
+        }
+    }
+
+
+
+
+    public void mostrarUltimaHumedad() {
+        DatosSensoresController datosManager = DatosSensoresController.getInstance();
+
+        // Obtener la última humedad usando el método obtenerUltimaHumedad
+        Integer ultimaHumedad = datosManager.obtenerUltimaHumedad();
+
+        if (ultimaHumedad != null) {
+            // Actualizar el texto del Label con la última humedad
+            lblUltimaHumedad.setText(ultimaHumedad + "%"); // Agregar el símbolo %
+            System.out.println("La última humedad es: " + ultimaHumedad + "%"); // Imprimir la humedad en consola
+        } else {
+            lblUltimaHumedad.setText("No hay datos de humedad disponibles.");
+        }
+    }
+
+    private void mostrarGraficoDeHumedades() {
+        // Obtener instancia de DatosSensoresController
+        DatosSensoresController datosManager = DatosSensoresController.getInstance();
+
+        // Crear una lista observable para las series del gráfico
+        ObservableList<XYChart.Series<String, Number>> seriesList = FXCollections.observableArrayList();
+
+        // Crear la serie de humedad
+        XYChart.Series<String, Number> humedadSeries = new XYChart.Series<>();
+        humedadSeries.setName("Humedad");
+
+        // Cargar los datos de humedad en la serie
+        for (int i = 0; i < datosManager.getHumedades().size(); i++) {
+            String fecha = "Día " + (i + 1);  // Puede cambiarse según el formato que desees
+            int humedad = datosManager.getHumedades().get(i);
+
+            humedadSeries.getData().add(new XYChart.Data<>(fecha, humedad));
+        }
+
+        // Agregar la serie a la lista de series
+        seriesList.add(humedadSeries);
+
+        // Asignar las series al gráfico
+        stackedBarChart.setData(seriesList);
+    }
+
+
+
+    private void mostrarGraficoDeTemperaturas() {
+        // Obtener instancia de DatosSensoresController
+        DatosSensoresController datosManager = DatosSensoresController.getInstance();
+
+        // Crear una lista observable para las series del gráfico
+        ObservableList<XYChart.Series<String, Number>> seriesList = FXCollections.observableArrayList();
+
+        // Crear la serie de temperatura
+        XYChart.Series<String, Number> temperaturaSeries = new XYChart.Series<>();
+        temperaturaSeries.setName("Temperatura");
+
+        // Cargar los datos de temperatura en la serie
+        for (int i = 0; i < datosManager.getTemperaturas().size(); i++) {
+            String fecha = "Día " + (i + 1);  // Etiqueta para el eje X
+            int temperatura = datosManager.getTemperaturas().get(i);
+
+            temperaturaSeries.getData().add(new XYChart.Data<>(fecha, temperatura));
+        }
+
+        // Agregar la serie a la lista de series
+        seriesList.add(temperaturaSeries);
+
+        // Asignar las series al gráfico
+        barChartTemperatura.setData(seriesList);
+    }
+
+
+
+    /**
+     * Actualiza los datos de las gráficas y etiquetas.
+     */
+    public void actualizarDatos() {
+        // Método a implementar
+    }
+
+
+
+
+    public void cargarHistorialSensores() {
+        // Lógica para cargar datos históricos en las gráficas.
+    }
+    // Navegción entre pantallas
+    public void navegar(MouseEvent event) {
+        PantallasController pc = new PantallasController();
+
+        // Obtener el ID del ImageView seleccionado
+        String id = ((javafx.scene.Node) event.getSource()).getId();
+        System.out.println(id);
+        String path = "";
+
+        switch (id) {
+            case "imvwDashboardPrivilegiado":
+                path = "/Mockups/DashboardPrivilegiadoAdmin.fxml";
+                break;
+            case "imvwMensajeria":
+                path = "/Mockups/Mensajeria.fxml";
+                break;
+            case "imvwDashboard":
+                path = "/Mockups/DashboardAdmin.fxml";
+                break;
+            case "imvwDatosUsuario":
+                path = "/Mockups/DatosUsuario.fxml";
+                break;
+            case "imvwGestionarUsuario":
+                path = "/Mockups/GestionarUsuario.fxml";
+                break;
+            case "btnAjustar":
+                path = "/Mockups/ConfigSensores.fxml";
+                break;
+        }
+
+        try {
+            Stage stage = (Stage)this.imvwDatosUsuario.getScene().getWindow();
+            pc.navegar(path, stage);
+        } catch (IOException var3) {
+            IOException e = var3;
+            System.err.println("Error al redireccionar: " + e.getMessage());
+        }
+
+    }
+
+
+}
