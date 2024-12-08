@@ -1,6 +1,5 @@
 package controller;
 
-
 import javafx.fxml.FXML;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.StackedBarChart;
@@ -28,7 +27,6 @@ public class DasboardGuardiaController {
     private Label lblUltimaTemperatura;
     @FXML
     private ImageView imvwDatosUsuario;
-
     @FXML
     private Label lblCondicionesActuales;
 
@@ -50,6 +48,7 @@ public class DasboardGuardiaController {
      */
     public void initialize() {
         lblDatosUsuario.setText(SesionController.getUsuarioLogueado().getNombre()); // Cambiar por el nombre del usuario logueado
+
         // Obtener instancia de DatosManager
         DatosSensoresController datosManager = DatosSensoresController.getInstance();
         // Imprimir las temperaturas
@@ -86,7 +85,6 @@ public class DasboardGuardiaController {
             lblUltimaTemperatura.setText("No hay datos de temperatura disponibles.");
         }
     }
-
 
 
 
@@ -159,21 +157,6 @@ public class DasboardGuardiaController {
         barChartTemperatura.setData(seriesList);
     }
 
-
-
-    /**
-     * Actualiza los datos de las gráficas y etiquetas.
-     */
-    public void actualizarDatos() {
-        // Método a implementar
-    }
-
-
-
-
-    public void cargarHistorialSensores() {
-        // Lógica para cargar datos históricos en las gráficas.
-    }
     // Navegción entre pantallas
     public void navegar(MouseEvent event) {
         PantallasController pc = new PantallasController();
