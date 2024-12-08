@@ -1,11 +1,14 @@
 package controller;
 
 import javafx.fxml.FXML;
+import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
+import javafx.stage.Stage;
+import javafx.scene.control.Label;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
-
 import java.awt.*;
 import java.io.IOException;
 
@@ -69,7 +72,7 @@ public class DashboardAdminController {
             pc.navegar(path, stage);
         } catch (IOException var3) {
             IOException e = var3;
-            System.err.println("Error al redireccionar: " + e.getMessage());
+            System.err.println("Error al redireccionar : " + e.getMessage());
         }
 
     }
