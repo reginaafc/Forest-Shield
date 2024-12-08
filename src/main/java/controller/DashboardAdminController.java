@@ -97,17 +97,17 @@ public class DashboardAdminController {
 
         switch (selectedImageId) {
             case "imvwDashboardPrivilegiado":
-                 path = "/Mockups/DashboardPrivilegiadoAdmin.fxml";
-                 break;
+                path = "/Mockups/DashboardPrivilegiadoAdmin.fxml";
+                break;
             case "imvwMensajeria":
-                 path = "/Mockups/Mensajeria.fxml";
-                 break;
+                path = "/Mockups/Mensajeria.fxml";
+                break;
             case "imvwDashboard":
-                  path = "/Mockups/DashboardAdmin.fxml";
-                  break;
+                path = "/Mockups/DashboardAdmin.fxml";
+                break;
             case "imvwDatosUsuario":
-                  path = "/Mockups/DatosUsuario.fxml";
-                  break;
+                path = "/Mockups/DatosUsuario.fxml";
+                break;
             case "imvwGestionarUsuario":
                 path = "/Mockups/GestionarUsuario.fxml";
                 break;
