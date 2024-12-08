@@ -28,6 +28,16 @@
       <Label layoutX="107.0" layoutY="74.0" prefHeight="27.0" prefWidth="133.0" text="Condiciones actuales" />
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#0e4d001c" height="127.0" layoutX="90.0" layoutY="118.0" stroke="BLACK" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeType="OUTSIDE" width="176.0" />
       <Text layoutX="137.0" layoutY="234.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Temperatura" wrappingWidth="100.0" />
+      <Label fx:id="labeltempCiu" layoutX="137.0" layoutY="130.0" prefHeight="89.0" prefWidth="123.0" text="20º">
+         <font>
+            <Font size="64.0" />
+         </font>
+      </Label>
+      <Label fx:id="labelHumCiu" layoutX="125.0" layoutY="270.0" prefHeight="83.0" prefWidth="137.0" text="26%">
+         <font>
+            <Font size="64.0" />
+         </font>
+      </Label>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#0e4d001c" height="127.0" layoutX="90.0" layoutY="258.0" stroke="BLACK" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeType="OUTSIDE" width="176.0" />
       <Text layoutX="117.0" layoutY="374.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Humedad de suelo" wrappingWidth="122.66668701171875" />
       <Label layoutX="33.0" layoutY="1.0" text="FOREST SHIELD">
