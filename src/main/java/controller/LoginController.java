@@ -1,6 +1,7 @@
 package controller;
 
 
+import javafx.scene.control.Label;
 import model.Usuario;
 import javafx.stage.Stage;
 import javafx.scene.control.TextField;
@@ -15,7 +16,8 @@ public class LoginController {
     @javafx.fxml.FXML
     private TextField txtPassword;
     @javafx.fxml.FXML
-    private TextField txtNombre;
+    private Label lblError;
+
 
     public void initialize() {
 
@@ -66,6 +68,7 @@ public class LoginController {
             }
 
             if (!valido) {
+                lblError.setText("Credenciales incorrectas. Verifica tu email y contraseña.");
                 System.out.println("Credenciales incorrectas. Verifica tu email y contraseña.");
             }
         } catch (IOException e) {
