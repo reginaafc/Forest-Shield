@@ -37,4 +37,20 @@ public class GSONController {
             gson.toJson(data, writer);
         }
     }
+
+    // Leer fichero con listas enlazadas
+    public static <T> LinkedList<T> leerArchivoEnlazado(String filePath, Class<T> clazz) throws IOException {
+        // Leer el archivo JSON como una lista estándar
+        List<T> dataList = leerArchivo(filePath, clazz); // clazz para saber el tipo de objeto
+
+        // Crear la lista enlazada
+        LinkedList<T> linkedList = new LinkedList<>();
+
+        // Agregar los elementos a la lista enlazada
+        for (T data : dataList) {
+            linkedList.addEnd(data);
+        }
+
+        return linkedList;
+    }
 }

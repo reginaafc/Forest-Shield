@@ -20,7 +20,7 @@ public class Main extends Application {
             Scene scene = new Scene(root);
             primaryStage.setTitle("Registro de Usuario");
             primaryStage.setScene(scene);
-            primaryStage.setResizable(false);
+            primaryStage.setResizable(true);
             primaryStage.show();
 
         } catch (Exception e) {

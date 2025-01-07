@@ -1,11 +1,15 @@
 package controller;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.StackedBarChart;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import java.io.IOException;
 import javafx.collections.FXCollections;
@@ -24,23 +28,18 @@ public class DasboardGuardiaController {
     @FXML
     private NumberAxis yAxis;    // Eje Y
     @FXML
-    private Label lblUltimaTemperatura;
-    @FXML
-    private ImageView imvwDatosUsuario;
-    @FXML
-    private Label lblCondicionesActuales;
+    private ImageView imvwDatosUsuario, imvwMensajeria;
 
     @FXML
-    private Label lblRiesgoIncendio;
+    private Label lblRiesgoIncendio, lblTitulo, lblAlertasActivas, lblDatosUsuario, lblUltimaHumedad, lblCondicionesActuales, lblUltimaTemperatura;
 
     @FXML
-    private Label lblAlertasActivas;
-
+    private AnchorPane rootPane;
     @FXML
-    private Label lblDatosUsuario;
-
+    private Button btnAjustar;
     @FXML
-    private Label lblUltimaHumedad;
+    private Pane panelDcha;
+
 
 
     /**
@@ -66,8 +65,48 @@ public class DasboardGuardiaController {
         mostrarUltimaHumedad();
         mostrarGraficoDeHumedades();
         mostrarGraficoDeTemperaturas();
+
+        // Ajuste inicial
+        Platform.runLater(() -> adjustLayout(rootPane.getWidth(), rootPane.getHeight()));
+        rootPane.widthProperty().addListener((obs, oldVal, newVal) -> adjustLayout(newVal.doubleValue(), rootPane.getHeight()));
+        rootPane.heightProperty().addListener((obs, oldVal, newVal) -> adjustLayout(rootPane.getWidth(), newVal.doubleValue()));
+
+        // Ajuste inicial basado en el tamaño de la ventana
+        adjustLayout(rootPane.getWidth(), rootPane.getHeight());
     }
 
+    private void adjustLayout(double width, double height) {
+        // Ajusta la imagen de fondo para cubrir toda la ventana
+        ImageView backgroundImage = (ImageView) rootPane.lookup("#backgroundImage");
+        if (backgroundImage != null) {
+            backgroundImage.setFitWidth(width);
+            backgroundImage.setFitHeight(height);
+        }
+
+        // Ajusta el logo en la esquina inferior derecha
+        ImageView logoImage = (ImageView) rootPane.lookup("#logoImage");
+        if (logoImage != null) {
+            logoImage.setLayoutX(width - logoImage.getFitWidth() - 10); // 10px de margen
+            logoImage.setLayoutY(height - logoImage.getFitHeight() - 10); // 10px de margen
+        }
+
+        // Pinnear elementos en anchorpane
+        AnchorPane.setLeftAnchor(imvwMensajeria, 10.0);
+        AnchorPane.setBottomAnchor(imvwMensajeria, 10.0);
+
+        AnchorPane.setRightAnchor(imvwDatosUsuario, 10.0);
+        AnchorPane.setTopAnchor(imvwDatosUsuario, 10.0);
+
+        AnchorPane.setRightAnchor(lblDatosUsuario, imvwDatosUsuario.getFitWidth() + 6);
+        AnchorPane.setTopAnchor(lblDatosUsuario, 14.0);
+
+        AnchorPane.setLeftAnchor(lblTitulo, 10.0);
+        AnchorPane.setTopAnchor(lblTitulo, 6.0);
+
+        // Pinear resto de elementos
+        AnchorPane.setBottomAnchor(btnAjustar, 20.0);
+        AnchorPane.setRightAnchor(btnAjustar, 120.0);
+    }
 
 
     // Método para mostrar la última temperatura en el Label
