@@ -17,11 +17,15 @@ public class Main extends Application {
             Parent root = loader.load();
 
             // Configurar la escena
-            Scene scene = new Scene(root);
+            Scene scene = new Scene(root, 600, 400);
             primaryStage.setTitle("Registro de Usuario");
             primaryStage.setScene(scene);
             primaryStage.setResizable(true);
             primaryStage.show();
+
+            // Establecer el tamaño mínimo de la ventana
+            primaryStage.setMinWidth(600);
+            primaryStage.setMinHeight(420);
 
         } catch (Exception e) {
             e.printStackTrace();

@@ -2,6 +2,8 @@ package controller;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.StackedBarChart;
 import javafx.scene.control.Button;
@@ -9,8 +11,12 @@ import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
+import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
+
+import java.awt.*;
 import java.io.IOException;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -38,7 +44,10 @@ public class DasboardGuardiaController {
     @FXML
     private Button btnAjustar;
     @FXML
-    private Pane panelDcha;
+    private GridPane panelDcha;
+
+    @FXML
+    private Rectangle rectanguloGrisClaro;
 
 
 
@@ -73,6 +82,7 @@ public class DasboardGuardiaController {
 
         // Ajuste inicial basado en el tamaño de la ventana
         adjustLayout(rootPane.getWidth(), rootPane.getHeight());
+
     }
 
     private void adjustLayout(double width, double height) {
@@ -103,9 +113,31 @@ public class DasboardGuardiaController {
         AnchorPane.setLeftAnchor(lblTitulo, 10.0);
         AnchorPane.setTopAnchor(lblTitulo, 6.0);
 
-        // Pinear resto de elementos
-        AnchorPane.setBottomAnchor(btnAjustar, 20.0);
-        AnchorPane.setRightAnchor(btnAjustar, 120.0);
+        AnchorPane.setLeftAnchor(panelDcha, (width/2) + 15);
+        panelDcha.setPrefWidth((width/2) - 20);
+
+        // Alinieación de los elementos en el panel izquierdo
+        GridPane panelIzq = (GridPane) rootPane.lookup("#panelIzq");
+
+        // Ajustar elementos del panel izquierdo
+        if (panelIzq != null) {
+            double panelIzqWidth = (width / 2) - 40;
+            panelIzq.setPrefWidth(panelIzqWidth);
+
+            // Ajustar el ancho de los gráficos
+            if (barChartTemperatura != null) {
+                barChartTemperatura.setPrefWidth(panelIzqWidth - 30); // 20px padding
+            }
+
+            if (stackedBarChart != null) {
+                stackedBarChart.setPrefWidth(panelIzqWidth - 30); // 20px padding
+            }
+        }
+
+        panelDcha.setAlignment(Pos.CENTER);
+        panelIzq.setAlignment(Pos.CENTER);
+
+
     }
 
 
