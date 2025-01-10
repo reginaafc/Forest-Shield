@@ -2,6 +2,7 @@ package controller;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.image.Image;
@@ -26,7 +27,7 @@ public class MensajeriaController {
     private ImageView imvwBack;
 
     @FXML
-    private ScrollPane scrollPane;  // El ScrollPane de botones
+    private ScrollPane recBackRecents;  // El ScrollPane de botones
 
     @FXML
     private VBox vBox;  // El VBox para botones
@@ -36,6 +37,15 @@ public class MensajeriaController {
 
     @FXML
     private AnchorPane rootPane;
+
+    @FXML
+    private VBox boxDcha;
+
+    @FXML
+    private VBox boxIzq;
+
+    @FXML
+    private Rectangle recTopRecents, recTopDm, recBackDm;
 
 
     @FXML
@@ -51,7 +61,7 @@ public class MensajeriaController {
                 Button btnUsuario = new Button(usuario.getNombre());
 
                 // Formato de botones
-                btnUsuario.setPrefWidth(196.0);
+                btnUsuario.setPrefWidth(600);
                 btnUsuario.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
                 btnUsuario.setStyle("-fx-background-color: #ffffff; -fx-text-fill: #000000; -fx-effect: null;");
 
@@ -99,6 +109,32 @@ public class MensajeriaController {
             logoImage.setLayoutX(width - logoImage.getFitWidth() - 10); // 10px de margen
             logoImage.setLayoutY(height - logoImage.getFitHeight() - 10); // 10px de margen
         }
+
+
+        // Asegurar que boxIzq y boxDcha se distribuyan equitativamente
+        boxIzq.setPrefWidth(width / 2 - 30); // Espacio para margen
+        boxDcha.setPrefWidth(width / 2 - 30);
+
+        double vBoxHeight = height - 70;
+        boxIzq.setPrefHeight(vBoxHeight); // Ajusta altura dinámica
+        boxDcha.setPrefHeight(vBoxHeight);
+
+        // Centrar dinámicamente
+        AnchorPane.setLeftAnchor(boxIzq, 20.0);
+        AnchorPane.setRightAnchor(boxDcha, 20.0);
+
+        // Ajustar dinámicamente las posiciones
+        AnchorPane.setTopAnchor(boxIzq, 50.0);
+        AnchorPane.setBottomAnchor(boxIzq, 20.0);
+
+        AnchorPane.setTopAnchor(boxDcha, 50.0);
+        AnchorPane.setBottomAnchor(boxDcha, 20.0);
+
+        // Ajustar la posición de recTopRecents y recTopDm
+        recTopRecents.setWidth(boxIzq.getPrefWidth());
+        recTopDm.setWidth(boxDcha.getPrefWidth());
+        recBackDm.setWidth(boxDcha.getPrefWidth());
+        recBackDm.setHeight(boxDcha.getPrefHeight() - 70);
     }
 
     @FXML

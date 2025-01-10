@@ -18,7 +18,7 @@ public class Main extends Application {
 
             // Configurar la escena
             Scene scene = new Scene(root, 600, 400);
-            primaryStage.setTitle("Registro de Usuario");
+            primaryStage.setTitle("Forest Shield");
             primaryStage.setScene(scene);
             primaryStage.setResizable(true);
             primaryStage.show();
