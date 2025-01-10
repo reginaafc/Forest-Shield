@@ -32,7 +32,6 @@ public class PantallasController {
     }
 
     public void regresar(Stage stage) {
-
         // Corroborar tipo de usuario para ruta de dashboard
         Usuario usuario = SesionController.getUsuarioLogueado();
         String url = "";

@@ -6,79 +6,157 @@
 <?import javafx.scene.shape.*?>
 <?import javafx.scene.text.*?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DashboardAdminController">
+<AnchorPane fx:id="root" prefHeight="600" prefWidth="800" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DashboardAdminController">
     <children>
-        <ImageView fitHeight="460.0" fitWidth="606.0" layoutX="-4.0" layoutY="-7.0">
+        <ImageView fx:id="backgroundImage" fitHeight="1024.0" fitWidth="1030.0" layoutY="0" pickOnBounds="true" preserveRatio="false">
             <image>
                 <Image url="@../Images/fondo.png" />
             </image>
+
         </ImageView>
-        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#596b4e99" height="408.0" layoutX="-1.0" layoutY="-3.0" stroke="TRANSPARENT" strokeType="INSIDE" width="44.0" />
-        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#596b4e" height="44.0" layoutX="-2.0" stroke="TRANSPARENT" strokeType="INSIDE" width="606.0" />
-        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#0e4d001a" height="332.0" layoutX="53.0" layoutY="64.0" stroke="TRANSPARENT" strokeType="INSIDE" style="-fx-arc-height: 35;" width="250.0" />
-        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#0e4d001c" height="127.0" layoutX="366.0" layoutY="218.0" stroke="BLACK" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeType="OUTSIDE" width="176.0" />
-        <Label layoutX="378.0" layoutY="87.0" prefHeight="18.0" prefWidth="133.0" text="Riesgo de incendio" />
-        <Label layoutX="382.0" layoutY="229.0" prefHeight="18.0" prefWidth="94.0" text="Alertas activas" />
-        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#0e4d001c" height="16.0" layoutX="375.0" layoutY="88.0" stroke="TRANSPARENT" strokeType="INSIDE" width="138.0" />
-        <Circle fill="DODGERBLUE" layoutX="399.0" layoutY="151.0" radius="21.0" stroke="BLACK" strokeType="INSIDE" />
-        <Circle fill="DODGERBLUE" layoutX="454.0" layoutY="151.0" radius="21.0" stroke="BLACK" strokeType="INSIDE" />
-        <Circle fill="DODGERBLUE" layoutX="511.0" layoutY="151.0" radius="21.0" stroke="BLACK" strokeType="INSIDE" />
-        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#0e4d001c" height="127.0" layoutX="366.0" layoutY="76.0" stroke="BLACK" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeType="OUTSIDE" width="176.0" />
-        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#0e4d001c" height="16.0" layoutX="376.0" layoutY="230.0" stroke="TRANSPARENT" strokeType="INSIDE" width="138.0" />
-        <Label layoutX="107.0" layoutY="74.0" prefHeight="27.0" prefWidth="133.0" text="Condiciones actuales" />
-        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#0e4d001c" height="127.0" layoutX="90.0" layoutY="118.0" stroke="BLACK" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeType="OUTSIDE" width="176.0" />
-        <Text layoutX="137.0" layoutY="234.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Temperatura" wrappingWidth="100.0" />
-        <Label fx:id="labeltempAdmin" layoutX="137.0" layoutY="130.0" prefHeight="89.0" prefWidth="123.0" text="20º">
-            <font>
-                <Font size="64.0" />
-            </font>
-        </Label>
-        <Label fx:id="labelHumAdmin" layoutX="125.0" layoutY="270.0" prefHeight="83.0" prefWidth="137.0" text="26%">
-            <font>
-                <Font size="64.0" />
-            </font>
-        </Label>
-        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#0e4d001c" height="127.0" layoutX="90.0" layoutY="258.0" stroke="BLACK" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeType="OUTSIDE" width="176.0" />
-        <Text layoutX="117.0" layoutY="374.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Humedad de suelo" wrappingWidth="122.66668701171875" />
-        <Label layoutX="33.0" layoutY="1.0" text="FOREST SHIELD">
-            <font>
-                <Font name="Academy Engraved LET Plain:1.0" size="27.0" />
-            </font>
-        </Label>
-        <ImageView fitHeight="69.0" fitWidth="76.0" layoutX="525.0" layoutY="331.0" opacity="0.62" pickOnBounds="true" preserveRatio="true">
+
+        <VBox fx:id="sideBar" styleClass="barra-lateral"
+              AnchorPane.topAnchor="0.0"
+              AnchorPane.bottomAnchor="0.0"
+              AnchorPane.leftAnchor="0.0" spacing="20" alignment="CENTER" >
+            <!-- Botones o contenido dentro de la barra -->
+            <!-- Espaciador -->
+            <Pane VBox.vgrow="always" />
+            <ImageView styleClass="side-bar-image" fx:id="imvwDashboard" fitHeight="35.0" fitWidth="32.0" layoutX="6.0" layoutY="357.0" onMouseClicked="#navegar">
+                <image>
+                    <Image url="@../Images/home.png" />
+                </image>
+            </ImageView>
+            <ImageView styleClass="side-bar-image" fx:id="imvwMensajeria" fitHeight="36.0" fitWidth="32.0" layoutX="6.0" layoutY="319.0" onMouseClicked="#navegar">
+                <image>
+                    <Image url="@../Images/mensaje.png" />
+                </image>
+            </ImageView>
+            <ImageView styleClass="side-bar-image" fx:id="imvwDashboardPrivilegiado" fitHeight="35.0" fitWidth="32.0" layoutX="6.0" layoutY="278.0" onMouseClicked="#navegar">
+                <image>
+                    <Image url="@../Images/stats.png" />
+                </image>
+            </ImageView>
+            <ImageView styleClass="side-bar-image" fx:id="imvwGestionarUsuario" fitHeight="35.0" fitWidth="32.0" layoutX="6.0" layoutY="237.0" onMouseClicked="#navegar">
+                <image>
+                    <Image url="@../Images/add.png" />
+                </image>
+            </ImageView>
+
+        </VBox>
+
+        <VBox fx:id="topBar" styleClass="barra-superior" prefHeight="44.0"
+              AnchorPane.topAnchor="0.0"
+              AnchorPane.leftAnchor="0.0"
+              AnchorPane.rightAnchor="0.0">
+            <!-- Contenido opcional de la barra -->
+
+            <HBox spacing="10" alignment="CENTER" styleClass="top-bar-content">
+                <!-- Texto a la izquierda -->
+                <Label styleClass="top-bar-text" text="FOREST SHIELD">
+                    <font>
+                        <Font name="Academy Engraved LET Plain:1.0" size="30.0" />
+                    </font>
+                </Label>
+                <!-- Espaciador para empujar el ícono a la derecha -->
+                <Pane HBox.hgrow="ALWAYS" />
+                <Label styleClass="top-bar-dat" fx:id="lblDatosUsuario" alignment="CENTER_RIGHT" layoutX="427.0" layoutY="13.0" prefHeight="18.0" prefWidth="117.0" style="-fx-font-weight: bold;" text="Admin" textAlignment="RIGHT">
+                    <font>
+                        <Font size="15.0" />
+                    </font>
+                </Label>
+                <!-- Ícono a la derecha -->
+                <ImageView styleClass="top-bar-icon" fx:id="imvwDatosUsuario" fitHeight="27.0" fitWidth="44.0" layoutX="552.0" layoutY="9.0" onMouseClicked="#navegar">
+                    <image>
+                        <Image url="@../Images/user.png" />
+                    </image>
+                </ImageView>
+            </HBox>
+
+        </VBox>
+
+        <!-- Área de contenido a la izquierda -->
+        <VBox fx:id="responsiveArea" alignment="CENTER" layoutX="50.0" layoutY="164.0" prefHeight="667.0" prefWidth="330.0" style="-fx-background-color: rgba(195, 207, 188, 0.80); -fx-background-radius: 20px; -fx-padding: 10px;" AnchorPane.bottomAnchor="193.0" AnchorPane.leftAnchor="50.0" AnchorPane.rightAnchor="644.0" AnchorPane.topAnchor="164.0">
+            <!-- Contenedor del título -->
+            <VBox alignment="CENTER" style="-fx-padding: 10px;">
+                <Label fx:id="lblCondicionesActuales" alignment="CENTER" style="-fx-font-family: 'Inter'; -fx-font-weight: bold; -fx-line-height: 48.41px; -fx-letter-spacing: 2%; -fx-text-fill: #1E1E1E;" text="Condiciones actuales" />
+            </VBox>
+            <!-- Rectángulo de Temperatura -->
+            <VBox spacing="10" style="-fx-padding: 30px;">
+                <StackPane fx:id="tempPane" alignment="CENTER" prefHeight="115.0" prefWidth="296.0" style="-fx-background-color: rgba(0, 0, 0, 0.2); -fx-background-radius: 30px; -fx-effect: innershadow(gaussian, rgba(0, 0, 0, 0.2), 4, 0, 0, 4);">
+                    <VBox alignment="CENTER" spacing="10">
+                        <!-- Valor de Temperatura -->
+                        <VBox alignment="CENTER" style="-fx-padding: 10px;">
+                            <Label fx:id="labeltempAdmin" style="-fx-font-family: 'Inter';     -fx-font-size: 37px;     -fx-font-weight: bold;     -fx-text-fill: black;" text="23º" />
+                        </VBox>
+
+                        <!-- Etiqueta de descripción -->
+                        <VBox alignment="CENTER" style="-fx-padding: 5px;">
+                            <Label styleClass="title-label  " text="Temperatura" />
+                        </VBox>
+                    </VBox>
+                </StackPane>
+            </VBox>
+            <!-- Rectángulo de Humedad -->
+            <VBox style="-fx-padding: 30px;">
+                <StackPane fx:id="humPane" prefHeight="115.0" prefWidth="293.0" style="-fx-background-color: rgba(0, 0, 0, 0.2); -fx-background-radius: 30px; -fx-effect: innershadow(gaussian, rgba(0, 0, 0, 0.2), 4, 0, 0, 4);">
+                    <VBox alignment="CENTER" spacing="10">
+                        <VBox alignment="CENTER" style="-fx-padding: 10px;">
+                            <Label fx:id="labelHumAdmin" style="-fx-font-size: 2em; -fx-font-weight: bold;" text="48%" />
+                        </VBox>
+                        <VBox alignment="CENTER" style="-fx-padding: 5px;">
+                            <Label styleClass="title-label  " text="Humedad de suelo" />
+                        </VBox>
+                    </VBox>
+                </StackPane>
+            </VBox>
+        </VBox>
+        <!-- Área de contenido a la derecha -->
+        <VBox fx:id="rightResponsiveArea" alignment="CENTER" layoutX="614.0" layoutY="165.0" prefHeight="683.0" prefWidth="367.0" style=" -fx-background-radius: 20px; -fx-padding: 10px;" AnchorPane.bottomAnchor="176.0" AnchorPane.leftAnchor="614.0" AnchorPane.rightAnchor="49.0" AnchorPane.topAnchor="165.0">
+            <!-- Rectángulo de Riesgo de Incendio -->
+            <VBox styleClass="responsive-rectangle">
+                <VBox alignment="CENTER" spacing="20" style="-fx-background-color: rgba(209, 214, 206, 0.8); -fx-background-radius: 10px; -fx-padding: 15px;">
+                    <Label style="-fx-font-family: 'Inter'; -fx-font-weight: bold; -fx-font-size: 18px; -fx-letter-spacing: 2%; -fx-text-fill: #1E1E1E;" text="Riesgo de incendio" />
+                </VBox>
+
+                <VBox alignment="CENTER" spacing="20" style="-fx-background-color: rgba(195, 207, 188, 0.8); -fx-background-radius: 10px; -fx-padding: 5px;">
+                    <HBox fx:id="hBoxSquares" alignment="CENTER" prefHeight="100" prefWidth="200" spacing="20" style="-fx-padding: 10px;">
+                        <Rectangle fx:id="square1" arcHeight="15.0" arcWidth="15.0" height="60.0" style="-fx-fill: rgba(255, 0, 0, 0.2);" width="60.0" />
+                        <Rectangle fx:id="square2" arcHeight="15.0" arcWidth="15.0" height="60.0" style="-fx-fill: rgba(252, 255, 96, 0.2);" width="60.0" />
+                        <Rectangle fx:id="square3" arcHeight="15.0" arcWidth="15.0" height="60.0" style="-fx-fill: rgba(76, 227, 38, 0.2);" width="60.0" />
+
+                    </HBox>
+                </VBox>
+            </VBox>
+
+            <!-- Espacio entre elementos -->
+            <VBox prefHeight="150.0" prefWidth="316.0" />
+            <!-- Rectángulo de Alertas Activas -->
+            <VBox styleClass="responsive-rectangle">
+                <VBox alignment="CENTER" spacing="20" style="-fx-background-color: rgba(209, 214, 206, 0.8); -fx-background-radius: 10px; -fx-padding: 15px;">
+                    <Label style="-fx-font-family: 'Inter'; -fx-font-weight: bold; -fx-font-size: 18px; -fx-letter-spacing: 2%; -fx-text-fill: #1E1E1E;" text="Alertas activas" />
+                </VBox>
+
+                <VBox alignment="CENTER" prefHeight="211.0" prefWidth="316.0" spacing="20" style="-fx-background-color: rgba(195, 207, 188, 0.8); -fx-background-radius: 10px; -fx-padding: 5px;">
+                    <ImageView fx:id="alertlabel" fitHeight="204.0" fitWidth="264" opacity="0.3" preserveRatio="true">
+                        <image>
+                            <Image url="@../Images/fuego.png" />
+                        </image>
+                    </ImageView>
+                </VBox>
+            </VBox>
+        </VBox>
+
+        <!--LOGO DE FORESTSHIELD-->
+        <ImageView fx:id="logoIcon" styleClass="logo-icon"
+                   AnchorPane.rightAnchor="20.0"
+                   AnchorPane.bottomAnchor="20.0">
             <image>
                 <Image url="@../Images/logo.png" />
             </image>
         </ImageView>
-        <Label fx:id="lblDatosUsuario" alignment="CENTER_RIGHT" layoutX="427.0" layoutY="13.0" prefHeight="18.0" prefWidth="117.0" style="-fx-font-weight: bold;" text="Admin" textAlignment="RIGHT">
-            <font>
-                <Font size="15.0" />
-            </font>
-        </Label>
-        <ImageView pickOnBounds="true" fx:id="imvwDatosUsuario" fitHeight="27.0" fitWidth="44.0" layoutX="552.0" layoutY="9.0" onMouseClicked="#navegar">
-            <image>
-                <Image url="@../Images/user.png" />
-            </image>
-        </ImageView>
-        <ImageView pickOnBounds="true" fx:id="imvwDashboard" fitHeight="35.0" fitWidth="32.0" layoutX="6.0" layoutY="357.0" onMouseClicked="#navegar">
-            <image>
-                <Image url="@../Images/home.png" />
-            </image>
-        </ImageView>
-        <ImageView pickOnBounds="true" fx:id="imvwMensajeria" fitHeight="36.0" fitWidth="32.0" layoutX="6.0" layoutY="319.0" onMouseClicked="#navegar">
-            <image>
-                <Image url="@../Images/mensaje.png" />
-            </image>
-        </ImageView>
-        <ImageView pickOnBounds="true" fx:id="imvwDashboardPrivilegiado" fitHeight="35.0" fitWidth="32.0" layoutX="6.0" layoutY="278.0" onMouseClicked="#navegar">
-            <image>
-                <Image url="@../Images/stats.png" />
-            </image>
-        </ImageView>
-        <ImageView pickOnBounds="true" fx:id="imvwGestionarUsuario" fitHeight="35.0" fitWidth="32.0" layoutX="6.0" layoutY="237.0" onMouseClicked="#navegar">
-            <image>
-                <Image url="@../Images/add.png" />
-            </image>
-        </ImageView>
+
+
+
     </children>
-</Pane>
+</AnchorPane>

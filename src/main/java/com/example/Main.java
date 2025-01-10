@@ -17,15 +17,15 @@ public class Main extends Application {
             Parent root = loader.load();
 
             // Configurar la escena
-            Scene scene = new Scene(root, 600, 400);
+            Scene scene = new Scene(root, 800, 600);
             primaryStage.setTitle("Forest Shield");
             primaryStage.setScene(scene);
             primaryStage.setResizable(true);
             primaryStage.show();
 
             // Establecer el tamaño mínimo de la ventana
-            primaryStage.setMinWidth(600);
-            primaryStage.setMinHeight(420);
+            primaryStage.setMinWidth(800);
+            primaryStage.setMinHeight(600);
 
         } catch (Exception e) {
             e.printStackTrace();
