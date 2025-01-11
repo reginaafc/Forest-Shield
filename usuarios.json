@@ -84,18 +84,6 @@
     "password": "password14"
   },
   {
-    "nombre": "Usuario15",
-    "rol": "Administrador",
-    "email": "usuario15@example.com",
-    "password": "password15"
-  },
-  {
-    "nombre": "Usuario16",
-    "rol": "Ciudadano",
-    "email": "usuario16@example.com",
-    "password": "password16"
-  },
-  {
     "nombre": "Usuario17",
     "rol": "Guardia Forestal",
     "email": "usuario17@example.com",
@@ -122,14 +110,8 @@
   {
     "nombre": "Usuario21",
     "rol": "Administrador",
-    "email": "usuario21@example.com",
-    "password": "password21"
-  },
-  {
-    "nombre": "Usuario22",
-    "rol": "Ciudadano",
     "email": "usuario22@example.com",
-    "password": "password22"
+    "password": "password21"
   },
   {
     "nombre": "Usuario23",
@@ -138,9 +120,9 @@
     "password": "password23"
   },
   {
-    "nombre": "15",
+    "nombre": "122",
     "rol": "Ciudadano",
-    "email": "15",
-    "password": "15"
+    "email": "12",
+    "password": "12"
   }
 ]

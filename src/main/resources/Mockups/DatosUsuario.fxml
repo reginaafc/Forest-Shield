@@ -61,18 +61,5 @@
          </image>
       </ImageView>
 
-      <!-- Título principal -->
-      <Label layoutX="147.0" layoutY="5.0" text="FOREST SHIELD">
-         <font>
-            <Font name="Academy Engraved LET Plain:1.0" size="38.0" />
-         </font>
-      </Label>
-
-      <!-- Subtítulo -->
-      <Label layoutX="155.0" layoutY="61.0" text="ANTICIPAMOS EL FUEGO, PRESERVAMOS EL FUTURO.">
-         <font>
-            <Font name="Al Tarikh Regular" size="11.0" />
-         </font>
-      </Label>
    </children>
 </Pane>

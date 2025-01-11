@@ -8,16 +8,21 @@ import javafx.scene.chart.BarChart;
 import javafx.scene.chart.StackedBarChart;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 import java.awt.*;
 import java.io.IOException;
+import java.util.Random;
+
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.chart.CategoryAxis;
@@ -34,7 +39,7 @@ public class DasboardGuardiaController {
     @FXML
     private NumberAxis yAxis;    // Eje Y
     @FXML
-    private ImageView imvwDatosUsuario, imvwMensajeria;
+    private ImageView imvwDatosUsuario, imvwMensajeria, alertlabel;
 
     @FXML
     private Label lblRiesgoIncendio, lblTitulo, lblAlertasActivas, lblDatosUsuario, lblUltimaHumedad, lblCondicionesActuales, lblUltimaTemperatura;
@@ -45,6 +50,14 @@ public class DasboardGuardiaController {
     private Button btnAjustar;
     @FXML
     private GridPane panelDcha;
+    @FXML
+    private Circle circle1;
+
+    @FXML
+    private Circle circle2;
+
+    @FXML
+    private Circle circle3;
 
     @FXML
     private Rectangle rectanguloGrisClaro;
@@ -55,6 +68,7 @@ public class DasboardGuardiaController {
      * Inicializa el controlador.
      */
     public void initialize() {
+        actualizarIndicadores();
         lblDatosUsuario.setText(SesionController.getUsuarioLogueado().getNombre()); // Cambiar por el nombre del usuario logueado
 
         // Obtener instancia de DatosManager
@@ -83,6 +97,126 @@ public class DasboardGuardiaController {
         // Ajuste inicial basado en el tamaño de la ventana
         adjustLayout(rootPane.getWidth(), rootPane.getHeight());
 
+    }
+
+
+
+    /**
+     * Actualiza la opacidad de los rectángulos en función de las condiciones.
+     */
+    public void actualizarIndicadores() {
+        System.out.println(" Aca estaran los limites establecidos por el guardia: ");
+        // Obtener instancias y valores desde DatosSensoresController
+        DatosSensoresController datosController = DatosSensoresController.getInstance();
+
+        // Últimos valores del guardia
+        Integer temperaturaLimite = datosController.obtenerUltimaTemperaturalimite();
+        Integer humedadLimite = datosController.obtenerUltimaHumedadlimite();
+
+/*
+        Imprimir por pantalla para verificar que este funcionando
+*/
+        System.out.println("Las ultimas configuraciones de guardia: ");
+        System.out.println(temperaturaLimite);
+        System.out.println(humedadLimite);
+
+        // Últimas lecturas del sensor
+        Integer ultimaTemperatura = datosController.obtenerUltimaTemperatura();
+        Integer ultimaHumedad = datosController.obtenerUltimaHumedad();
+        System.out.println("Las ultimas temperaturas: ");
+        System.out.println(ultimaTemperatura);
+        System.out.println(ultimaHumedad);
+        // Validar que no haya valores nulos
+        if (temperaturaLimite == null || humedadLimite == null || ultimaTemperatura == null || ultimaHumedad == null) {
+            System.err.println("Faltan datos para calcular los indicadores.");
+            return;
+        }
+
+        // Simular el valor del sensor de gas (true o false)
+        boolean sensorGas = new Random().nextBoolean();
+
+        // Lógica para los rectángulos
+        Platform.runLater(() -> {
+            // La luz roja prenderá siempre que haya chispa de gas, a menos que la humedad sea buena
+            if (sensorGas && ultimaHumedad <= humedadLimite) {
+                // Cambiar el color a un rojo translúcido
+                circle1.setOpacity(1.0);
+                // Activar el modo de alerta
+                modoAlerta();
+
+                // La luz ámbar prenderá si hay presencia de gas y la humedad es buena o si hay altas temperaturas sin humedad buena
+            } else if ((sensorGas && (ultimaHumedad > humedadLimite)) || ((ultimaHumedad <= humedadLimite) && (ultimaTemperatura >= temperaturaLimite))) {
+                circle2.setOpacity(1.0);
+
+                // La luz verde prenderá en los demás casos
+            } else {
+                circle3.setOpacity(1.0);
+            }
+
+        });
+    }
+
+    private void modoAlerta(){
+        alertlabel.setOpacity(1.0); // Prender imagen de fuego
+
+        // Crear popUp de alerta
+        // Crear pop-up de alerta
+        Pane popUpPane = new Pane();
+        popUpPane.setPrefHeight(300.0);
+        popUpPane.setPrefWidth(300.0);
+
+        // Fondo del Pop-Up (opaco)
+        javafx.scene.shape.Rectangle fondoRectangulo = new javafx.scene.shape.Rectangle(0, 0, 400.0, 300.0);
+        fondoRectangulo.setFill(Color.WHITE);
+        fondoRectangulo.setArcWidth(20.0);
+        fondoRectangulo.setArcHeight(20.0);
+        popUpPane.getChildren().add(fondoRectangulo);
+
+        // Barra superior (de color rojo)
+        javafx.scene.shape.Rectangle barraSuperior = new javafx.scene.shape.Rectangle(0.0, 0.0, 400.0, 50.0);
+        barraSuperior.setFill(Color.web("#a81313ea"));
+        popUpPane.getChildren().add(barraSuperior);
+
+        // Imagen de alerta
+        ImageView imagenAlerta = new ImageView(new Image(getClass().getResourceAsStream("/Images/alertaAmarilla.png")));
+        imagenAlerta.setFitWidth(50.0);
+        imagenAlerta.setFitHeight(50.0);
+        imagenAlerta.setLayoutX(175.0);
+        imagenAlerta.setLayoutY(60.0);
+        popUpPane.getChildren().add(imagenAlerta);
+
+        // Texto de alerta
+        Text textoAlerta = new Text(150.0, 150.0, "¡Peligro!");
+        textoAlerta.setFill(Color.web("#a91111"));
+        textoAlerta.setStyle("-fx-font-size: 30;");
+        popUpPane.getChildren().add(textoAlerta);
+
+        Text descripcionAlerta = new Text(100.0, 190.0, "Incendio en tu zona, tomar precauciones.");
+        popUpPane.getChildren().add(descripcionAlerta);
+
+        // Label de cierre
+        Label cerrarLabel = new Label("Enterad@");
+        cerrarLabel.setLayoutX(170.0);
+        cerrarLabel.setLayoutY(230.0);
+        cerrarLabel.setPadding(new javafx.geometry.Insets(10.0, 20.0, 10.0, 20.0));
+        cerrarLabel.setStyle("-fx-background-color: #A91111; -fx-border-radius: 30; -fx-background-radius: 30;");
+        cerrarLabel.setTextFill(Color.WHITE);
+        cerrarLabel.setOnMouseClicked(event -> cerrarPopUp(event, popUpPane));
+        popUpPane.getChildren().add(cerrarLabel);
+
+        // Agregar el pop-up a la escena
+        rootPane.getChildren().add(popUpPane);
+
+        Platform.runLater(() -> {
+            popUpPane.setLayoutX(((rootPane.getWidth() - popUpPane.getPrefWidth()) / 2) - 50);
+            popUpPane.setLayoutY((rootPane.getHeight() - popUpPane.getPrefHeight()) / 2);
+        });
+    }
+
+    // Método para cerrar el Pop-Up
+    private void cerrarPopUp(MouseEvent event, Pane popUpPane) {
+        // Eliminar el pop-up del contenedor principal
+        rootPane.getChildren().remove(popUpPane);
     }
 
     private void adjustLayout(double width, double height) {

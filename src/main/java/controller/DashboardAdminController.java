@@ -1,10 +1,13 @@
 package controller;
 
 import javafx.fxml.FXML;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.scene.control.Label;
 import java.io.IOException;
@@ -50,6 +53,7 @@ public class DashboardAdminController {
      * Inicializa el controlador.
      */
     public void initialize() throws IOException {
+        Platform.runLater(() -> updateResponsiveLayoutright());
         actualizarIndicadores();
         backgroundImage.fitWidthProperty().bind(root.widthProperty());
         backgroundImage.fitHeightProperty().bind(root.heightProperty());
@@ -124,26 +128,90 @@ public class DashboardAdminController {
 
         // Lógica para los rectángulos
         Platform.runLater(() -> {
-            // Verde: temperatura < límite y humedad > límite
-            if (ultimaTemperatura < temperaturaLimite && ultimaHumedad > humedadLimite) {
-                square3.setFill(Color.rgb(76, 227, 38, 0.8)); // Color verde translúcido
-            }
+            // La luz roja prenderá siempre que haya chispa de gas, a menos que la humedad sea buena
+            if (sensorGas && ultimaHumedad <= humedadLimite) {
+                // Cambiar el color a un rojo translúcido
+                square1.setFill(Color.rgb(255, 0, 0, 0.8)); // RGB con 50% de opacidad
+                // Activar el modo de alerta
+                modoAlerta();
 
-            // Ámbar: temperatura >= límite y humedad <= límite, gas == false
-            if (ultimaTemperatura >= temperaturaLimite && ultimaHumedad <= humedadLimite && !sensorGas) {
+                // La luz ámbar prenderá si hay presencia de gas y la humedad es buena o si hay altas temperaturas sin humedad buena
+            } else if ((sensorGas && (ultimaHumedad > humedadLimite)) || ((ultimaHumedad <= humedadLimite) && (ultimaTemperatura >= temperaturaLimite))) {
                 // Crear el color con los valores RGBA
                 Color colorAmbarTranslucido = Color.rgb(252, 255, 96, 0.8);
                 square2.setFill(colorAmbarTranslucido);
+
+                // La luz verde prenderá en los demás casos
+            } else {
+                square3.setFill(Color.rgb(76, 227, 38, 0.8)); // Color verde translúcido
             }
 
-            // Rojo: temperatura >= límite y humedad <= límite, gas == true
-            if (ultimaTemperatura >= temperaturaLimite && ultimaHumedad <= humedadLimite && sensorGas) {
-                // Cambiar el color a un rojo translúcido
-                square1.setFill(Color.rgb(255, 0, 0, 0.8)); // RGB con 50% de opacidad
-                alertlabel.setOpacity(1.0); // Imagen completamente visible
-            }
         });
     }
+
+    private void modoAlerta(){
+        alertlabel.setOpacity(1.0); // Prender imagen de fuego
+
+        // Crear popUp de alerta
+        // Crear pop-up de alerta
+        Pane popUpPane = new Pane();
+        popUpPane.setPrefHeight(300.0);
+        popUpPane.setPrefWidth(300.0);
+
+        // Fondo del Pop-Up (opaco)
+        Rectangle fondoRectangulo = new Rectangle(0, 0, 400.0, 300.0);
+        fondoRectangulo.setFill(Color.WHITE);
+        fondoRectangulo.setArcWidth(20.0);
+        fondoRectangulo.setArcHeight(20.0);
+        popUpPane.getChildren().add(fondoRectangulo);
+
+        // Barra superior (de color rojo)
+        Rectangle barraSuperior = new Rectangle(0.0, 0.0, 400.0, 50.0);
+        barraSuperior.setFill(Color.web("#a81313ea"));
+        popUpPane.getChildren().add(barraSuperior);
+
+        // Imagen de alerta
+        ImageView imagenAlerta = new ImageView(new Image(getClass().getResourceAsStream("/Images/alertaAmarilla.png")));
+        imagenAlerta.setFitWidth(50.0);
+        imagenAlerta.setFitHeight(50.0);
+        imagenAlerta.setLayoutX(175.0);
+        imagenAlerta.setLayoutY(60.0);
+        popUpPane.getChildren().add(imagenAlerta);
+
+        // Texto de alerta
+        Text textoAlerta = new Text(150.0, 150.0, "¡Peligro!");
+        textoAlerta.setFill(Color.web("#a91111"));
+        textoAlerta.setStyle("-fx-font-size: 30;");
+        popUpPane.getChildren().add(textoAlerta);
+
+        Text descripcionAlerta = new Text(100.0, 190.0, "Incendio en tu zona, tomar precauciones.");
+        popUpPane.getChildren().add(descripcionAlerta);
+
+        // Label de cierre
+        Label cerrarLabel = new Label("Enterad@");
+        cerrarLabel.setLayoutX(170.0);
+        cerrarLabel.setLayoutY(230.0);
+        cerrarLabel.setPadding(new javafx.geometry.Insets(10.0, 20.0, 10.0, 20.0));
+        cerrarLabel.setStyle("-fx-background-color: #A91111; -fx-border-radius: 30; -fx-background-radius: 30;");
+        cerrarLabel.setTextFill(Color.WHITE);
+        cerrarLabel.setOnMouseClicked(event -> cerrarPopUp(event, popUpPane));
+        popUpPane.getChildren().add(cerrarLabel);
+
+        // Agregar el pop-up a la escena
+        root.getChildren().add(popUpPane);
+
+        Platform.runLater(() -> {
+            popUpPane.setLayoutX(((root.getWidth() - popUpPane.getPrefWidth()) / 2) - 50);
+            popUpPane.setLayoutY((root.getHeight() - popUpPane.getPrefHeight()) / 2);
+        });
+    }
+
+    // Método para cerrar el Pop-Up
+    private void cerrarPopUp(MouseEvent event, Pane popUpPane) {
+        // Eliminar el pop-up del contenedor principal
+        root.getChildren().remove(popUpPane);
+    }
+
     private void updateResponsiveLayout() {
         // Los ajustes de dimensiones
         root.widthProperty().addListener((obs, oldVal, newVal) -> updateResponsiveLayoutright());
@@ -168,14 +236,13 @@ public class DashboardAdminController {
         humPane.prefWidthProperty().bind(responsiveArea.widthProperty().multiply(0.8));
         humPane.prefHeightProperty().bind(responsiveArea.heightProperty().multiply(0.4));
 
-
         // Ajustar dinámicamente el tamaño de fuente de los Labels
         lblCondicionesActuales.setStyle("-fx-font-size: " + (width / 40) + "px; -fx-font-weight: bold;");
-        labeltempAdmin.setStyle("-fx-font-size: " + (width / 30) + "px; -fx-font-weight: bold;");
-        labelHumAdmin.setStyle("-fx-font-size: " + (width / 30) + "px; -fx-font-weight: bold;");
+        labeltempAdmin.styleProperty().bind(root.widthProperty().divide(40).asString("-fx-font-size: %.0fpx; -fx-font-weight: bold;"));
+        labelHumAdmin.styleProperty().bind(root.widthProperty().divide(40).asString("-fx-font-size: %.0fpx; -fx-font-weight: bold;"));
+
     }
     private void updateResponsiveLayoutright() {
-
         double width = root.getWidth();
         double height = root.getHeight();
 

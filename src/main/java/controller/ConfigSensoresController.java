@@ -1,5 +1,6 @@
 package controller;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -17,6 +18,8 @@ import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import com.google.gson.*;
+import model.Usuario;
+
 import java.io.FileReader;
 import java.util.ArrayList;
 import java.util.List;
@@ -39,12 +42,6 @@ public class ConfigSensoresController {
     private Label lblMensajeConfirmacion;
 
     @FXML
-    private Label lblTemperatura;
-
-    @FXML
-    private Label lblHumedad;
-
-    @FXML
     private Button btnAceptar;
 
     @FXML
@@ -60,7 +57,7 @@ public class ConfigSensoresController {
     /**
      * Inicializa el controlador.
      */
-    public void initialize() {
+    public void initialize() throws IOException {
 
         // Listener para cambios de tamaño del AnchorPane
         root.widthProperty().addListener((observable, oldValue, newValue) -> adjustVBoxSize());
@@ -68,15 +65,22 @@ public class ConfigSensoresController {
 
         // Configuración inicial
         adjustVBoxSize();
+        updateTexto();
 
+        Platform.runLater(() -> txtHumedad.getParent().requestFocus());
+    }
 
+    private void updateTexto() throws IOException {
+        List<JsonObject> limites = GSONController.leerArchivo("limites.json", JsonObject.class);
+        double temperatura = limites.get(limites.size() - 1).get("temperatura").getAsDouble();
+        double humedad = limites.get(limites.size() - 1).get("humedad").getAsDouble();
+
+        txtTemperatura.setPromptText(temperatura + " °C");
+        txtHumedad.setPromptText(humedad + " %");
     }
 
     /**
      * Método para manejar la acción del botón "Aceptar".
-     */
-    /**
-     * Maneja la acción del botón "Aceptar".
      */
     @FXML
     private void handleAceptar() {

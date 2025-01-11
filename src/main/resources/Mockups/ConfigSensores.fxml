@@ -40,7 +40,7 @@
                   <Label styleClass="label-style" text="Temperatura límite:" />
                </HBox>
                <HBox alignment="CENTER_LEFT" spacing="10.0">
-                  <TextField fx:id="txtTemperatura" prefWidth="100.0" styleClass="input-field" text="30°" HBox.hgrow="ALWAYS" />
+                  <TextField fx:id="txtTemperatura" prefWidth="100.0" promptText="" HBox.hgrow="ALWAYS" />
                </HBox>
 
                <!-- Campo para Humedad -->
@@ -48,7 +48,7 @@
                   <Label styleClass="label-style" text="Humedad límite:" />
                </HBox>
                <HBox alignment="CENTER_LEFT" spacing="10.0">
-                  <TextField fx:id="txtHumedad" prefWidth="100.0" styleClass="input-field" text="10%" HBox.hgrow="ALWAYS" />
+                  <TextField fx:id="txtHumedad" prefWidth="100.0" promptText="" HBox.hgrow="ALWAYS" />
                </HBox>
 
                <!-- Botón de Aceptar -->

@@ -22,22 +22,22 @@
             <!-- Botones o contenido dentro de la barra -->
             <!-- Espaciador -->
             <Pane VBox.vgrow="always" />
-            <ImageView styleClass="side-bar-image" fx:id="imvwDashboard" fitHeight="35.0" fitWidth="32.0" layoutX="6.0" layoutY="357.0" onMouseClicked="#navegar">
+            <ImageView styleClass="side-bar-image" pickOnBounds="true" fx:id="imvwDashboard" fitHeight="35.0" fitWidth="32.0" layoutX="6.0" layoutY="357.0" onMouseClicked="#navegar">
                 <image>
                     <Image url="@../Images/home.png" />
                 </image>
             </ImageView>
-            <ImageView styleClass="side-bar-image" fx:id="imvwMensajeria" fitHeight="36.0" fitWidth="32.0" layoutX="6.0" layoutY="319.0" onMouseClicked="#navegar">
+            <ImageView styleClass="side-bar-image" pickOnBounds="true" fx:id="imvwMensajeria" fitHeight="36.0" fitWidth="32.0" layoutX="6.0" layoutY="319.0" onMouseClicked="#navegar">
                 <image>
                     <Image url="@../Images/mensaje.png" />
                 </image>
             </ImageView>
-            <ImageView styleClass="side-bar-image" fx:id="imvwDashboardPrivilegiado" fitHeight="35.0" fitWidth="32.0" layoutX="6.0" layoutY="278.0" onMouseClicked="#navegar">
+            <ImageView styleClass="side-bar-image" pickOnBounds="true" fx:id="imvwDashboardPrivilegiado" fitHeight="35.0" fitWidth="32.0" layoutX="6.0" layoutY="278.0" onMouseClicked="#navegar">
                 <image>
                     <Image url="@../Images/stats.png" />
                 </image>
             </ImageView>
-            <ImageView styleClass="side-bar-image" fx:id="imvwGestionarUsuario" fitHeight="35.0" fitWidth="32.0" layoutX="6.0" layoutY="237.0" onMouseClicked="#navegar">
+            <ImageView styleClass="side-bar-image" pickOnBounds="true" fx:id="imvwGestionarUsuario" fitHeight="35.0" fitWidth="32.0" layoutX="6.0" layoutY="237.0" onMouseClicked="#navegar">
                 <image>
                     <Image url="@../Images/add.png" />
                 </image>
@@ -138,7 +138,7 @@
                 </VBox>
 
                 <VBox alignment="CENTER" prefHeight="211.0" prefWidth="316.0" spacing="20" style="-fx-background-color: rgba(195, 207, 188, 0.8); -fx-background-radius: 10px; -fx-padding: 5px;">
-                    <ImageView fx:id="alertlabel" fitHeight="204.0" fitWidth="264" opacity="0.3" preserveRatio="true">
+                    <ImageView fx:id="alertlabel" fitHeight="204.0" fitWidth="264" opacity="0.2" preserveRatio="true">
                         <image>
                             <Image url="@../Images/fuego.png" />
                         </image>

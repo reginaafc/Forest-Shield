@@ -4,5 +4,29 @@
     "temperatura": 40.0,
     "humedad": 40.0,
     "fechaHora": "10/01/2025 16:36"
+  },
+  {
+    "nombre": "Usuario5",
+    "temperatura": 20.0,
+    "humedad": 20.0,
+    "fechaHora": "11/01/2025 12:18"
+  },
+  {
+    "nombre": "2",
+    "temperatura": 10.0,
+    "humedad": 10.0,
+    "fechaHora": "11/01/2025 13:31"
+  },
+  {
+    "nombre": "2",
+    "temperatura": 1.0,
+    "humedad": 1.0,
+    "fechaHora": "11/01/2025 13:36"
+  },
+  {
+    "nombre": "2",
+    "temperatura": 10.0,
+    "humedad": 1.0,
+    "fechaHora": "11/01/2025 13:36"
   }
 ]

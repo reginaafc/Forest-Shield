@@ -1,5 +1,6 @@
 package controller;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
@@ -39,6 +40,7 @@ public class DatosUsuarioController {
             // Mostrar mensaje en consola si no hay un usuario logueado
             System.err.println("No hay un usuario logueado en el sistema.");
         }
+        Platform.runLater(() -> txtNombre.getParent().requestFocus());
     }
 
     /**

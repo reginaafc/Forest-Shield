@@ -143,7 +143,7 @@
             <Pane prefHeight="120.0" prefWidth="140.0" style="-fx-background-color: rgba(0, 0, 0, 0.3); -fx-background-radius: 10; -fx-padding: 10;" GridPane.rowIndex="1" GridPane.columnIndex="0">
                <children>
                   <Label layoutX="20.0" layoutY="5.0" prefHeight="18.0" prefWidth="94.0" style="-fx-font-weight: bold;" text="Alertas activas" />
-                  <ImageView fitHeight="75.0" fitWidth="76.0" layoutX="18.0" layoutY="32.0" opacity="0.66">
+                  <ImageView  fx:id="alertlabel" fitHeight="75.0" fitWidth="76.0" layoutX="18.0" layoutY="32.0" opacity="0.2">
                      <image>
                         <Image url="@../Images/fuego.png" />
                      </image>
@@ -154,17 +154,20 @@
             <Pane prefHeight="100.0" prefWidth="140.0" style="-fx-background-color: rgba(0, 0, 0, 0.3); -fx-background-radius: 10; -fx-padding: 10;" GridPane.rowIndex="1" GridPane.columnIndex="1">
                <children>
                   <Label layoutX="15.0" layoutY="5.0" prefHeight="18.0" prefWidth="144.0" style="-fx-font-weight: bold;" text="Riesgo de incendio" />
-                  <Circle fill="#ff0400" layoutX="30.0" layoutY="50.0" radius="21.0" strokeType="INSIDE">
+                  <Circle fx:id="circle1" fill="#ff0400" layoutX="30.0" layoutY="50.0" radius="21.0" strokeType="INSIDE" opacity="0.3">
+                     <!-- El relleno del círculo es un color rojo (#ff0400). -->
                      <stroke>
                         <LinearGradient endX="1.0" endY="1.0">
                            <stops>
                               <Stop>
                                  <color>
+                                    <!-- El gradiente del borde comienza con un color oliva claro, definido por red=0.7062, green=0.7237, blue=0.4624. -->
                                     <Color red="0.7062621712684631" green="0.7236841917037964" blue="0.46235379576683044" />
                                  </color>
                               </Stop>
                               <Stop offset="1.0">
                                  <color>
+                                    <!-- El gradiente del borde termina con color blanco (red=1.0, green=1.0, blue=1.0). -->
                                     <Color red="1.0" green="1.0" blue="1.0" />
                                  </color>
                               </Stop>
@@ -172,17 +175,20 @@
                         </LinearGradient>
                      </stroke>
                   </Circle>
-                  <Circle fill="#fff81f8d" layoutX="70.0" layoutY="50.0" radius="21.0" strokeType="INSIDE">
+                  <Circle fx:id="circle2" fill="#fff81f8d" layoutX="70.0" layoutY="50.0" radius="21.0" strokeType="INSIDE" opacity="0.3">
+                     <!-- El relleno del círculo es un color rosado traslúcido (#fff81f8d). -->
                      <stroke>
                         <LinearGradient endX="1.0" endY="1.0">
                            <stops>
                               <Stop>
                                  <color>
+                                    <!-- El gradiente del borde comienza con un color oliva claro, definido por red=0.7062, green=0.7237, blue=0.4624. -->
                                     <Color red="0.7062621712684631" green="0.7236841917037964" blue="0.46235379576683044" />
                                  </color>
                               </Stop>
                               <Stop offset="1.0">
                                  <color>
+                                    <!-- El gradiente del borde termina con color blanco (red=1.0, green=1.0, blue=1.0). -->
                                     <Color red="1.0" green="1.0" blue="1.0" />
                                  </color>
                               </Stop>
@@ -190,17 +196,20 @@
                         </LinearGradient>
                      </stroke>
                   </Circle>
-                  <Circle fill="#a5ff1f8a" layoutX="110.0" layoutY="50.0" radius="21.0" strokeType="INSIDE">
+                  <Circle fx:id="circle3" fill="#a5ff1f8a" layoutX="110.0" layoutY="50.0" radius="21.0" strokeType="INSIDE" opacity="0.3">
+                     <!-- El relleno del círculo es un color verde claro traslúcido (#a5ff1f8a). -->
                      <stroke>
                         <LinearGradient endX="1.0" endY="1.0">
                            <stops>
                               <Stop>
                                  <color>
+                                    <!-- El gradiente del borde comienza con un color verde oliva oscuro, definido por red=0.4049, green=0.6973, blue=0.0226. -->
                                     <Color red="0.4049687385559082" green="0.6973684430122375" blue="0.022599902004003525" />
                                  </color>
                               </Stop>
                               <Stop offset="1.0">
                                  <color>
+                                    <!-- El gradiente del borde termina con color blanco (red=1.0, green=1.0, blue=1.0). -->
                                     <Color red="1.0" green="1.0" blue="1.0" />
                                  </color>
                               </Stop>
@@ -208,6 +217,8 @@
                         </LinearGradient>
                      </stroke>
                   </Circle>
+
+
                </children>
             </Pane>
 
