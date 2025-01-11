@@ -1,95 +1,242 @@
 package controller;
 
+import javafx.application.Platform;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.control.MenuButton;
-import javafx.scene.control.TextField;
-import javafx.scene.control.Button;
+import javafx.scene.control.*;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import model.Usuario;
 
 import java.io.IOException;
+import java.util.List;
 
 public class GestionarUsuarioController {
     @FXML
-    private ImageView imvwDatosUsuario;
-
+    private AnchorPane rootPane;
+    @FXML
+    private ImageView imvwDatosUsuario, backgroundImage, logoImage;
     @FXML
     private MenuButton menuTipoUsuario;
-
     @FXML
-    private TextField txtNombreUsuario;
-
+    private TextField txtNombreUsuario, txtEmailUsuario, txtPasswordUsuario;
     @FXML
-    private Button btnCrear;
-
+    private Button btnCrearUsuario;
     @FXML
-    private Label lblDatosUsuario;
-
-    /**
-     * Inicializa el controlador.
-     */
-    public void initialize() {
-        lblDatosUsuario.setText(SesionController.getUsuarioLogueado().getNombre()); // Cambiar por el nombre del usuario logueado
-
-    }
-
-    /**
-     * Maneja la creación de un usuario.
-     */
+    private Label lblDatosUsuario, lblCrearUsuario;
     @FXML
-    private void handleCrearUsuario() {
-        // Método a implementar
+    private VBox vboxUsuarios;
+    @FXML
+    private ScrollPane scrollPaneUsuarios;
+
+    private final GSONController gsonController = new GSONController();
+
+    public void initialize() throws IOException {
+        lblDatosUsuario.setText(SesionController.getUsuarioLogueado().getNombre());
+        Platform.runLater(() -> adjustLayout(rootPane.getWidth(), rootPane.getHeight()));
+        rootPane.widthProperty().addListener((obs, oldVal, newVal) -> adjustLayout(newVal.doubleValue(), rootPane.getHeight()));
+        rootPane.heightProperty().addListener((obs, oldVal, newVal) -> adjustLayout(rootPane.getWidth(), newVal.doubleValue()));
+        adjustLayout(rootPane.getWidth(), rootPane.getHeight());
+        cargarUsuarios();
     }
 
     @FXML
-    private void handleEditarUsuario() {
-        // Implementar la lógica para editar un usuario seleccionado.
+    private void handleCrearUsuario() throws IOException {
+        if (!validarCampos()) {
+            return;
+        }
+
+        Usuario nuevoUsuario = new Usuario(txtNombreUsuario.getText(), menuTipoUsuario.getText(), txtEmailUsuario.getText(), txtPasswordUsuario.getText());
+        List<Usuario> usuarios = gsonController.leerArchivo("usuarios.json", Usuario.class);
+        usuarios.add(nuevoUsuario);
+        gsonController.escribirArchivo("usuarios.json", usuarios);
+
+        limpiarCampos();
+        cargarUsuarios();
     }
 
-    @FXML
-    private void handleEliminarUsuario() {
-        // Implementar la lógica para eliminar un usuario seleccionado.
+    private void cargarUsuarios() throws IOException {
+        List<Usuario> usuarios = gsonController.leerArchivo("usuarios.json", Usuario.class);
+        vboxUsuarios.getChildren().clear();
+
+        for (Usuario usuario : usuarios) {
+            HBox hbox = crearUsuarioHBox(usuario);
+            vboxUsuarios.getChildren().add(hbox);
+        }
     }
 
+    private HBox crearUsuarioHBox(Usuario usuario) {
+        TextField usuarioTextField = new TextField(usuario.getNombre());
+        usuarioTextField.setPromptText(usuario.getNombre());
+        usuarioTextField.setStyle("-fx-background-radius: 30; -fx-background-color: #FFFDFD66;");
+        usuarioTextField.setEditable(false);
 
-    // Navegción entre pantallas
+        ImageView editarImageView = crearImageView("/Images/editar.png", event -> editarUsuario(usuario));
+        ImageView eliminarImageView = crearImageView("/Images/eliminar.png", event -> {
+            try {
+                eliminarUsuario(usuario);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        });
+
+        HBox hbox = new HBox(10);
+        hbox.getChildren().addAll(usuarioTextField, editarImageView, eliminarImageView);
+        return hbox;
+    }
+
+    private ImageView crearImageView(String imagePath, EventHandler<MouseEvent> eventHandler) {
+        ImageView imageView = new ImageView(new Image(getClass().getResourceAsStream(imagePath)));
+        imageView.setFitHeight(27);
+        imageView.setFitWidth(24);
+        imageView.setPickOnBounds(true);
+        imageView.setOnMouseClicked(eventHandler);
+        return imageView;
+    }
+
+    private void editarUsuario(Usuario usuario) {
+        txtNombreUsuario.setText(usuario.getNombre());
+        txtEmailUsuario.setText(usuario.getEmail());
+        txtPasswordUsuario.setText(usuario.getPassword());
+        menuTipoUsuario.setText(usuario.getRol());
+
+        btnCrearUsuario.setText("Guardar");
+        lblCrearUsuario.setText("Editar usuario");
+        btnCrearUsuario.setOnAction(event -> {
+            try {
+                guardarCambiosUsuario(usuario);
+            } catch (IOException e) {
+                mostrarAlerta("Error al guardar los cambios: " + e.getMessage());
+            }
+        });
+    }
+
+    private void guardarCambiosUsuario(Usuario usuario) throws IOException {
+        List<Usuario> usuarios = gsonController.leerArchivo("usuarios.json", Usuario.class);
+
+        for (Usuario u : usuarios) {
+            if (u.getNombre().equals(usuario.getNombre())) {
+                u.setNombre(txtNombreUsuario.getText());
+                u.setEmail(txtEmailUsuario.getText());
+                u.setPassword(txtPasswordUsuario.getText());
+                u.setRol(menuTipoUsuario.getText());
+                break;
+            }
+        }
+
+        gsonController.escribirArchivo("usuarios.json", usuarios);
+        cargarUsuarios();
+        limpiarCampos();
+    }
+
+    private void eliminarUsuario(Usuario usuario) throws IOException {
+        List<Usuario> usuarios = gsonController.leerArchivo("usuarios.json", Usuario.class);
+        usuarios.removeIf(u -> u.getNombre().equals(usuario.getNombre()));
+        gsonController.escribirArchivo("usuarios.json", usuarios);
+        cargarUsuarios();
+    }
+
+    private boolean validarCampos() {
+        if (txtNombreUsuario.getText().trim().isEmpty()) {
+            mostrarAlerta("Error: El campo Nombre está vacío.");
+            txtNombreUsuario.requestFocus();
+            return false;
+        }
+        if (txtPasswordUsuario.getText().trim().isEmpty()) {
+            mostrarAlerta("Error: El campo Contraseña está vacío.");
+            txtPasswordUsuario.requestFocus();
+            return false;
+        }
+        if (menuTipoUsuario.getText().equals("Tipo de usuario")) {
+            mostrarAlerta("Error: Seleccione un tipo de usuario.");
+            menuTipoUsuario.requestFocus();
+            return false;
+        }
+        if (txtEmailUsuario.getText().trim().isEmpty()) {
+            mostrarAlerta("Error: El campo Email está vacío.");
+            txtEmailUsuario.requestFocus();
+            return false;
+        }
+        return true;
+    }
+
+    private void limpiarCampos() {
+        txtNombreUsuario.clear();
+        txtEmailUsuario.clear();
+        txtPasswordUsuario.clear();
+        menuTipoUsuario.setText("Tipo de usuario");
+        resetButtonToCreate();
+    }
+
+    private void resetButtonToCreate() {
+        btnCrearUsuario.setText("Crear");
+        btnCrearUsuario.setOnAction(event -> {
+            try {
+                handleCrearUsuario();
+            } catch (IOException e) {
+                mostrarAlerta("Error al crear el usuario: " + e.getMessage());
+            }
+        });
+    }
+
+    private void mostrarAlerta(String mensaje) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Error");
+        alert.setHeaderText(null);
+        alert.setContentText(mensaje);
+        alert.showAndWait();
+    }
+
+    public void seleccionarRol(ActionEvent actionEvent) {
+        MenuItem item = (MenuItem) actionEvent.getSource();
+        menuTipoUsuario.setText(item.getText());
+    }
+
     public void navegar(MouseEvent event) {
         ImageView selectedImageView = (ImageView) event.getSource();
         PantallasController pc = new PantallasController();
-
-        // Obtener el ID del ImageView seleccionado
-        String selectedImageId = selectedImageView.getId();
-        System.out.println(selectedImageId);
-        String path = "";
-
-        switch (selectedImageId) {
-            case "imvwDashboardPrivilegiado":
-                path = "/Mockups/DashboardPrivilegiadoAdmin.fxml";
-                break;
-            case "imvwMensajeria":
-                path = "/Mockups/Mensajeria.fxml";
-                break;
-            case "imvwDashboard":
-                path = "/Mockups/DashboardAdmin.fxml";
-                break;
-            case "imvwDatosUsuario":
-                path = "/Mockups/DatosUsuario.fxml";
-                break;
-            case "imvwGestionarUsuario":
-                path = "/Mockups/GestionarUsuario.fxml";
-                break;
-        }
+        String path = getPathForImageView(selectedImageView.getId());
 
         try {
-            Stage stage = (Stage)this.imvwDatosUsuario.getScene().getWindow();
+            Stage stage = (Stage) this.imvwDatosUsuario.getScene().getWindow();
             pc.navegar(path, stage);
-        } catch (IOException var3) {
-            IOException e = var3;
+        } catch (IOException e) {
             System.err.println("Error al redireccionar: " + e.getMessage());
         }
-
     }
 
+    private String getPathForImageView(String imageViewId) {
+        switch (imageViewId) {
+            case "imvwDashboardPrivilegiado":
+                return "/Mockups/DashboardPrivilegiadoAdmin.fxml";
+            case "imvwMensajeria":
+                return "/Mockups/Mensajeria.fxml";
+            case "imvwDashboard":
+                return "/Mockups/DashboardAdmin.fxml";
+            case "imvwDatosUsuario":
+                return "/Mockups/DatosUsuario.fxml";
+            case "imvwGestionarUsuario":
+                return "/Mockups/GestionarUsuario.fxml";
+            default:
+                return "";
+        }
+    }
+
+    private void adjustLayout(double width, double height) {
+        if (backgroundImage != null) {
+            backgroundImage.setFitWidth(width);
+            backgroundImage.setFitHeight(height);
+        }
+
+        if (logoImage != null) {
+            logoImage.setLayoutX(width - logoImage.getFitWidth() - 10);
+            logoImage.setLayoutY(height - logoImage.getFitHeight() - 10);
+        }
+    }
 }

@@ -16,6 +16,7 @@ public class PantallasController {
             // Cargar el archivo FXML correspondiente
             FXMLLoader loader = new FXMLLoader(getClass().getResource(URL));
             Parent root = loader.load(); // Cargar el contenido FXML en la escena
+            stage.setResizable(true);
 
             // Crear una nueva escena con el contenido FXML cargado
             Scene scene = new Scene(root);
@@ -31,7 +32,6 @@ public class PantallasController {
     }
 
     public void regresar(Stage stage) {
-
         // Corroborar tipo de usuario para ruta de dashboard
         Usuario usuario = SesionController.getUsuarioLogueado();
         String url = "";

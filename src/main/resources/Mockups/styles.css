@@ -1,0 +1,82 @@
+/*
+ Fondo de la aplicación
+ */
+.root {
+    -fx-background-image: url("/Images/fondo.png");
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center;
+    -fx-background-size: cover; /* Asegura que la imagen  */
+}
+
+.barra-lateral {
+    -fx-background-color: #596b4e99; /* Color de fondo */
+    -fx-pref-width: 10%; /* Ocupa el 20% del ancho del contenedor */
+    -fx-pref-height: 100%; /* Ocupa el 100% de la altura del contenedor */
+    -fx-padding: 10;
+    -fx-spacing: 20; /* Espaciado entre imágenes */
+    -fx-alignment: center; /* Centrar imágenes */
+}
+/* Barra superior */
+.barra-superior {
+    -fx-background-color: #596b4e; /* Color de fondo */
+    -fx-pref-height: 10%; /* Ocupa el 10% de la altura del contenedor */
+    -fx-pref-width: 100%; /* Ocupa siempre el 100% del ancho */
+    -fx-padding: 10;
+    -fx-alignment: center;
+}
+.side-bar-image {
+    -fx-preserve-ratio: true; /* Mantener proporciones */
+}
+/* Contenido de la barra superior */
+.top-bar-content {
+    -fx-padding: 0 10 0 10; /* Espaciado interno horizontal */
+    -fx-alignment: center-left;
+}
+/* Estilo del texto */
+.top-bar-text {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Academy Engraved LET Plain";
+
+}
+/* Estilo del ícono */
+.top-bar-icon {
+    -fx-fit-width: 30px; /* Tamaño del ícono */
+    -fx-fit-height: 30px;
+    -fx-preserve-ratio: true; /* Mantener proporción */
+}
+/* Estilo del Label de temperatura */
+.top-bar-dat {
+    -fx-font-size: 24px; /* Tamaño del texto */
+
+    -fx-font-weight: bold;
+}
+/* Logo en la esquina inferior derecha */
+.logo-icon {
+    -fx-preserve-ratio: true; /* Mantener proporciones */
+    -fx-fit-width: 60px; /* Ancho fijo del ícono */
+    -fx-opacity: 0.9; /* Transparencia opcional */
+}
+/* Estilo de los rectángulos */
+.responsive-rectangle Rectangle {
+    -fx-fill: #0e4d001a;
+    -fx-stroke-width: 1;
+    -fx-arc-height: 10;
+    -fx-arc-width: 10;
+}
+/*Para la letra de la temperatura y humedad*/
+.title-label {
+    -fx-font-family: 'Inter';
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1E1E1EB2;
+    -fx-alignment: center;
+
+}
+
+.value-label {
+    -fx-font-family: 'Inter';
+    -fx-font-size: 37px;
+    -fx-font-weight: bold;
+    -fx-text-fill: black;
+}
