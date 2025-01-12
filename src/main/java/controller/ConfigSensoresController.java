@@ -30,7 +30,7 @@ public class ConfigSensoresController {
     @FXML
     private VBox mainVBox; // El VBox que quieres posicionar
     @FXML
-    private AnchorPane root; // El contenedor principal (AnchorPane)
+    private AnchorPane root, rootPane; // El contenedor principal (AnchorPane)
 
     @FXML
     private TextField txtTemperatura;
@@ -58,6 +58,9 @@ public class ConfigSensoresController {
      * Inicializa el controlador.
      */
     public void initialize() throws IOException {
+        Platform.runLater(() -> adjustLayout(rootPane.getWidth(), rootPane.getHeight()));
+        rootPane.widthProperty().addListener((obs, oldVal, newVal) -> adjustLayout(newVal.doubleValue(), rootPane.getHeight()));
+        rootPane.heightProperty().addListener((obs, oldVal, newVal) -> adjustLayout(rootPane.getWidth(), newVal.doubleValue()));
 
         // Listener para cambios de tamaño del AnchorPane
         root.widthProperty().addListener((observable, oldValue, newValue) -> adjustVBoxSize());
@@ -68,6 +71,19 @@ public class ConfigSensoresController {
         updateTexto();
 
         Platform.runLater(() -> txtHumedad.getParent().requestFocus());
+    }
+
+    private void adjustLayout(double width, double height) {
+        ImageView backgroundImage = (ImageView) rootPane.lookup("#backgroundImage");
+        if (backgroundImage != null) {
+            backgroundImage.setFitWidth(width);
+            backgroundImage.setFitHeight(height);
+        }
+
+        ImageView logoImage = (ImageView) rootPane.lookup("#logoImage");
+        logoImage.fitWidthProperty().bind(rootPane.widthProperty().multiply(0.08)); // 8% del ancho de la ventana
+        logoImage.fitHeightProperty().bind(logoImage.fitWidthProperty()); // Mantener proporción
+
     }
 
     private void updateTexto() throws IOException {
