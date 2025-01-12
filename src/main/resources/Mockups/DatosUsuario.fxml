@@ -20,7 +20,7 @@
          </image>
       </ImageView>
       <!-- Botón para regresar -->
-      <ImageView fx:id="imvwBack" fitHeight="31.0" fitWidth="29.0" onMouseClicked="#navegar" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="imvwBack" fitHeight="30.0" fitWidth="30.0" onMouseClicked="#navegar" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../Images/back.png" />
          </image>
@@ -29,7 +29,7 @@
       </ImageView>
 
       <!-- Contenedor central -->
-      <VBox fx:id="contenedorCentro" alignment="CENTER" opacity="0.77" prefHeight="214.0" prefWidth="200.0" spacing="10" style="-fx-background-color: FFFFFF; -fx-background-radius: 20; -fx-padding: 20;">
+      <VBox fx:id="contenedorCentro" alignment="CENTER" opacity="0.7" prefHeight="214.0" prefWidth="200.0" spacing="10" style="-fx-background-color: FFFFFF; -fx-background-radius: 20; -fx-padding: 20;">
          <children>
             <!-- Icono de usuario -->
             <ImageView fx:id = "userIcon" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
@@ -50,7 +50,7 @@
       </VBox>
 
       <!-- Botón para cerrar sesión -->
-      <ImageView fx:id="imvwLogOut"  fitHeight="30.0" fitWidth="30.0" onMouseClicked="#cerrarSesion" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="imvwLogOut"  fitHeight="22.0" fitWidth="22.0" onMouseClicked="#cerrarSesion" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../Images/logout.png" />
          </image>

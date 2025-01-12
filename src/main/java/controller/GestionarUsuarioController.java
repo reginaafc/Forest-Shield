@@ -44,6 +44,7 @@ public class GestionarUsuarioController {
         rootPane.heightProperty().addListener((obs, oldVal, newVal) -> adjustLayout(rootPane.getWidth(), newVal.doubleValue()));
         adjustLayout(rootPane.getWidth(), rootPane.getHeight());
         cargarUsuarios();
+        Platform.runLater(() -> txtNombreUsuario.getParent().requestFocus());
     }
 
     @FXML

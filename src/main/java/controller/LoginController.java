@@ -57,7 +57,7 @@ public class LoginController {
         double contenedorHeight = height * 0.5;
 
         AnchorPane.setTopAnchor(lblTitulo, height * 0.05);
-        AnchorPane.setTopAnchor(lblSlogan, height * 0.2);
+        AnchorPane.setTopAnchor(lblSlogan, height * 0.15);
 
         lblTitulo.setLayoutX((width - lblTitulo.getWidth()) / 2);
         lblSlogan.setLayoutX((width - lblSlogan.getWidth()) / 2);

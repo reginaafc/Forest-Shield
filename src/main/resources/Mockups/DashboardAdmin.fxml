@@ -60,7 +60,7 @@
                 </Label>
                 <!-- Espaciador para empujar el ícono a la derecha -->
                 <Pane HBox.hgrow="ALWAYS" />
-                <Label styleClass="top-bar-dat" fx:id="lblDatosUsuario" alignment="CENTER_RIGHT" layoutX="427.0" layoutY="13.0" prefHeight="18.0" prefWidth="117.0" style="-fx-font-weight: bold;" text="Admin" textAlignment="RIGHT">
+                <Label styleClass="top-bar-dat" fx:id="lblDatosUsuario" alignment="CENTER_RIGHT" layoutX="427.0" layoutY="13.0" prefHeight="18.0" prefWidth="117.0" text="Admin" textAlignment="RIGHT">
                     <font>
                         <Font size="15.0" />
                     </font>
