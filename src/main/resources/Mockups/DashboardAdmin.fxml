@@ -22,11 +22,6 @@
             <!-- Botones o contenido dentro de la barra -->
             <!-- Espaciador -->
             <Pane VBox.vgrow="always" />
-            <ImageView styleClass="side-bar-image" pickOnBounds="true" fx:id="imvwDashboard" fitHeight="35.0" fitWidth="32.0" layoutX="6.0" layoutY="357.0" onMouseClicked="#navegar">
-                <image>
-                    <Image url="@../Images/home.png" />
-                </image>
-            </ImageView>
             <ImageView styleClass="side-bar-image" pickOnBounds="true" fx:id="imvwMensajeria" fitHeight="36.0" fitWidth="32.0" layoutX="6.0" layoutY="319.0" onMouseClicked="#navegar">
                 <image>
                     <Image url="@../Images/mensaje.png" />
@@ -42,7 +37,6 @@
                     <Image url="@../Images/add.png" />
                 </image>
             </ImageView>
-
         </VBox>
 
         <VBox fx:id="topBar" styleClass="barra-superior" prefHeight="44.0"

@@ -45,10 +45,10 @@
 
       <!-- Contenedor principal -->
       <HBox spacing="20" alignment="CENTER"
-            AnchorPane.topAnchor="60.0"
-            AnchorPane.leftAnchor="60.0"
+            AnchorPane.topAnchor="90.0"
+            AnchorPane.leftAnchor="70.0"
             AnchorPane.rightAnchor="60.0"
-            AnchorPane.bottomAnchor="20.0">
+            AnchorPane.bottomAnchor="30.0">
 
          <!-- Contenedor de "Usuarios actuales" -->
          <VBox spacing="10" alignment="CENTER" prefWidth="300"
@@ -90,7 +90,6 @@
          </VBox>
       </HBox>
 
-
       <!-- Barra superior -->
       <VBox fx:id="topBar" styleClass="barra-superior" prefHeight="44.0"
             AnchorPane.topAnchor="0.0"
@@ -115,6 +114,5 @@
             </ImageView>
          </HBox>
       </VBox>
-
    </children>
 </AnchorPane>
