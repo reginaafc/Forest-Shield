@@ -20,6 +20,7 @@ public class PantallasController {
 
             // Crear una nueva escena con el contenido FXML cargado
             Scene scene = new Scene(root);
+            scene.getStylesheets().add(getClass().getResource("/Mockups/styles.css").toExternalForm());
 
             // Establecer la nueva escena en el stage
             stage.setScene(scene);

@@ -34,9 +34,10 @@
 }
 /* Estilo del texto */
 .top-bar-text {
-    -fx-font-size: 20px;
+    -fx-font-size: 25px;
     -fx-font-weight: bold;
-    -fx-font-family: "Academy Engraved LET Plain";
+    -fx-font-family: "Georgia";
+    -fx-text-fill: black;
 
 }
 /* Estilo del ícono */
@@ -47,15 +48,15 @@
 }
 /* Estilo del Label de temperatura */
 .top-bar-dat {
-    -fx-font-size: 24px; /* Tamaño del texto */
-
-    -fx-font-weight: bold;
+    -fx-font-size: 18px; /* Tamaño del texto */
+    -fx-font-family: "Times New Roman";
+    -fx-text-fill: black;
 }
 /* Logo en la esquina inferior derecha */
 .logo-icon {
     -fx-preserve-ratio: true; /* Mantener proporciones */
     -fx-fit-width: 60px; /* Ancho fijo del ícono */
-    -fx-opacity: 0.9; /* Transparencia opcional */
+    -fx-opacity: 0.62; /* Transparencia opcional */
 }
 /* Estilo de los rectángulos */
 .responsive-rectangle Rectangle {

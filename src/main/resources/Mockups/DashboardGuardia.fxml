@@ -18,6 +18,8 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 <AnchorPane fx:id="rootPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DasboardGuardiaController">
    <children>
       <ImageView fx:id="backgroundImage" layoutX="0" layoutY="0" pickOnBounds="true" preserveRatio="false">
@@ -29,11 +31,7 @@
          <AnchorPane.leftAnchor>0.0</AnchorPane.leftAnchor>
          <AnchorPane.rightAnchor>0.0</AnchorPane.rightAnchor>
       </ImageView>
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#596b4e99" height="10000" layoutX="-2.0" layoutY="-3.0" stroke="TRANSPARENT" strokeType="INSIDE" width="44.0">
-         <AnchorPane.topAnchor>0.0</AnchorPane.topAnchor>
-         <AnchorPane.bottomAnchor>0.0</AnchorPane.bottomAnchor>
-         <AnchorPane.leftAnchor>0.0</AnchorPane.leftAnchor>
-      </Rectangle>
+
 
       <GridPane fx:id="panelIzq" layoutX="53.0" layoutY="80.0" prefHeight="300.0" prefWidth="250.0" AnchorPane.leftAnchor="53.0" AnchorPane.topAnchor="64.0" AnchorPane.bottomAnchor="0" hgap="10" vgap="10">
          <children>
@@ -63,17 +61,13 @@
 
          </children>
       </GridPane>
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#596b4e" width="10000" height="44.0" layoutY="0" stroke="TRANSPARENT" strokeType="INSIDE">
-         <AnchorPane.topAnchor>0.0</AnchorPane.topAnchor>
-         <AnchorPane.leftAnchor>0.0</AnchorPane.leftAnchor>
-         <AnchorPane.rightAnchor>0.0</AnchorPane.rightAnchor>
-      </Rectangle>
-      <ImageView fx:id="logoImage" fitHeight="69.0" fitWidth="76.0" layoutX="527.0" layoutY="332.0" opacity="0.62" pickOnBounds="true" preserveRatio="true">
+
+      <ImageView fx:id="logoIcon" styleClass="logo-icon"
+                 AnchorPane.rightAnchor="20.0"
+                 AnchorPane.bottomAnchor="20.0">
          <image>
             <Image url="@../Images/logo.png" />
          </image>
-         <AnchorPane.bottomAnchor>20.0</AnchorPane.bottomAnchor>
-         <AnchorPane.rightAnchor>20.0</AnchorPane.rightAnchor>
       </ImageView>
       <ImageView fitHeight="37.0" fitWidth="42.0" layoutX="-1.0" layoutY="351.0">
          <AnchorPane.bottomAnchor>0.0</AnchorPane.bottomAnchor>
@@ -83,38 +77,53 @@
          <AnchorPane.topAnchor>0.0</AnchorPane.topAnchor>
          <AnchorPane.rightAnchor>0.0</AnchorPane.rightAnchor>
       </ImageView>
-      <Label fx:id="lblDatosUsuario" alignment="CENTER_RIGHT" layoutX="427.0" layoutY="13.0" prefHeight="18.0" prefWidth="117.0" style="-fx-font-weight: bold;" text="Guardia Forestal 1 " textAlignment="RIGHT">
-         <font>
-            <Font size="15.0" />
-         </font>
-         <AnchorPane.topAnchor>13.0</AnchorPane.topAnchor>
-         <AnchorPane.rightAnchor>20.0</AnchorPane.rightAnchor>
-      </Label>
       <ImageView fitHeight="38.0" fitWidth="200.0" layoutX="41.0" layoutY="2.0">
          <AnchorPane.topAnchor>2.0</AnchorPane.topAnchor>
          <AnchorPane.leftAnchor>41.0</AnchorPane.leftAnchor>
       </ImageView>
-      <ImageView fx:id="imvwMensajeria" fitHeight="36.0" fitWidth="32.0" layoutX="4.0" layoutY="356.0" onMouseClicked="#navegar" pickOnBounds="true">
-         <image>
-            <Image url="@../Images/mensaje.png" />
-         </image>
-         <AnchorPane.bottomAnchor>4.0</AnchorPane.bottomAnchor>
-         <AnchorPane.leftAnchor>4.0</AnchorPane.leftAnchor>
-      </ImageView>
-      <ImageView fx:id="imvwDatosUsuario" fitHeight="27.0" fitWidth="44.0" layoutX="547.0" layoutY="7.0" onMouseClicked="#navegar" pickOnBounds="true">
-         <image>
-            <Image url="@../Images/user.png" />
-         </image>
-         <AnchorPane.topAnchor>7.0</AnchorPane.topAnchor>
-         <AnchorPane.rightAnchor>7.0</AnchorPane.rightAnchor>
-      </ImageView>
-      <Label fx:id="lblTitulo" layoutX="21.0" text="FOREST SHIELD">
-         <font>
-            <Font name="Academy Engraved LET Plain:1.0" size="27.0" />
-         </font>
-         <AnchorPane.topAnchor>21.0</AnchorPane.topAnchor>
-         <AnchorPane.leftAnchor>21.0</AnchorPane.leftAnchor>
-      </Label>
+      <VBox fx:id="sideBar" styleClass="barra-lateral"
+            AnchorPane.topAnchor="0.0"
+            AnchorPane.bottomAnchor="0.0"
+            AnchorPane.leftAnchor="0.0" spacing="20" alignment="CENTER" >
+         <!-- Botones o contenido dentro de la barra -->
+         <!-- Espaciador -->
+         <Pane VBox.vgrow="always" />
+         <ImageView styleClass="side-bar-image" pickOnBounds="true" fx:id="imvwMensajeria" fitHeight="36.0" fitWidth="32.0" layoutX="6.0" layoutY="319.0" onMouseClicked="#navegar">
+            <image>
+               <Image url="@../Images/mensaje.png" />
+            </image>
+         </ImageView>
+
+      </VBox>
+      <VBox fx:id="topBar" styleClass="barra-superior" prefHeight="44.0"
+            AnchorPane.topAnchor="0.0"
+            AnchorPane.leftAnchor="0.0"
+            AnchorPane.rightAnchor="0.0">
+         <!-- Contenido opcional de la barra -->
+
+         <HBox spacing="10" alignment="CENTER" styleClass="top-bar-content">
+            <!-- Texto a la izquierda -->
+            <Label styleClass="top-bar-text" text="FOREST SHIELD">
+               <font>
+                  <Font name="Academy Engraved LET Plain:1.0" size="30.0" />
+               </font>
+            </Label>
+            <!-- Espaciador para empujar el ícono a la derecha -->
+            <Pane HBox.hgrow="ALWAYS" />
+            <Label styleClass="top-bar-dat" fx:id="lblDatosUsuario" alignment="CENTER_RIGHT" layoutX="427.0" layoutY="13.0" prefHeight="18.0" prefWidth="117.0" style="-fx-font-weight: bold;" text="Admin" textAlignment="RIGHT">
+               <font>
+                  <Font size="15.0" />
+               </font>
+            </Label>
+            <!-- Ícono a la derecha -->
+            <ImageView styleClass="top-bar-icon" fx:id="imvwDatosUsuario" fitHeight="27.0" fitWidth="44.0" layoutX="552.0" layoutY="9.0" pickOnBounds="true" onMouseClicked="#navegar">
+               <image>
+                  <Image url="@../Images/user.png" />
+               </image>
+            </ImageView>
+         </HBox>
+
+      </VBox>
 
       <GridPane fx:id="panelDcha" layoutX="310.0" prefHeight="300.0" prefWidth="269.0" AnchorPane.rightAnchor="20" AnchorPane.topAnchor="63.0" AnchorPane.bottomAnchor="0" hgap="10" vgap="10">
          <children>

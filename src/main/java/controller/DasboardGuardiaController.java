@@ -39,7 +39,7 @@ public class DasboardGuardiaController {
     @FXML
     private NumberAxis yAxis;    // Eje Y
     @FXML
-    private ImageView imvwDatosUsuario, imvwMensajeria, alertlabel;
+    private ImageView imvwDatosUsuario, logoIcon, alertlabel;
 
     @FXML
     private Label lblRiesgoIncendio, lblTitulo, lblAlertasActivas, lblDatosUsuario, lblUltimaHumedad, lblCondicionesActuales, lblUltimaTemperatura;
@@ -227,25 +227,11 @@ public class DasboardGuardiaController {
             backgroundImage.setFitHeight(height);
         }
 
-        // Ajusta el logo en la esquina inferior derecha
-        ImageView logoImage = (ImageView) rootPane.lookup("#logoImage");
-        if (logoImage != null) {
-            logoImage.setLayoutX(width - logoImage.getFitWidth() - 10); // 10px de margen
-            logoImage.setLayoutY(height - logoImage.getFitHeight() - 10); // 10px de margen
-        }
+        // Ajustar dinámicamente el tamaño del logo
+        logoIcon.fitWidthProperty().bind(rootPane.widthProperty().multiply(0.08)); // 8% del ancho de la ventana
+        logoIcon.fitHeightProperty().bind(logoIcon.fitWidthProperty()); // Mantener proporción
 
         // Pinnear elementos en anchorpane
-        AnchorPane.setLeftAnchor(imvwMensajeria, 10.0);
-        AnchorPane.setBottomAnchor(imvwMensajeria, 10.0);
-
-        AnchorPane.setRightAnchor(imvwDatosUsuario, 10.0);
-        AnchorPane.setTopAnchor(imvwDatosUsuario, 10.0);
-
-        AnchorPane.setRightAnchor(lblDatosUsuario, imvwDatosUsuario.getFitWidth() + 6);
-        AnchorPane.setTopAnchor(lblDatosUsuario, 14.0);
-
-        AnchorPane.setLeftAnchor(lblTitulo, 10.0);
-        AnchorPane.setTopAnchor(lblTitulo, 6.0);
 
         AnchorPane.setLeftAnchor(panelDcha, (width/2) + 15);
         panelDcha.setPrefWidth((width/2) - 20);

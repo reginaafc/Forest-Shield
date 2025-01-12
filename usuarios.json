@@ -118,11 +118,5 @@
     "rol": "Guardia Forestal",
     "email": "usuario23@example.com",
     "password": "password23"
-  },
-  {
-    "nombre": "122",
-    "rol": "Ciudadano",
-    "email": "12",
-    "password": "12"
   }
 ]

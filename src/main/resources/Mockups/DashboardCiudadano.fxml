@@ -25,7 +25,7 @@
             <Label styleClass="top-bar-text" text="FOREST SHIELD" />
             <Pane HBox.hgrow="ALWAYS" />
             <Label fx:id="lblDatosUsuario" alignment="CENTER_RIGHT" styleClass="top-bar-dat" text="Admin" />
-            <ImageView fx:id="imvwDatosUsuario" fitHeight="27.0" fitWidth="44.0" onMouseClicked="#navegar" styleClass="top-bar-icon">
+            <ImageView fx:id="imvwDatosUsuario" fitHeight="27.0" fitWidth="44.0" onMouseClicked="#navegar" pickOnBounds="true" styleClass="top-bar-icon">
                <image>
                   <Image url="@../Images/user.png" />
                </image>
