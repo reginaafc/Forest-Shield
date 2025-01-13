@@ -34,6 +34,8 @@ public class GestionarUsuarioController {
     private VBox vboxUsuarios;
     @FXML
     private ScrollPane scrollPaneUsuarios;
+    @FXML
+    private VBox topBar, sideBar;
 
     private final GSONController gsonController = new GSONController();
 
@@ -44,6 +46,13 @@ public class GestionarUsuarioController {
         rootPane.heightProperty().addListener((obs, oldVal, newVal) -> adjustLayout(rootPane.getWidth(), newVal.doubleValue()));
         adjustLayout(rootPane.getWidth(), rootPane.getHeight());
         cargarUsuarios();
+        Platform.runLater(() -> txtNombreUsuario.getParent().requestFocus());
+        // Ajusta dinámicamente la altura y el ancho de la barra top-barra
+        topBar.prefHeightProperty().bind(rootPane.heightProperty().multiply(0.1)); // 10% de la altura
+        topBar.prefWidthProperty().bind(rootPane.widthProperty()); // 100% del ancho
+        // Ajusta dinámicamente el ancho y la altura de la barra lateral
+        sideBar.prefWidthProperty().bind(rootPane.widthProperty().multiply(0.07)); // 20% del ancho
+        sideBar.prefHeightProperty().bind(rootPane.heightProperty()); // 100% de la altura
     }
 
     @FXML

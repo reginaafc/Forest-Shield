@@ -18,6 +18,7 @@ public class Main extends Application {
 
             // Configurar la escena
             Scene scene = new Scene(root, 800, 600);
+            scene.getStylesheets().add(getClass().getResource("/Mockups/styles.css").toExternalForm());
             primaryStage.setTitle("Forest Shield");
             primaryStage.setScene(scene);
             primaryStage.setResizable(true);

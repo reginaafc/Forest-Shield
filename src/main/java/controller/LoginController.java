@@ -5,6 +5,7 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
@@ -20,7 +21,7 @@ public class LoginController {
     @FXML
     private TextField txtEmail;
     @FXML
-    private TextField txtPassword;
+    private PasswordField txtPassword;
     @FXML
     private Label lblError;
     @FXML
@@ -56,7 +57,7 @@ public class LoginController {
         double contenedorHeight = height * 0.5;
 
         AnchorPane.setTopAnchor(lblTitulo, height * 0.05);
-        AnchorPane.setTopAnchor(lblSlogan, height * 0.2);
+        AnchorPane.setTopAnchor(lblSlogan, height * 0.15);
 
         lblTitulo.setLayoutX((width - lblTitulo.getWidth()) / 2);
         lblSlogan.setLayoutX((width - lblSlogan.getWidth()) / 2);
@@ -75,7 +76,8 @@ public class LoginController {
         btnIniciarSesion.setPrefWidth(elementWidth);
         btnRegistrarse.setPrefWidth(elementWidth);
 
-        lblError.setLayoutX((contenedorWidth - lblError.getWidth()) / 2);
+        lblError.setPrefWidth(elementWidth);
+        lblError.setLayoutX((width - lblError.getWidth()) / 2);
         lblError.setLayoutY(contenedorCentro.getLayoutY() + contenedorHeight * 0.7);
 
         ImageView backgroundImage = (ImageView) rootPane.lookup("#backgroundImage");
@@ -85,10 +87,9 @@ public class LoginController {
         }
 
         ImageView logoImage = (ImageView) rootPane.lookup("#logoImage");
-        if (logoImage != null) {
-            logoImage.setLayoutX(width - logoImage.getFitWidth() - 10);
-            logoImage.setLayoutY(height - logoImage.getFitHeight() - 10);
-        }
+        logoImage.fitWidthProperty().bind(rootPane.widthProperty().multiply(0.08)); // 8% del ancho de la ventana
+        logoImage.fitHeightProperty().bind(logoImage.fitWidthProperty()); // Mantener proporción
+
     }
 
 
@@ -146,6 +147,7 @@ public class LoginController {
 
             if (!valido) {
                 lblError.setText("Credenciales incorrectas. Verifica tu email y contraseña.");
+                lblError.setVisible(true);
                 System.out.println("Credenciales incorrectas. Verifica tu email y contraseña.");
             }
         } catch (IOException e) {

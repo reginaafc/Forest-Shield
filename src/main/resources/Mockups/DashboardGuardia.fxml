@@ -10,6 +10,7 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.paint.Color?>
 <?import javafx.scene.paint.LinearGradient?>
@@ -18,7 +19,9 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="rootPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DasboardGuardiaController">
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<AnchorPane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" stylesheets="@styles.css" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DasboardGuardiaController">
    <children>
       <ImageView fx:id="backgroundImage" layoutX="0" layoutY="0" pickOnBounds="true" preserveRatio="false">
          <image>
@@ -29,51 +32,60 @@
          <AnchorPane.leftAnchor>0.0</AnchorPane.leftAnchor>
          <AnchorPane.rightAnchor>0.0</AnchorPane.rightAnchor>
       </ImageView>
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#596b4e99" height="10000" layoutX="-2.0" layoutY="-3.0" stroke="TRANSPARENT" strokeType="INSIDE" width="44.0">
-         <AnchorPane.topAnchor>0.0</AnchorPane.topAnchor>
-         <AnchorPane.bottomAnchor>0.0</AnchorPane.bottomAnchor>
-         <AnchorPane.leftAnchor>0.0</AnchorPane.leftAnchor>
-      </Rectangle>
 
-      <GridPane fx:id="panelIzq" layoutX="53.0" layoutY="80.0" prefHeight="300.0" prefWidth="250.0" AnchorPane.leftAnchor="53.0" AnchorPane.topAnchor="64.0" AnchorPane.bottomAnchor="0" hgap="10" vgap="10">
+      <GridPane fx:id="panelIzq" layoutX="53.0" layoutY="80.0" prefHeight="300.0" prefWidth="250.0" AnchorPane.leftAnchor="53.0" AnchorPane.topAnchor="64.0" AnchorPane.bottomAnchor="0" hgap="10" vgap="20">
          <children>
-            <Pane GridPane.rowIndex="0" style="-fx-background-color: rgba(211, 211, 211, 0.3); -fx-background-radius: 10;">
-               <Label layoutX="7.0" text="Humedad" />
-               <BarChart fx:id="barChartTemperatura" layoutX="0.0" layoutY="24.0" prefHeight="118.0" prefWidth="241.0">
-                  <xAxis>
-                     <CategoryAxis fx:id="xAxisTemperatura" side="BOTTOM" />
-                  </xAxis>
-                  <yAxis>
-                     <NumberAxis fx:id="yAxisTemperatura" side="LEFT" />
-                  </yAxis>
-               </BarChart>
-            </Pane>
-            <Pane GridPane.rowIndex="1" style="-fx-background-color: rgba(211, 211, 211, 0.3); -fx-background-radius: 10;" >
-               <Label layoutX="7.0"  text="Temperatura" />
-               <StackedBarChart fx:id="stackedBarChart" layoutX="0.0" layoutY="14.0" prefHeight="173.0" prefWidth="243.0">
-                  <xAxis>
-                     <CategoryAxis fx:id="xAxis" side="BOTTOM" />
-                  </xAxis>
-                  <yAxis>
-                     <NumberAxis fx:id="yAxis" side="LEFT" />
-                  </yAxis>
-               </StackedBarChart>
-            </Pane>
+            <!-- Primer VBox -->
+            <VBox styleClass="responsive-rectangle" GridPane.rowIndex="0" alignment="CENTER" >
+               <!-- Título con fondo en color #E3D7C4 -->
+               <VBox alignment="CENTER" spacing="20" style="-fx-background-color: rgba(226, 223, 215, 0.8); -fx-padding: 15px; -fx-background-radius: 10px 10px 0 0;">
+                  <Label style="-fx-font-family: 'Inter'; -fx-font-weight: bold; -fx-font-size: 18px; -fx-letter-spacing: 2%; -fx-text-fill: #000000;" text="Humedad histórica:" />
+               </VBox>
 
+               <!-- Contenedor principal con fondo en color #DECFB8 -->
+               <VBox alignment="CENTER" prefHeight="100.0" prefWidth="250.0" spacing="20" style="-fx-background-color: rgba(211, 207, 196, 0.8); -fx-padding: 5px; -fx-background-radius: 0 0 10px 10px;">
+                  <BarChart fx:id="barChartTemperatura" layoutX="0.0" layoutY="24.0" prefHeight="118.0" prefWidth="241.0">
+                     <xAxis>
+                        <CategoryAxis fx:id="xAxisTemperatura" side="BOTTOM" />
+                     </xAxis>
+                     <yAxis>
+                        <NumberAxis fx:id="yAxisTemperatura" side="LEFT" />
+                     </yAxis>
+                  </BarChart>
+               </VBox>
+            </VBox>
 
+            <!-- Separación entre VBoxes -->
+            <Pane GridPane.rowIndex="1" prefHeight="8.0" />
+
+            <!-- Segundo VBox -->
+            <VBox styleClass="responsive-rectangle" GridPane.rowIndex="2" alignment="CENTER">
+               <!-- Título con fondo en color #E3D7C4 -->
+               <VBox alignment="CENTER" spacing="20" style="-fx-background-color: rgba(226, 223, 215, 0.8); -fx-padding: 15px; -fx-background-radius: 10px 10px 0 0;">
+                  <Label style="-fx-font-family: 'Inter'; -fx-font-weight: bold; -fx-font-size: 18px; -fx-letter-spacing: 2%; -fx-text-fill: #000000;" text="Temperatura histórica:" />
+               </VBox>
+
+               <!-- Contenedor principal con fondo en color #DECFB8 -->
+               <VBox alignment="CENTER" prefHeight="100.0" prefWidth="250.0" spacing="20" style="-fx-background-color: rgba(211, 207, 196, 0.8); -fx-padding: 5px; -fx-background-radius: 0 0 10px 10px;">
+                  <StackedBarChart fx:id="stackedBarChart" layoutX="0.0" layoutY="14.0" prefHeight="173.0" prefWidth="243.0">
+                     <xAxis>
+                        <CategoryAxis fx:id="xAxis" side="BOTTOM" />
+                     </xAxis>
+                     <yAxis>
+                        <NumberAxis fx:id="yAxis" side="LEFT" />
+                     </yAxis>
+                  </StackedBarChart>
+               </VBox>
+            </VBox>
          </children>
       </GridPane>
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#596b4e" width="10000" height="44.0" layoutY="0" stroke="TRANSPARENT" strokeType="INSIDE">
-         <AnchorPane.topAnchor>0.0</AnchorPane.topAnchor>
-         <AnchorPane.leftAnchor>0.0</AnchorPane.leftAnchor>
-         <AnchorPane.rightAnchor>0.0</AnchorPane.rightAnchor>
-      </Rectangle>
-      <ImageView fx:id="logoImage" fitHeight="69.0" fitWidth="76.0" layoutX="527.0" layoutY="332.0" opacity="0.62" pickOnBounds="true" preserveRatio="true">
+
+      <ImageView fx:id="logoIcon" styleClass="logo-icon"
+                 AnchorPane.rightAnchor="20.0"
+                 AnchorPane.bottomAnchor="20.0">
          <image>
             <Image url="@../Images/logo.png" />
          </image>
-         <AnchorPane.bottomAnchor>20.0</AnchorPane.bottomAnchor>
-         <AnchorPane.rightAnchor>20.0</AnchorPane.rightAnchor>
       </ImageView>
       <ImageView fitHeight="37.0" fitWidth="42.0" layoutX="-1.0" layoutY="351.0">
          <AnchorPane.bottomAnchor>0.0</AnchorPane.bottomAnchor>
@@ -83,155 +95,114 @@
          <AnchorPane.topAnchor>0.0</AnchorPane.topAnchor>
          <AnchorPane.rightAnchor>0.0</AnchorPane.rightAnchor>
       </ImageView>
-      <Label fx:id="lblDatosUsuario" alignment="CENTER_RIGHT" layoutX="427.0" layoutY="13.0" prefHeight="18.0" prefWidth="117.0" style="-fx-font-weight: bold;" text="Guardia Forestal 1 " textAlignment="RIGHT">
-         <font>
-            <Font size="15.0" />
-         </font>
-         <AnchorPane.topAnchor>13.0</AnchorPane.topAnchor>
-         <AnchorPane.rightAnchor>20.0</AnchorPane.rightAnchor>
-      </Label>
       <ImageView fitHeight="38.0" fitWidth="200.0" layoutX="41.0" layoutY="2.0">
          <AnchorPane.topAnchor>2.0</AnchorPane.topAnchor>
          <AnchorPane.leftAnchor>41.0</AnchorPane.leftAnchor>
       </ImageView>
-      <ImageView fx:id="imvwMensajeria" fitHeight="36.0" fitWidth="32.0" layoutX="4.0" layoutY="356.0" onMouseClicked="#navegar" pickOnBounds="true">
-         <image>
-            <Image url="@../Images/mensaje.png" />
-         </image>
-         <AnchorPane.bottomAnchor>4.0</AnchorPane.bottomAnchor>
-         <AnchorPane.leftAnchor>4.0</AnchorPane.leftAnchor>
-      </ImageView>
-      <ImageView fx:id="imvwDatosUsuario" fitHeight="27.0" fitWidth="44.0" layoutX="547.0" layoutY="7.0" onMouseClicked="#navegar" pickOnBounds="true">
-         <image>
-            <Image url="@../Images/user.png" />
-         </image>
-         <AnchorPane.topAnchor>7.0</AnchorPane.topAnchor>
-         <AnchorPane.rightAnchor>7.0</AnchorPane.rightAnchor>
-      </ImageView>
-      <Label fx:id="lblTitulo" layoutX="21.0" text="FOREST SHIELD">
-         <font>
-            <Font name="Academy Engraved LET Plain:1.0" size="27.0" />
-         </font>
-         <AnchorPane.topAnchor>21.0</AnchorPane.topAnchor>
-         <AnchorPane.leftAnchor>21.0</AnchorPane.leftAnchor>
-      </Label>
+      <VBox fx:id="sideBar" styleClass="barra-lateral"
+            AnchorPane.topAnchor="0.0"
+            AnchorPane.bottomAnchor="0.0"
+            AnchorPane.leftAnchor="0.0" spacing="20" alignment="CENTER" >
+         <!-- Botones o contenido dentro de la barra -->
+         <!-- Espaciador -->
+         <Pane VBox.vgrow="always" />
+         <ImageView styleClass="side-bar-image" pickOnBounds="true" fx:id="imvwMensajeria" fitHeight="36.0" fitWidth="32.0" layoutX="6.0" layoutY="319.0" onMouseClicked="#navegar">
+            <image>
+               <Image url="@../Images/mensaje.png" />
+            </image>
+         </ImageView>
+      </VBox>
+
+      <VBox fx:id="topBar" styleClass="barra-superior" prefHeight="44.0"
+            AnchorPane.topAnchor="0.0"
+            AnchorPane.leftAnchor="0.0"
+            AnchorPane.rightAnchor="0.0">
+         <HBox spacing="10" alignment="CENTER" styleClass="top-bar-content">
+            <Label styleClass="top-bar-text" text="FOREST SHIELD">
+               <font>
+                  <Font name="Academy Engraved LET Plain:1.0" size="30.0" />
+               </font>
+            </Label>
+            <Pane HBox.hgrow="ALWAYS" />
+            <Label styleClass="top-bar-dat" fx:id="lblDatosUsuario" alignment="CENTER_RIGHT" text="Admin" textAlignment="RIGHT">
+               <font>
+                  <Font size="15.0" />
+               </font>
+            </Label>
+            <ImageView styleClass="top-bar-icon" fx:id="imvwDatosUsuario" fitHeight="27.0" fitWidth="44.0" pickOnBounds="true" onMouseClicked="#navegar">
+               <image>
+                  <Image url="@../Images/user.png" />
+               </image>
+            </ImageView>
+         </HBox>
+      </VBox>
 
       <GridPane fx:id="panelDcha" layoutX="310.0" prefHeight="300.0" prefWidth="269.0" AnchorPane.rightAnchor="20" AnchorPane.topAnchor="63.0" AnchorPane.bottomAnchor="0" hgap="10" vgap="10">
          <children>
-            <Pane prefHeight="120.0" prefWidth="140.0"  style="-fx-background-color: rgba(0, 0, 0, 0.3); -fx-background-radius: 10; -fx-padding: 10;" GridPane.rowIndex="0" GridPane.columnIndex="0">
-               <children>
-                  <Label layoutX="15.0" layoutY="5.0" prefHeight="18.0" prefWidth="140.0"  style="-fx-font-weight: bold;" text="Temperatura" />
-                  <Label fx:id="lblUltimaTemperatura" layoutX="12.0" layoutY="32.0" prefHeight="83.0" prefWidth="140.0"  text="20º">
+            <VBox styleClass="responsive-rectangle" GridPane.rowIndex="1" GridPane.columnIndex="1" alignment="CENTER">
+               <VBox alignment="CENTER" spacing="20" style="-fx-background-color: rgba(209, 214, 206, 0.8); -fx-background-radius: 10px; -fx-padding: 15px;">
+                  <Label style="-fx-font-family: 'Inter'; -fx-font-weight: bold; -fx-font-size: 18px; -fx-letter-spacing: 2%; -fx-text-fill: #1E1E1E;" text="Temperatura:" />
+               </VBox>
+
+               <VBox alignment="CENTER" prefHeight="100.0" prefWidth="250.0" spacing="20" style="-fx-background-color: rgba(195, 207, 188, 0.8); -fx-background-radius: 10px; -fx-padding: 5px;">
+                  <Label fx:id="lblUltimaTemperatura" alignment="CENTER" prefHeight="83.0" prefWidth="140.0" text="20º">
                      <font>
                         <Font size="60.0" />
                      </font>
                   </Label>
-               </children>
-            </Pane>
+               </VBox>
+            </VBox>
 
-            <Pane prefHeight="100.0" prefWidth="160.0" style="-fx-background-color: rgba(0, 0, 0, 0.3); -fx-background-radius: 10; -fx-padding: 10;" GridPane.rowIndex="0" GridPane.columnIndex="1">
-               <children>
-                  <Label layoutX="15.0" layoutY="5.0" prefHeight="10.0" prefWidth="140.0"  style="-fx-font-weight: bold;" text="Humedad de suelo" />
-                  <Label fx:id="lblUltimaHumedad" layoutX="12.0" layoutY="32.0" prefHeight="83.0" prefWidth="140.0"  text="26%">
+            <VBox styleClass="responsive-rectangle" GridPane.rowIndex="0" GridPane.columnIndex="1" alignment="CENTER">
+               <VBox alignment="CENTER" spacing="20" style="-fx-background-color: rgba(209, 214, 206, 0.8); -fx-background-radius: 10px; -fx-padding: 15px;">
+                  <Label style="-fx-font-family: 'Inter'; -fx-font-weight: bold; -fx-font-size: 18px; -fx-letter-spacing: 2%; -fx-text-fill: #1E1E1E;" text="Humedad:" />
+               </VBox>
+
+               <VBox alignment="CENTER" prefHeight="100.0" prefWidth="250.0" spacing="20" style="-fx-background-color: rgba(195, 207, 188, 0.8); -fx-background-radius: 10px; -fx-padding: 5px;">
+                  <Label fx:id="lblUltimaHumedad" alignment="CENTER" prefHeight="83.0" prefWidth="140.0" text="26%">
                      <font>
                         <Font size="60.0" />
                      </font>
                   </Label>
-               </children>
-            </Pane>
+               </VBox>
+            </VBox>
 
-            <Pane prefHeight="120.0" prefWidth="140.0" style="-fx-background-color: rgba(0, 0, 0, 0.3); -fx-background-radius: 10; -fx-padding: 10;" GridPane.rowIndex="1" GridPane.columnIndex="0">
-               <children>
-                  <Label layoutX="20.0" layoutY="5.0" prefHeight="18.0" prefWidth="94.0" style="-fx-font-weight: bold;" text="Alertas activas" />
-                  <ImageView  fx:id="alertlabel" fitHeight="75.0" fitWidth="76.0" layoutX="18.0" layoutY="32.0" opacity="0.2">
+            <VBox styleClass="responsive-rectangle" GridPane.rowIndex="1" GridPane.columnIndex="0">
+               <VBox alignment="CENTER" spacing="20" style="-fx-background-color: rgba(209, 214, 206, 0.8); -fx-background-radius: 10px; -fx-padding: 15px;">
+                  <Label style="-fx-font-family: 'Inter'; -fx-font-weight: bold; -fx-font-size: 18px; -fx-letter-spacing: 2%; -fx-text-fill: #1E1E1E;" text="Alertas activas" />
+               </VBox>
+
+               <VBox alignment="CENTER" prefHeight="100.0" prefWidth="250.0" spacing="20" style="-fx-background-color: rgba(195, 207, 188, 0.8); -fx-background-radius: 10px; -fx-padding: 5px;">
+                  <ImageView fx:id="alertlabel" fitHeight="100.0" fitWidth="200" opacity="0.2" preserveRatio="true">
                      <image>
                         <Image url="@../Images/fuego.png" />
                      </image>
                   </ImageView>
-               </children>
-            </Pane>
+               </VBox>
+            </VBox>
 
-            <Pane prefHeight="100.0" prefWidth="140.0" style="-fx-background-color: rgba(0, 0, 0, 0.3); -fx-background-radius: 10; -fx-padding: 10;" GridPane.rowIndex="1" GridPane.columnIndex="1">
-               <children>
-                  <Label layoutX="15.0" layoutY="5.0" prefHeight="18.0" prefWidth="144.0" style="-fx-font-weight: bold;" text="Riesgo de incendio" />
-                  <Circle fx:id="circle1" fill="#ff0400" layoutX="30.0" layoutY="50.0" radius="21.0" strokeType="INSIDE" opacity="0.3">
-                     <!-- El relleno del círculo es un color rojo (#ff0400). -->
-                     <stroke>
-                        <LinearGradient endX="1.0" endY="1.0">
-                           <stops>
-                              <Stop>
-                                 <color>
-                                    <!-- El gradiente del borde comienza con un color oliva claro, definido por red=0.7062, green=0.7237, blue=0.4624. -->
-                                    <Color red="0.7062621712684631" green="0.7236841917037964" blue="0.46235379576683044" />
-                                 </color>
-                              </Stop>
-                              <Stop offset="1.0">
-                                 <color>
-                                    <!-- El gradiente del borde termina con color blanco (red=1.0, green=1.0, blue=1.0). -->
-                                    <Color red="1.0" green="1.0" blue="1.0" />
-                                 </color>
-                              </Stop>
-                           </stops>
-                        </LinearGradient>
-                     </stroke>
-                  </Circle>
-                  <Circle fx:id="circle2" fill="#fff81f8d" layoutX="70.0" layoutY="50.0" radius="21.0" strokeType="INSIDE" opacity="0.3">
-                     <!-- El relleno del círculo es un color rosado traslúcido (#fff81f8d). -->
-                     <stroke>
-                        <LinearGradient endX="1.0" endY="1.0">
-                           <stops>
-                              <Stop>
-                                 <color>
-                                    <!-- El gradiente del borde comienza con un color oliva claro, definido por red=0.7062, green=0.7237, blue=0.4624. -->
-                                    <Color red="0.7062621712684631" green="0.7236841917037964" blue="0.46235379576683044" />
-                                 </color>
-                              </Stop>
-                              <Stop offset="1.0">
-                                 <color>
-                                    <!-- El gradiente del borde termina con color blanco (red=1.0, green=1.0, blue=1.0). -->
-                                    <Color red="1.0" green="1.0" blue="1.0" />
-                                 </color>
-                              </Stop>
-                           </stops>
-                        </LinearGradient>
-                     </stroke>
-                  </Circle>
-                  <Circle fx:id="circle3" fill="#a5ff1f8a" layoutX="110.0" layoutY="50.0" radius="21.0" strokeType="INSIDE" opacity="0.3">
-                     <!-- El relleno del círculo es un color verde claro traslúcido (#a5ff1f8a). -->
-                     <stroke>
-                        <LinearGradient endX="1.0" endY="1.0">
-                           <stops>
-                              <Stop>
-                                 <color>
-                                    <!-- El gradiente del borde comienza con un color verde oliva oscuro, definido por red=0.4049, green=0.6973, blue=0.0226. -->
-                                    <Color red="0.4049687385559082" green="0.6973684430122375" blue="0.022599902004003525" />
-                                 </color>
-                              </Stop>
-                              <Stop offset="1.0">
-                                 <color>
-                                    <!-- El gradiente del borde termina con color blanco (red=1.0, green=1.0, blue=1.0). -->
-                                    <Color red="1.0" green="1.0" blue="1.0" />
-                                 </color>
-                              </Stop>
-                           </stops>
-                        </LinearGradient>
-                     </stroke>
-                  </Circle>
+            <VBox styleClass="responsive-rectangle">
+               <VBox alignment="CENTER" spacing="20" style="-fx-background-color: rgba(209, 214, 206, 0.8); -fx-background-radius: 10px; -fx-padding: 15px;">
+                  <Label style="-fx-font-family: 'Inter'; -fx-font-weight: bold; -fx-font-size: 18px; -fx-letter-spacing: 2%; -fx-text-fill: #1E1E1E;" text="Riesgo de incendio" />
+               </VBox>
 
+               <VBox alignment="CENTER" spacing="15" style="-fx-background-color: rgba(195, 207, 188, 0.8); -fx-background-radius: 10px; -fx-padding: 5px;">
+                  <HBox fx:id="hBoxSquares" alignment="CENTER" prefHeight="100" prefWidth="200" spacing="20" style="-fx-padding: 10px;">
+                     <Rectangle fx:id="square1" arcHeight="15.0" arcWidth="15.0" height="50.0" style="-fx-fill: rgba(255, 0, 0, 0.2);" width="50.0" />
+                     <Rectangle fx:id="square2" arcHeight="15.0" arcWidth="15.0" height="50.0" style="-fx-fill: rgba(252, 255, 96, 0.2);" width="50.0" />
+                     <Rectangle fx:id="square3" arcHeight="15.0" arcWidth="15.0" height="50.0" style="-fx-fill: rgba(76, 227, 38, 0.2);" width="50.0" />
 
-               </children>
-            </Pane>
+                  </HBox>
+               </VBox>
+            </VBox>
 
-            <Pane prefHeight="100.0" prefWidth="140.0" style="-fx-padding: 10;" GridPane.rowIndex="2">
-               <Button fx:id="btnAjustar" mnemonicParsing="false" onMouseClicked="#navegar" prefHeight="36.0" prefWidth="144.0" style="-fx-background-color: #596b4e; -fx-background-radius: 30;" text="Ajustar sensores">
+            <VBox styleClass="responsive-rectangle" GridPane.rowIndex="2" GridPane.columnIndex="0" alignment="CENTER">
+               <Button fx:id="btnAjustar" mnemonicParsing="false" onMouseClicked="#navegar" prefHeight="36.0" prefWidth="144.0" style="-fx-background-color: #596b4e; -fx-background-radius: 30; -fx-font-size: 16px;" text="Ajustar sensores">
                   <font>
-                     <Font name="Tw Cen MT Condensed" size="12.0" />
+                     <Font name="Tw Cen MT Condensed" size="16.0" />
                   </font>
-                  <AnchorPane.bottomAnchor>20.0</AnchorPane.bottomAnchor>
-                  <AnchorPane.leftAnchor>326.0</AnchorPane.leftAnchor>
                </Button>
-
-            </Pane>
+            </VBox>
          </children>
       </GridPane>
    </children>

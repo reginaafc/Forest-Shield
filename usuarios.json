@@ -31,7 +31,7 @@
   },
   {
     "nombre": "Usuario6",
-    "rol": "Administrador",
+    "rol": "Guardia Forestal",
     "email": "usuario6@example.com",
     "password": "password6"
   },
@@ -120,9 +120,9 @@
     "password": "password23"
   },
   {
-    "nombre": "122",
+    "nombre": "prueba",
     "rol": "Ciudadano",
-    "email": "12",
-    "password": "12"
+    "email": "prueba",
+    "password": "prueba"
   }
 ]

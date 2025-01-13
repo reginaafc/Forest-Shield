@@ -11,9 +11,7 @@ import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.Pane;
+import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.text.Text;
@@ -21,6 +19,7 @@ import javafx.stage.Stage;
 
 import java.awt.*;
 import java.io.IOException;
+import java.util.IllegalFormatWidthException;
 import java.util.Random;
 
 import javafx.collections.FXCollections;
@@ -39,25 +38,20 @@ public class DasboardGuardiaController {
     @FXML
     private NumberAxis yAxis;    // Eje Y
     @FXML
-    private ImageView imvwDatosUsuario, imvwMensajeria, alertlabel;
+    private ImageView imvwDatosUsuario, logoIcon, alertlabel;
 
     @FXML
     private Label lblRiesgoIncendio, lblTitulo, lblAlertasActivas, lblDatosUsuario, lblUltimaHumedad, lblCondicionesActuales, lblUltimaTemperatura;
 
     @FXML
-    private AnchorPane rootPane;
+    private AnchorPane root;
     @FXML
     private Button btnAjustar;
     @FXML
     private GridPane panelDcha;
-    @FXML
-    private Circle circle1;
 
     @FXML
-    private Circle circle2;
-
-    @FXML
-    private Circle circle3;
+    private javafx.scene.shape.Rectangle square1, square2, square3;
 
     @FXML
     private Rectangle rectanguloGrisClaro;
@@ -90,12 +84,12 @@ public class DasboardGuardiaController {
         mostrarGraficoDeTemperaturas();
 
         // Ajuste inicial
-        Platform.runLater(() -> adjustLayout(rootPane.getWidth(), rootPane.getHeight()));
-        rootPane.widthProperty().addListener((obs, oldVal, newVal) -> adjustLayout(newVal.doubleValue(), rootPane.getHeight()));
-        rootPane.heightProperty().addListener((obs, oldVal, newVal) -> adjustLayout(rootPane.getWidth(), newVal.doubleValue()));
+        Platform.runLater(() -> adjustLayout(root.getWidth(), root.getHeight()));
+        root.widthProperty().addListener((obs, oldVal, newVal) -> adjustLayout(newVal.doubleValue(), root.getHeight()));
+        root.heightProperty().addListener((obs, oldVal, newVal) -> adjustLayout(root.getWidth(), newVal.doubleValue()));
 
         // Ajuste inicial basado en el tamaño de la ventana
-        adjustLayout(rootPane.getWidth(), rootPane.getHeight());
+        adjustLayout(root.getWidth(), root.getHeight());
 
     }
 
@@ -140,118 +134,116 @@ public class DasboardGuardiaController {
             // La luz roja prenderá siempre que haya chispa de gas, a menos que la humedad sea buena
             if (sensorGas && ultimaHumedad <= humedadLimite) {
                 // Cambiar el color a un rojo translúcido
-                circle1.setOpacity(1.0);
+                square1.setFill(Color.rgb(255, 0, 0, 0.8)); // RGB con 50% de opacidad
                 // Activar el modo de alerta
                 modoAlerta();
 
                 // La luz ámbar prenderá si hay presencia de gas y la humedad es buena o si hay altas temperaturas sin humedad buena
             } else if ((sensorGas && (ultimaHumedad > humedadLimite)) || ((ultimaHumedad <= humedadLimite) && (ultimaTemperatura >= temperaturaLimite))) {
-                circle2.setOpacity(1.0);
+                // Crear el color con los valores RGBA
+                Color colorAmbarTranslucido = Color.rgb(252, 255, 96, 0.8);
+                square2.setFill(colorAmbarTranslucido);
 
                 // La luz verde prenderá en los demás casos
             } else {
-                circle3.setOpacity(1.0);
+                square3.setFill(Color.rgb(76, 227, 38, 0.8)); // Color verde translúcido
             }
 
         });
     }
 
-    private void modoAlerta(){
+    private void modoAlerta() {
         alertlabel.setOpacity(1.0); // Prender imagen de fuego
 
-        // Crear popUp de alerta
         // Crear pop-up de alerta
-        Pane popUpPane = new Pane();
-        popUpPane.setPrefHeight(300.0);
-        popUpPane.setPrefWidth(300.0);
+        StackPane popUpPane = new StackPane();
+        popUpPane.setPrefSize(400, 300);
 
-        // Fondo del Pop-Up (opaco)
-        javafx.scene.shape.Rectangle fondoRectangulo = new javafx.scene.shape.Rectangle(0, 0, 400.0, 300.0);
+        // Fondo del Pop-Up
+        javafx.scene.shape.Rectangle fondoRectangulo = new javafx.scene.shape.Rectangle(400.0, 300.0);
         fondoRectangulo.setFill(Color.WHITE);
         fondoRectangulo.setArcWidth(20.0);
         fondoRectangulo.setArcHeight(20.0);
-        popUpPane.getChildren().add(fondoRectangulo);
+        fondoRectangulo.setEffect(new javafx.scene.effect.DropShadow(20, Color.BLACK));
 
-        // Barra superior (de color rojo)
-        javafx.scene.shape.Rectangle barraSuperior = new javafx.scene.shape.Rectangle(0.0, 0.0, 400.0, 50.0);
-        barraSuperior.setFill(Color.web("#a81313ea"));
-        popUpPane.getChildren().add(barraSuperior);
+        // Barra superior (roja, opaca)
+        javafx.scene.shape.Rectangle barraSuperior = new javafx.scene.shape.Rectangle(400.0, 50.0);
+        barraSuperior.setFill(Color.web("#a81313")); // Color rojo completamente opaco
+        barraSuperior.setTranslateY(-125.0); // Coloca la barra en la parte superior del popup
 
         // Imagen de alerta
         ImageView imagenAlerta = new ImageView(new Image(getClass().getResourceAsStream("/Images/alertaAmarilla.png")));
         imagenAlerta.setFitWidth(50.0);
         imagenAlerta.setFitHeight(50.0);
-        imagenAlerta.setLayoutX(175.0);
-        imagenAlerta.setLayoutY(60.0);
-        popUpPane.getChildren().add(imagenAlerta);
 
         // Texto de alerta
-        Text textoAlerta = new Text(150.0, 150.0, "¡Peligro!");
+        Text textoAlerta = new Text("¡Peligro!");
         textoAlerta.setFill(Color.web("#a91111"));
-        textoAlerta.setStyle("-fx-font-size: 30;");
-        popUpPane.getChildren().add(textoAlerta);
+        textoAlerta.setStyle("-fx-font-size: 30; -fx-font-weight: bold;");
 
-        Text descripcionAlerta = new Text(100.0, 190.0, "Incendio en tu zona, tomar precauciones.");
-        popUpPane.getChildren().add(descripcionAlerta);
+        // Descripción de la alerta
+        Text descripcionAlerta = new Text("Incendio en tu zona, tomar precauciones.");
+        descripcionAlerta.setStyle("-fx-font-size: 16; -fx-text-fill: #333;");
 
-        // Label de cierre
+        // Botón de cierre
         Label cerrarLabel = new Label("Enterad@");
-        cerrarLabel.setLayoutX(170.0);
-        cerrarLabel.setLayoutY(230.0);
-        cerrarLabel.setPadding(new javafx.geometry.Insets(10.0, 20.0, 10.0, 20.0));
+        cerrarLabel.setPadding(new javafx.geometry.Insets(10, 20, 10, 20));
         cerrarLabel.setStyle("-fx-background-color: #A91111; -fx-border-radius: 30; -fx-background-radius: 30;");
         cerrarLabel.setTextFill(Color.WHITE);
         cerrarLabel.setOnMouseClicked(event -> cerrarPopUp(event, popUpPane));
-        popUpPane.getChildren().add(cerrarLabel);
 
-        // Agregar el pop-up a la escena
-        rootPane.getChildren().add(popUpPane);
+        // Layout interno del Pop-Up (sin incluir la barra roja)
+        VBox contenidoPopUp = new VBox(20, imagenAlerta, textoAlerta, descripcionAlerta, cerrarLabel);
+        contenidoPopUp.setAlignment(Pos.CENTER);
+        contenidoPopUp.setPrefSize(400, 300);
+        contenidoPopUp.setPadding(new javafx.geometry.Insets(60, 10, 10, 10)); // Espacio debajo de la barra roja
 
+        // Añadir fondo, barra roja y contenido al StackPane
+        popUpPane.getChildren().addAll(fondoRectangulo, contenidoPopUp, barraSuperior);
+
+        // Añadir el pop-up al root
+        root.getChildren().add(popUpPane);
+
+        // Listener para mantener el pop-up centrado
+        root.widthProperty().addListener((observable, oldValue, newValue) -> {
+            popUpPane.setLayoutX((root.getWidth() - popUpPane.getPrefWidth()) / 2);
+        });
+        root.heightProperty().addListener((observable, oldValue, newValue) -> {
+            popUpPane.setLayoutY((root.getHeight() - popUpPane.getPrefHeight()) / 2);
+        });
+
+        // Centrar inicialmente el pop-up
         Platform.runLater(() -> {
-            popUpPane.setLayoutX(((rootPane.getWidth() - popUpPane.getPrefWidth()) / 2) - 50);
-            popUpPane.setLayoutY((rootPane.getHeight() - popUpPane.getPrefHeight()) / 2);
+            popUpPane.setLayoutX((root.getWidth() - popUpPane.getPrefWidth()) / 2);
+            popUpPane.setLayoutY((root.getHeight() - popUpPane.getPrefHeight()) / 2);
         });
     }
 
     // Método para cerrar el Pop-Up
     private void cerrarPopUp(MouseEvent event, Pane popUpPane) {
         // Eliminar el pop-up del contenedor principal
-        rootPane.getChildren().remove(popUpPane);
+        root.getChildren().remove(popUpPane);
     }
 
     private void adjustLayout(double width, double height) {
         // Ajusta la imagen de fondo para cubrir toda la ventana
-        ImageView backgroundImage = (ImageView) rootPane.lookup("#backgroundImage");
+        ImageView backgroundImage = (ImageView) root.lookup("#backgroundImage");
         if (backgroundImage != null) {
             backgroundImage.setFitWidth(width);
             backgroundImage.setFitHeight(height);
         }
 
-        // Ajusta el logo en la esquina inferior derecha
-        ImageView logoImage = (ImageView) rootPane.lookup("#logoImage");
-        if (logoImage != null) {
-            logoImage.setLayoutX(width - logoImage.getFitWidth() - 10); // 10px de margen
-            logoImage.setLayoutY(height - logoImage.getFitHeight() - 10); // 10px de margen
-        }
+        // Ajustar dinámicamente el tamaño del logo
+        logoIcon.fitWidthProperty().bind(root.widthProperty().multiply(0.08)); // 8% del ancho de la ventana
+        logoIcon.fitHeightProperty().bind(logoIcon.fitWidthProperty()); // Mantener proporción
 
         // Pinnear elementos en anchorpane
-        AnchorPane.setLeftAnchor(imvwMensajeria, 10.0);
-        AnchorPane.setBottomAnchor(imvwMensajeria, 10.0);
-
-        AnchorPane.setRightAnchor(imvwDatosUsuario, 10.0);
-        AnchorPane.setTopAnchor(imvwDatosUsuario, 10.0);
-
-        AnchorPane.setRightAnchor(lblDatosUsuario, imvwDatosUsuario.getFitWidth() + 6);
-        AnchorPane.setTopAnchor(lblDatosUsuario, 14.0);
-
-        AnchorPane.setLeftAnchor(lblTitulo, 10.0);
-        AnchorPane.setTopAnchor(lblTitulo, 6.0);
 
         AnchorPane.setLeftAnchor(panelDcha, (width/2) + 15);
         panelDcha.setPrefWidth((width/2) - 20);
 
         // Alinieación de los elementos en el panel izquierdo
-        GridPane panelIzq = (GridPane) rootPane.lookup("#panelIzq");
+        GridPane panelIzq = (GridPane) root.lookup("#panelIzq");
 
         // Ajustar elementos del panel izquierdo
         if (panelIzq != null) {
