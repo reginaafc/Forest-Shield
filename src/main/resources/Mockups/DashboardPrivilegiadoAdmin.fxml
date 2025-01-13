@@ -54,7 +54,6 @@
             AnchorPane.leftAnchor="0.0"
             AnchorPane.rightAnchor="0.0">
          <!-- Contenido opcional de la barra -->
-
          <HBox spacing="10" alignment="CENTER" styleClass="top-bar-content">
             <!-- Texto a la izquierda -->
             <Label styleClass="top-bar-text" text="FOREST SHIELD">
@@ -76,7 +75,6 @@
                </image>
             </ImageView>
          </HBox>
-
       </VBox>
 
       <!-- Área de contenido a la izquierda -->
@@ -93,7 +91,6 @@
                             -fx-letter-spacing: 2%; -fx-text-fill: #000000;"
                          text="Sensores:" />
                </VBox>
-
                <!-- Contenedor principal con fondo en color #DECFB8 -->
                <VBox alignment="CENTER" prefHeight="100.0" prefWidth="250.0" spacing="20"
                      style="-fx-background-color: rgba(211, 207, 196, 0.8); -fx-padding: 5px; -fx-background-radius: 0 0 10px 10px;">
@@ -126,7 +123,6 @@
                   </VBox>
                </VBox>
             </VBox>
-
             <!-- Segundo VBox -->
             <VBox styleClass="responsive-rectangle" GridPane.rowIndex="1" alignment="CENTER">
                <!-- Título con fondo en color #E3D7C4 -->
@@ -136,7 +132,6 @@
                             -fx-letter-spacing: 2%; -fx-text-fill: #000000;"
                          text="Últimos datos recibidos:" />
                </VBox>
-
                <!-- Contenedor principal con fondo en color #DECFB8 -->
                <VBox alignment="CENTER" prefHeight="100.0" prefWidth="250.0" spacing="20"
                      style="-fx-background-color: rgba(211, 207, 196, 0.8); -fx-padding: 5px; -fx-background-radius: 0 0 10px 10px;">
@@ -180,9 +175,6 @@
             </VBox>
          </children>
       </GridPane>
-
-
-
       <!-- Área de contenido a la derecha -->
       <VBox fx:id="rightResponsiveArea" alignment="CENTER" style=" -fx-background-radius: 20px; -fx-padding: 10px;" AnchorPane.leftAnchor="65.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="15.0">
          <!-- Rectángulo de Riesgo de Incendio -->
@@ -190,7 +182,6 @@
             <VBox alignment="CENTER" spacing="20" style="-fx-background-color: rgba(209, 214, 206, 0.8); -fx-background-radius: 10px; -fx-padding: 15px;">
                <Label style="-fx-font-family: 'Inter'; -fx-font-weight: bold; -fx-font-size: 18px; -fx-letter-spacing: 2%; -fx-text-fill: #1E1E1E;" text="Historial de cambios" />
             </VBox>
-
             <VBox alignment="CENTER" spacing="20" style="-fx-background-color: rgba(195, 207, 188, 0.8); -fx-background-radius: 10px; -fx-padding: 5px;">
                <ScrollPane layoutX="334.0" layoutY="121.0" prefHeight="138.0" prefWidth="235.0" fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="ALWAYS">
                   <content>

@@ -82,7 +82,7 @@
                <items>
                   <MenuItem mnemonicParsing="false" onAction="#seleccionarRol" text="Ciudadano" />
                   <MenuItem mnemonicParsing="false" onAction="#seleccionarRol" text="Guardia Forestal" />
-                  <MenuItem mnemonicParsing="false" onAction="#seleccionarRol" text="Admin" />
+                  <MenuItem mnemonicParsing="false" onAction="#seleccionarRol" text="Administrador" />
                </items>
             </MenuButton>
             <Button fx:id="btnCrearUsuario" onAction="#handleCrearUsuario" text="Crear"
