@@ -29,13 +29,13 @@ public class DatosUsuarioController {
     private ImageView logoImage;
 
     @FXML
-    private TextField txtNombre;
+    private Label txtNombre;
 
     @FXML
-    private TextField txtEmail;
+    private Label txtEmail;
 
     @FXML
-    private TextField txtTipoUsuario;
+    private Label txtTipoUsuario;
 
     @FXML
     private ImageView imvwBack;
@@ -54,9 +54,9 @@ public class DatosUsuarioController {
         Usuario usuarioLogueado = SesionController.getUsuarioLogueado();
 
         if (usuarioLogueado != null) {
-            txtNombre.setText(usuarioLogueado.getNombre());
-            txtEmail.setText(usuarioLogueado.getEmail());
-            txtTipoUsuario.setText(usuarioLogueado.getRol());
+            txtNombre.setText("Nombre de usuario: " + usuarioLogueado.getNombre());
+            txtEmail.setText("Email: " + usuarioLogueado.getEmail());
+            txtTipoUsuario.setText("Tipo de usuario: " + usuarioLogueado.getRol());
         } else {
             System.err.println("No hay un usuario logueado en el sistema.");
         }

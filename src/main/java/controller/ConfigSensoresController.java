@@ -42,6 +42,9 @@ public class ConfigSensoresController {
     private Label lblMensajeConfirmacion;
 
     @FXML
+    private Label lblError;
+
+    @FXML
     private Button btnAceptar;
 
     @FXML
@@ -84,6 +87,7 @@ public class ConfigSensoresController {
         logoImage.fitWidthProperty().bind(rootPane.widthProperty().multiply(0.08)); // 8% del ancho de la ventana
         logoImage.fitHeightProperty().bind(logoImage.fitWidthProperty()); // Mantener proporción
 
+
     }
 
     private void updateTexto() throws IOException {
@@ -113,6 +117,7 @@ public class ConfigSensoresController {
 
             // Mostrar mensaje de confirmación
             lblMensajeConfirmacion.setText("Umbrales guardados correctamente");
+            lblMensajeConfirmacion.setTextFill(javafx.scene.paint.Color.GREEN);
             lblMensajeConfirmacion.setVisible(true);
 
             System.out.println("Límites guardados: Temperatura = " + limiteTemperatura + ", Humedad = " + limiteHumedad);
@@ -131,6 +136,10 @@ public class ConfigSensoresController {
         try {
             return Double.parseDouble(valor);
         } catch (NumberFormatException e) {
+            lblMensajeConfirmacion.setText("Valores no válidos. Intenta de nuevo.");
+            lblMensajeConfirmacion.setTextFill(javafx.scene.paint.Color.RED);
+            lblMensajeConfirmacion.setVisible(true);
+
             throw new IllegalArgumentException("Por favor, introduce un valor numérico válido para " + campo + ".");
         }
     }
