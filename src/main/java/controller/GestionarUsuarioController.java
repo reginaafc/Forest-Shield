@@ -86,17 +86,21 @@ public class GestionarUsuarioController {
         usuarioTextField.setStyle("-fx-background-radius: 30; -fx-background-color: #FFFDFD66;");
         usuarioTextField.setEditable(false);
 
-        ImageView editarImageView = crearImageView("/Images/editar.png", event -> editarUsuario(usuario));
-        ImageView eliminarImageView = crearImageView("/Images/eliminar.png", event -> {
-            try {
-                eliminarUsuario(usuario);
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-        });
-
         HBox hbox = new HBox(10);
-        hbox.getChildren().addAll(usuarioTextField, editarImageView, eliminarImageView);
+        if (usuario.getNombre().equals("1")) {
+            hbox.getChildren().addAll(usuarioTextField);
+        } else {
+            ImageView editarImageView = crearImageView("/Images/editar.png", event -> editarUsuario(usuario));
+            ImageView eliminarImageView = crearImageView("/Images/eliminar.png", event -> {
+                try {
+                    eliminarUsuario(usuario);
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
+            hbox.getChildren().addAll(usuarioTextField, editarImageView, eliminarImageView);
+        }
+
         return hbox;
     }
 

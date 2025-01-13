@@ -34,5 +34,17 @@
     "temperatura": 25.0,
     "humedad": 12.0,
     "fechaHora": "13/01/2025 10:31"
+  },
+  {
+    "nombre": "2",
+    "temperatura": 25.0,
+    "humedad": 12.0,
+    "fechaHora": "13/01/2025 10:52"
+  },
+  {
+    "nombre": "2",
+    "temperatura": 40.0,
+    "humedad": 10.0,
+    "fechaHora": "13/01/2025 10:54"
   }
 ]
