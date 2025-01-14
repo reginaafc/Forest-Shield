@@ -6,60 +6,66 @@
 <?import javafx.scene.shape.*?>
 <?import javafx.scene.text.*?>
 
+<!-- Pantalla de Dashboard para el Administrador -->
 <AnchorPane fx:id="root" prefHeight="600" prefWidth="800" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DashboardAdminController">
     <children>
+        <!-- Imagen de fondo -->
         <ImageView fx:id="backgroundImage" fitHeight="1024.0" fitWidth="1030.0" layoutY="0" pickOnBounds="true" preserveRatio="false">
             <image>
                 <Image url="@../Images/fondo.png" />
             </image>
 
         </ImageView>
-
+        <!-- Barra lateral -->
         <VBox fx:id="sideBar" styleClass="barra-lateral"
               AnchorPane.topAnchor="0.0"
               AnchorPane.bottomAnchor="0.0"
               AnchorPane.leftAnchor="0.0" spacing="20" alignment="CENTER" >
-            <!-- Botones o contenido dentro de la barra -->
-            <!-- Espaciador -->
+
+            <!-- Espaciador para empujar los elementos al centro -->
             <Pane VBox.vgrow="always" />
+            <!-- Icono de mensajería -->
             <ImageView styleClass="side-bar-image" pickOnBounds="true" fx:id="imvwMensajeria" fitHeight="36.0" fitWidth="32.0" layoutX="6.0" layoutY="319.0" onMouseClicked="#navegar">
                 <image>
                     <Image url="@../Images/mensaje.png" />
                 </image>
             </ImageView>
+            <!-- Icono de dashboard privilegiado -->
             <ImageView styleClass="side-bar-image" pickOnBounds="true" fx:id="imvwDashboardPrivilegiado" fitHeight="35.0" fitWidth="32.0" layoutX="6.0" layoutY="278.0" onMouseClicked="#navegar">
                 <image>
                     <Image url="@../Images/stats.png" />
                 </image>
             </ImageView>
+            <!-- Icono de gestión de usuarios -->
             <ImageView styleClass="side-bar-image" pickOnBounds="true" fx:id="imvwGestionarUsuario" fitHeight="35.0" fitWidth="32.0" layoutX="6.0" layoutY="237.0" onMouseClicked="#navegar">
                 <image>
                     <Image url="@../Images/add.png" />
                 </image>
             </ImageView>
         </VBox>
-
+        <!-- Barra superior -->
         <VBox fx:id="topBar" styleClass="barra-superior" prefHeight="44.0"
               AnchorPane.topAnchor="0.0"
               AnchorPane.leftAnchor="0.0"
               AnchorPane.rightAnchor="0.0">
-            <!-- Contenido opcional de la barra -->
 
             <HBox spacing="10" alignment="CENTER" styleClass="top-bar-content">
-                <!-- Texto a la izquierda -->
+                <!-- Título principal -->
                 <Label styleClass="top-bar-text" text="FOREST SHIELD">
                     <font>
                         <Font name="Academy Engraved LET Plain:1.0" size="30.0" />
                     </font>
                 </Label>
-                <!-- Espaciador para empujar el ícono a la derecha -->
+                <!-- Espaciador para empujar los elementos a la derecha -->
                 <Pane HBox.hgrow="ALWAYS" />
-                <Label styleClass="top-bar-dat" fx:id="lblDatosUsuario" alignment="CENTER_RIGHT" layoutX="427.0" layoutY="13.0" prefHeight="18.0" prefWidth="117.0" text="Admin" textAlignment="RIGHT">
+
+                <!-- Información del usuario -->
+                <Label styleClass="top-bar-dat" fx:id="lblDatosUsuario" alignment="CENTER_RIGHT" text="Admin" textAlignment="RIGHT">
                     <font>
                         <Font size="15.0" />
                     </font>
                 </Label>
-                <!-- Ícono a la derecha -->
+                <!-- Icono del usuario -->
                 <ImageView styleClass="top-bar-icon" fx:id="imvwDatosUsuario" fitHeight="27.0" fitWidth="44.0" layoutX="552.0" layoutY="9.0" pickOnBounds="true" onMouseClicked="#navegar">
                     <image>
                         <Image url="@../Images/user.png" />
@@ -75,7 +81,7 @@
             <VBox alignment="CENTER" style="-fx-padding: 10px;">
                 <Label fx:id="lblCondicionesActuales" alignment="CENTER" style="-fx-font-family: 'Inter'; -fx-font-weight: bold; -fx-line-height: 48.41px; -fx-letter-spacing: 2%; -fx-text-fill: #1E1E1E;" text="Condiciones actuales" />
             </VBox>
-            <!-- Rectángulo de Temperatura -->
+            <!-- Panel de Temperatura -->
             <VBox spacing="10" style="-fx-padding: 30px;">
                 <StackPane fx:id="tempPane" alignment="CENTER" prefHeight="115.0" prefWidth="296.0" style="-fx-background-color: rgba(0, 0, 0, 0.2); -fx-background-radius: 30px; -fx-effect: innershadow(gaussian, rgba(0, 0, 0, 0.2), 4, 0, 0, 4);">
                     <VBox alignment="CENTER" spacing="10">
@@ -91,7 +97,7 @@
                     </VBox>
                 </StackPane>
             </VBox>
-            <!-- Rectángulo de Humedad -->
+            <!-- Panel de Humedad -->
             <VBox style="-fx-padding: 30px;">
                 <StackPane fx:id="humPane" prefHeight="115.0" prefWidth="293.0" style="-fx-background-color: rgba(0, 0, 0, 0.2); -fx-background-radius: 30px; -fx-effect: innershadow(gaussian, rgba(0, 0, 0, 0.2), 4, 0, 0, 4);">
                     <VBox alignment="CENTER" spacing="10">
@@ -107,7 +113,7 @@
         </VBox>
         <!-- Área de contenido a la derecha -->
         <VBox fx:id="rightResponsiveArea" alignment="CENTER" layoutX="614.0" layoutY="165.0" prefHeight="683.0" prefWidth="367.0" style=" -fx-background-radius: 20px; -fx-padding: 10px;" AnchorPane.bottomAnchor="176.0" AnchorPane.leftAnchor="614.0" AnchorPane.rightAnchor="49.0" AnchorPane.topAnchor="165.0">
-            <!-- Rectángulo de Riesgo de Incendio -->
+            <!-- Panel de Riesgo de Incendio -->
             <VBox styleClass="responsive-rectangle">
                 <VBox alignment="CENTER" spacing="20" style="-fx-background-color: rgba(209, 214, 206, 0.8); -fx-background-radius: 10px; -fx-padding: 15px;">
                     <Label style="-fx-font-family: 'Inter'; -fx-font-weight: bold; -fx-font-size: 18px; -fx-letter-spacing: 2%; -fx-text-fill: #1E1E1E;" text="Riesgo de incendio" />
@@ -125,7 +131,7 @@
 
             <!-- Espacio entre elementos -->
             <VBox prefHeight="150.0" prefWidth="316.0" />
-            <!-- Rectángulo de Alertas Activas -->
+            <!-- Panel de Alertas Activas -->
             <VBox styleClass="responsive-rectangle">
                 <VBox alignment="CENTER" spacing="20" style="-fx-background-color: rgba(209, 214, 206, 0.8); -fx-background-radius: 10px; -fx-padding: 15px;">
                     <Label style="-fx-font-family: 'Inter'; -fx-font-weight: bold; -fx-font-size: 18px; -fx-letter-spacing: 2%; -fx-text-fill: #1E1E1E;" text="Alertas activas" />
@@ -149,8 +155,5 @@
                 <Image url="@../Images/logo.png" />
             </image>
         </ImageView>
-
-
-
     </children>
 </AnchorPane>

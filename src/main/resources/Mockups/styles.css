@@ -1,12 +1,6 @@
 /*
  Fondo de la aplicación
  */
-.root {
-    -fx-background-image: url("/Images/fondo.png");
-    -fx-background-repeat: no-repeat;
-    -fx-background-position: center;
-    -fx-background-size: cover; /* Asegura que la imagen  */
-}
 
 .barra-lateral {
     -fx-background-color: #596b4e99; /* Color de fondo */

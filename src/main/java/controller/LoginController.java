@@ -155,7 +155,6 @@ public class LoginController {
         }
     }
 
-
     // Redireccionar
     public void redireccionar() {
         try{

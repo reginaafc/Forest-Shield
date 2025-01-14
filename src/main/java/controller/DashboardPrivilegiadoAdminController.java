@@ -51,7 +51,7 @@ public class DashboardPrivilegiadoAdminController {
      * Inicializa el controlador.
      */
     public void initialize() {
-        lblDatosUsuario.setText(SesionController.getUsuarioLogueado().getNombre()); // Cambiar por el nombre del usuario logueado
+        lblDatosUsuario.setText(SesionController.getUsuarioLogueado().getRol() + ": " + SesionController.getUsuarioLogueado().getNombre()); // Cambiar por el nombre del usuario logueado
         cargarHistorialDeCambios();
 
         // Ajuste inicial

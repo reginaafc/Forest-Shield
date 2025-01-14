@@ -33,9 +33,7 @@ public class DatosSensoresController {
 
     // Método para obtener la instancia única
     public static DatosSensoresController getInstance() {
-        if (instancia == null) {
-            instancia = new DatosSensoresController();
-        }
+        instancia = new DatosSensoresController();
         return instancia;
     }
 

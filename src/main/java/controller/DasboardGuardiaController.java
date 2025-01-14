@@ -57,13 +57,12 @@ public class DasboardGuardiaController {
     private Rectangle rectanguloGrisClaro;
 
 
-
     /**
      * Inicializa el controlador.
      */
     public void initialize() {
         actualizarIndicadores();
-        lblDatosUsuario.setText(SesionController.getUsuarioLogueado().getNombre()); // Cambiar por el nombre del usuario logueado
+        lblDatosUsuario.setText(SesionController.getUsuarioLogueado().getRol() + ": " + SesionController.getUsuarioLogueado().getNombre()); // Cambiar por el nombre del usuario logueado
 
         // Obtener instancia de DatosManager
         DatosSensoresController datosManager = DatosSensoresController.getInstance();
@@ -92,8 +91,6 @@ public class DasboardGuardiaController {
         adjustLayout(root.getWidth(), root.getHeight());
 
     }
-
-
 
     /**
      * Actualiza la opacidad de los rectángulos en función de las condiciones.
@@ -128,27 +125,28 @@ public class DasboardGuardiaController {
 
         // Simular el valor del sensor de gas (true o false)
         boolean sensorGas = new Random().nextBoolean();
+        System.out.println("Sensor de gas: " + sensorGas);
+        System.out.println("Límite humedad: " + humedadLimite);
+        System.out.println("Última humedad: " + ultimaHumedad);
+        System.out.println("Límite temperatura: " + temperaturaLimite);
+        System.out.println("Última temperatura: " + ultimaTemperatura);
 
-        // Lógica para los rectángulos
+
         Platform.runLater(() -> {
-            // La luz roja prenderá siempre que haya chispa de gas, a menos que la humedad sea buena
-            if (sensorGas && ultimaHumedad <= humedadLimite) {
+            // La luz roja prenderá siempre que haya chispa de gas y mala humedad
+            if (sensorGas && ultimaHumedad < humedadLimite) {
                 // Cambiar el color a un rojo translúcido
                 square1.setFill(Color.rgb(255, 0, 0, 0.8)); // RGB con 50% de opacidad
                 // Activar el modo de alerta
                 modoAlerta();
+            } else if ((ultimaHumedad >= humedadLimite) && (ultimaTemperatura < temperaturaLimite)) {  // La luz verde prenderá si la humedad es buena y la temperatura está dentro del límite
+                square3.setFill(Color.rgb(76, 227, 38, 0.8)); // Color verde translúcido
 
-                // La luz ámbar prenderá si hay presencia de gas y la humedad es buena o si hay altas temperaturas sin humedad buena
-            } else if ((sensorGas && (ultimaHumedad > humedadLimite)) || ((ultimaHumedad <= humedadLimite) && (ultimaTemperatura >= temperaturaLimite))) {
+            } else {
                 // Crear el color con los valores RGBA
                 Color colorAmbarTranslucido = Color.rgb(252, 255, 96, 0.8);
                 square2.setFill(colorAmbarTranslucido);
-
-                // La luz verde prenderá en los demás casos
-            } else {
-                square3.setFill(Color.rgb(76, 227, 38, 0.8)); // Color verde translúcido
             }
-
         });
     }
 
@@ -325,7 +323,6 @@ public class DasboardGuardiaController {
         // Asignar las series al gráfico
         stackedBarChart.setData(seriesList);
     }
-
 
 
     private void mostrarGraficoDeTemperaturas() {

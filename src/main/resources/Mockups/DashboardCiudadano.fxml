@@ -5,16 +5,14 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.shape.*?>
 
+<!-- Pantalla de Dashboard para el ciudadano -->
 <AnchorPane fx:id="root" prefHeight="600.0" prefWidth="800.0" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DashboardCiudadanoController">
    <children>
       <ImageView fx:id="backgroundImage" fitHeight="1024.0" fitWidth="1030.0" layoutY="0" pickOnBounds="true" preserveRatio="false">
          <image>
             <Image url="@../Images/fondo.png" />
          </image>
-
       </ImageView>
-
-
 
       <!-- Barra lateral responsive -->
       <VBox fx:id="sideBar" alignment="CENTER" prefHeight="748.0" prefWidth="20.0" spacing="20" styleClass="barra-lateral" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0" />
@@ -47,7 +45,6 @@
                   <VBox alignment="CENTER" style="-fx-padding: 10px;">
                      <Label fx:id="labeltempCiu" style="-fx-font-family: 'Inter';     -fx-font-size: 37px;     -fx-font-weight: bold;     -fx-text-fill: black;" text="23º" />
                   </VBox>
-
                   <!-- Etiqueta de descripción -->
                   <VBox alignment="CENTER" style="-fx-padding: 5px;">
                      <Label styleClass="title-label  " text="Temperatura" />
@@ -69,6 +66,7 @@
             </StackPane>
          </VBox>
       </VBox>
+
       <!-- Área de contenido a la derecha -->
       <VBox fx:id="rightResponsiveArea" alignment="CENTER" layoutX="614.0" layoutY="165.0" prefHeight="683.0" prefWidth="367.0" style="-fx-background-radius: 20px; -fx-padding: 10px;" AnchorPane.bottomAnchor="176.0" AnchorPane.leftAnchor="614.0" AnchorPane.rightAnchor="49.0" AnchorPane.topAnchor="165.0">
          <VBox styleClass="responsive-rectangle" VBox.vgrow="ALWAYS">
@@ -98,8 +96,7 @@
          </VBox>
       </VBox>
 
-      <!--
-            LOGO DE LA DERECHA-->
+      <!--LOGO DE LA DERECHA-->
       <ImageView fx:id="logoIcon" styleClass="logo-icon"
                  AnchorPane.rightAnchor="20.0"
                  AnchorPane.bottomAnchor="20.0">
@@ -107,8 +104,5 @@
             <Image url="@../Images/logo.png" />
          </image>
       </ImageView>
-
    </children>
-
 </AnchorPane>
-
