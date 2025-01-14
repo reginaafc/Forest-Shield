@@ -18,110 +18,146 @@
     "password": "3"
   },
   {
-    "nombre": "Usuario4",
-    "rol": "Ciudadano",
-    "email": "usuario4@example.com",
-    "password": "password4"
-  },
-  {
-    "nombre": "Usuario5",
-    "rol": "Guardia Forestal",
-    "email": "usuario5@example.com",
-    "password": "password5"
-  },
-  {
-    "nombre": "Usuario6",
-    "rol": "Guardia Forestal",
-    "email": "usuario6@example.com",
-    "password": "password6"
-  },
-  {
-    "nombre": "Usuario7",
-    "rol": "Ciudadano",
-    "email": "usuario7@example.com",
-    "password": "password7"
-  },
-  {
-    "nombre": "Usuario8",
-    "rol": "Guardia Forestal",
-    "email": "usuario8@example.com",
-    "password": "password8"
-  },
-  {
-    "nombre": "Usuario9",
+    "nombre": "Regina",
     "rol": "Administrador",
-    "email": "usuario9@example.com",
-    "password": "password9"
+    "email": "regina@gmail.com",
+    "password": "copito"
   },
   {
-    "nombre": "Usuario10",
+    "nombre": "Abdel",
+    "rol": "Guardia Forestal",
+    "email": "abdel@gmail.com",
+    "password": "abdel123"
+  },
+  {
+    "nombre": "Sonia",
     "rol": "Ciudadano",
-    "email": "usuario10@example.com",
-    "password": "password10"
+    "email": "sonia@gmail.com",
+    "password": "sonia123"
   },
   {
-    "nombre": "Usuario11",
-    "rol": "Guardia Forestal",
-    "email": "usuario11@example.com",
-    "password": "password11"
-  },
-  {
-    "nombre": "Usuario12",
+    "nombre": "Flavia",
     "rol": "Administrador",
-    "email": "usuario12@example.com",
-    "password": "password12"
+    "email": "fla@example.com",
+    "password": "password123"
   },
   {
-    "nombre": "Usuario13",
+    "nombre": "María González",
     "rol": "Ciudadano",
-    "email": "usuario13@example.com",
-    "password": "password13"
+    "email": "maria.gonzalez@example.com",
+    "password": "password456"
   },
   {
-    "nombre": "Usuario14",
+    "nombre": "Pedro Sánchez",
     "rol": "Guardia Forestal",
-    "email": "usuario14@example.com",
-    "password": "password14"
+    "email": "pedro.sanchez@example.com",
+    "password": "password789"
   },
   {
-    "nombre": "Usuario17",
-    "rol": "Guardia Forestal",
-    "email": "usuario17@example.com",
-    "password": "password17"
-  },
-  {
-    "nombre": "Usuario18",
-    "rol": "Administrador",
-    "email": "usuario18@example.com",
-    "password": "password18"
-  },
-  {
-    "nombre": "Usuario19",
+    "nombre": "Lucía Fernández",
     "rol": "Ciudadano",
-    "email": "usuario19@example.com",
-    "password": "password19"
+    "email": "lucia.fernandez@example.com",
+    "password": "password321"
   },
   {
-    "nombre": "Usuario20",
+    "nombre": "Javier Torres",
+    "rol": "Ciudadano",
+    "email": "javier.torres@example.com",
+    "password": "password654"
+  },
+  {
+    "nombre": "Ana Martínez",
     "rol": "Guardia Forestal",
-    "email": "usuario20@example.com",
-    "password": "password20"
+    "email": "ana.martinez@example.com",
+    "password": "password987"
   },
   {
-    "nombre": "Usuario21",
+    "nombre": "Laura Pérez",
+    "rol": "Ciudadano",
+    "email": "laura.perez@example.com",
+    "password": "password147"
+  },
+  {
+    "nombre": "Miguel Herrera",
+    "rol": "Guardia Forestal",
+    "email": "miguel.herrera@example.com",
+    "password": "password258"
+  },
+  {
+    "nombre": "Carmen Castillo",
     "rol": "Administrador",
-    "email": "usuario22@example.com",
-    "password": "password21"
+    "email": "carmen.castillo@example.com",
+    "password": "password369"
   },
   {
-    "nombre": "Usuario23",
+    "nombre": "Sofía Romero",
+    "rol": "Ciudadano",
+    "email": "sofia.romero@example.com",
+    "password": "password741"
+  },
+  {
+    "nombre": "Luis Domínguez",
     "rol": "Guardia Forestal",
-    "email": "usuario23@example.com",
-    "password": "password23"
+    "email": "luis.dominguez@example.com",
+    "password": "password852"
+  },
+  {
+    "nombre": "Beatriz Vega",
+    "rol": "Administrador",
+    "email": "beatriz.vega@example.com",
+    "password": "password963"
+  },
+  {
+    "nombre": "Pablo Ruiz",
+    "rol": "Ciudadano",
+    "email": "pablo.ruiz@example.com",
+    "password": "password1234"
+  },
+  {
+    "nombre": "Claudia Ortega",
+    "rol": "Guardia Forestal",
+    "email": "claudia.ortega@example.com",
+    "password": "password5678"
+  },
+  {
+    "nombre": "Fernando Silva",
+    "rol": "Guardia Forestal",
+    "email": "fernando.silva@example.com",
+    "password": "password91011"
+  },
+  {
+    "nombre": "Andrea Morales",
+    "rol": "Administrador",
+    "email": "andrea.morales@example.com",
+    "password": "password11213"
+  },
+  {
+    "nombre": "Isabel Álvarez",
+    "rol": "Ciudadano",
+    "email": "isabel.alvarez@example.com",
+    "password": "password1415"
+  },
+  {
+    "nombre": "Daniel Navarro",
+    "rol": "Guardia Forestal",
+    "email": "daniel.navarro@example.com",
+    "password": "password1617"
+  },
+  {
+    "nombre": "Patricia Ramos",
+    "rol": "Administrador",
+    "email": "patricia.ramos@example.com",
+    "password": "password1819"
+  },
+  {
+    "nombre": "Hugo Castro",
+    "rol": "Ciudadano",
+    "email": "hugo.castro@example.com",
+    "password": "password2021"
   },
   {
     "nombre": "p",
-    "rol": "Ciudadano",
+    "rol": "Administrador",
     "email": "p",
     "password": "p"
   }

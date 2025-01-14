@@ -1,6 +1,8 @@
 [
-  { "temperatura": 23.5, "humedad": 45.8 },
-  { "temperatura": 25.1, "humedad": 50.2 },
-  { "temperatura": 22.9, "humedad": 47.6 },
-  { "temperatura": 45.3, "humedad": 8.4 }
+  { "temperatura": 40.5, "humedad": 10.8 },
+  { "temperatura": 35.1, "humedad": 8.2 },
+  { "temperatura": 32.9, "humedad": 10.6 },
+  { "temperatura": 30, "humedad": 15 },
+  { "temperatura": 35, "humedad": 16 },
+  { "temperatura": 38, "humedad": 17 }
 ]

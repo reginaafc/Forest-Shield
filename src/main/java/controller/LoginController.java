@@ -3,12 +3,14 @@ package controller;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
+import model.LinkedList;
 import model.Usuario;
 import javafx.stage.Stage;
 import javafx.scene.control.TextField;
@@ -104,7 +106,7 @@ public class LoginController {
             String passwordIngresada = txtPassword.getText().trim();
 
             // Recorrer la lista enlazada de usuarios
-            Node<Usuario> currentNode = usuarios.first;  // Inicia desde el primer nodo
+            model.Node<Usuario> currentNode = usuarios.getFirst();  // Inicia desde el primer nodo
             while (currentNode != null) {
                 Usuario u = currentNode.getData();
 
