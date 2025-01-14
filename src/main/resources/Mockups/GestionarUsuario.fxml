@@ -45,7 +45,7 @@
          <!-- Icono de gestión de sensores -->
          <ImageView styleClass="side-bar-image" pickOnBounds="true" fx:id="imvwGestionarSensores" fitHeight="35.0" fitWidth="32.0" layoutX="6.0" layoutY="237.0" onMouseClicked="#navegar">
             <image>
-               <Image url="@../Images/editar.png" />
+               <Image url="@../Images/sensor.png" />
             </image>
          </ImageView>
          <!-- Icono de inicio -->

@@ -154,11 +154,5 @@
     "rol": "Ciudadano",
     "email": "hugo.castro@example.com",
     "password": "password2021"
-  },
-  {
-    "nombre": "p",
-    "rol": "Administrador",
-    "email": "p",
-    "password": "p"
   }
 ]
