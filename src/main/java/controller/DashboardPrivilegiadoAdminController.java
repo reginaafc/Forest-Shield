@@ -202,6 +202,9 @@ public class DashboardPrivilegiadoAdminController {
             case "imvwGestionarUsuario":
                 path = "/Mockups/GestionarUsuario.fxml";
                 break;
+            case "imvwGestionarSensores":
+                path = "/Mockups/ConfigSensores.fxml";
+                break;
             default:
                 System.err.println("Ruta no encontrada para la navegación.");
                 return;

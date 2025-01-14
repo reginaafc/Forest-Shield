@@ -3,155 +3,121 @@ package controller;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
-import javafx.scene.Node;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.StackedBarChart;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.*;
 import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.Circle;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
-
 import java.awt.*;
 import java.io.IOException;
-import java.util.IllegalFormatWidthException;
 import java.util.Random;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.scene.chart.CategoryAxis;
-import javafx.scene.chart.NumberAxis;
-import javafx.scene.chart.XYChart;
+import javafx.scene.chart.*;
+
 
 public class DasboardGuardiaController {
+
+    // Declaración de elementos FXML
     @FXML
-    private BarChart<String, Number> barChartTemperatura;
+    private BarChart<String, Number> barChartTemperatura;  // Gráfico de temperatura
     @FXML
-    private StackedBarChart<String, Number> stackedBarChart;  // Referencia al gráfico
+    private StackedBarChart<String, Number> stackedBarChart;  // Gráfico apilado
     @FXML
-    private CategoryAxis xAxis;  // Eje X
-    @FXML
-    private NumberAxis yAxis;    // Eje Y
-    @FXML
-    private ImageView imvwDatosUsuario, logoIcon, alertlabel;
+    private ImageView imvwDatosUsuario, logoIcon, alertlabel;  // Imágenes en la UI
 
     @FXML
-    private Label lblRiesgoIncendio, lblTitulo, lblAlertasActivas, lblDatosUsuario, lblUltimaHumedad, lblCondicionesActuales, lblUltimaTemperatura;
+    private Label lblDatosUsuario, lblUltimaHumedad, lblUltimaTemperatura;  // Etiquetas de texto
 
     @FXML
-    private AnchorPane root;
-    @FXML
-    private Button btnAjustar;
-    @FXML
-    private GridPane panelDcha;
+    private AnchorPane root;  // Pane principal
 
     @FXML
-    private javafx.scene.shape.Rectangle square1, square2, square3;
+    private GridPane panelDcha;  // Panel derecho
 
     @FXML
-    private Rectangle rectanguloGrisClaro;
+    private javafx.scene.shape.Rectangle square1, square2, square3;  // Rectángulos para indicadores
 
 
     /**
      * Inicializa el controlador.
      */
     public void initialize() {
+        // Actualiza los indicadores y muestra la información inicial
         actualizarIndicadores();
-        lblDatosUsuario.setText(SesionController.getUsuarioLogueado().getRol() + ": " + SesionController.getUsuarioLogueado().getNombre()); // Cambiar por el nombre del usuario logueado
+        lblDatosUsuario.setText(SesionController.getUsuarioLogueado().getRol() + ": " + SesionController.getUsuarioLogueado().getNombre());
 
-        // Obtener instancia de DatosManager
+        // Instancia el controlador de datos de sensores
         DatosSensoresController datosManager = DatosSensoresController.getInstance();
-        // Imprimir las temperaturas
-        System.out.println("Temperaturas:");
-        for (int temperatura : datosManager.getTemperaturas()) {
-            System.out.println(temperatura);
-        }
 
-        // Imprimir las humedades
-        System.out.println("Humedades:");
-        for (int humedad : datosManager.getHumedades()) {
-            System.out.println(humedad);
-        }
+        // Muestra las últimas lecturas de temperatura y humedad
         mostrarUltimaTemperatura();
         mostrarUltimaHumedad();
         mostrarGraficoDeHumedades();
         mostrarGraficoDeTemperaturas();
 
-        // Ajuste inicial
+        // Ajuste dinámico de la UI en función del tamaño de la ventana
         Platform.runLater(() -> adjustLayout(root.getWidth(), root.getHeight()));
         root.widthProperty().addListener((obs, oldVal, newVal) -> adjustLayout(newVal.doubleValue(), root.getHeight()));
         root.heightProperty().addListener((obs, oldVal, newVal) -> adjustLayout(root.getWidth(), newVal.doubleValue()));
 
-        // Ajuste inicial basado en el tamaño de la ventana
+        // Ajuste inicial de la interfaz
         adjustLayout(root.getWidth(), root.getHeight());
-
     }
 
+
     /**
-     * Actualiza la opacidad de los rectángulos en función de las condiciones.
+     * Actualiza la opacidad de los rectángulos según las condiciones del sensor.
      */
     public void actualizarIndicadores() {
-        System.out.println(" Aca estaran los limites establecidos por el guardia: ");
-        // Obtener instancias y valores desde DatosSensoresController
+        System.out.println("Aca estaran los limites establecidos por el guardia: ");
+
+        // Obtener datos del controlador de sensores
         DatosSensoresController datosController = DatosSensoresController.getInstance();
 
-        // Últimos valores del guardia
+        // Obtener límites y lecturas de los sensores
         Integer temperaturaLimite = datosController.obtenerUltimaTemperaturalimite();
         Integer humedadLimite = datosController.obtenerUltimaHumedadlimite();
-
-/*
-        Imprimir por pantalla para verificar que este funcionando
-*/
-        System.out.println("Las ultimas configuraciones de guardia: ");
-        System.out.println(temperaturaLimite);
-        System.out.println(humedadLimite);
-
-        // Últimas lecturas del sensor
         Integer ultimaTemperatura = datosController.obtenerUltimaTemperatura();
         Integer ultimaHumedad = datosController.obtenerUltimaHumedad();
-        System.out.println("Las ultimas temperaturas: ");
-        System.out.println(ultimaTemperatura);
-        System.out.println(ultimaHumedad);
-        // Validar que no haya valores nulos
+
+        // Validar que los datos no sean nulos
         if (temperaturaLimite == null || humedadLimite == null || ultimaTemperatura == null || ultimaHumedad == null) {
             System.err.println("Faltan datos para calcular los indicadores.");
             return;
         }
 
-        // Simular el valor del sensor de gas (true o false)
+        // Simular un valor de sensor de gas (true o false)
         boolean sensorGas = new Random().nextBoolean();
-        System.out.println("Sensor de gas: " + sensorGas);
-        System.out.println("Límite humedad: " + humedadLimite);
-        System.out.println("Última humedad: " + ultimaHumedad);
-        System.out.println("Límite temperatura: " + temperaturaLimite);
-        System.out.println("Última temperatura: " + ultimaTemperatura);
 
-
+        // Actualizar la interfaz en el hilo de la UI
         Platform.runLater(() -> {
-            // La luz roja prenderá siempre que haya chispa de gas y mala humedad
+            // Si hay gas y la humedad es baja, se activa el indicador rojo
             if (sensorGas && ultimaHumedad < humedadLimite) {
-                // Cambiar el color a un rojo translúcido
-                square1.setFill(Color.rgb(255, 0, 0, 0.8)); // RGB con 50% de opacidad
-                // Activar el modo de alerta
-                modoAlerta();
-            } else if ((ultimaHumedad >= humedadLimite) && (ultimaTemperatura < temperaturaLimite)) {  // La luz verde prenderá si la humedad es buena y la temperatura está dentro del límite
-                square3.setFill(Color.rgb(76, 227, 38, 0.8)); // Color verde translúcido
-
+                square1.setFill(Color.rgb(255, 0, 0, 0.8)); // Luz roja translúcida
+                modoAlerta();  // Activar modo alerta
+            } else if ((ultimaHumedad >= humedadLimite) && (ultimaTemperatura < temperaturaLimite)) {
+                // Si la humedad es buena y la temperatura es adecuada, luz verde
+                square3.setFill(Color.rgb(76, 227, 38, 0.8)); // Luz verde translúcida
             } else {
-                // Crear el color con los valores RGBA
-                Color colorAmbarTranslucido = Color.rgb(252, 255, 96, 0.8);
-                square2.setFill(colorAmbarTranslucido);
+                // Si las condiciones no son óptimas, luz amarilla
+                square2.setFill(Color.rgb(252, 255, 96, 0.8));  // Luz ámbar translúcida
             }
         });
     }
 
+    /**
+     * Activa el modo de alerta visual.
+     */
     private void modoAlerta() {
-        alertlabel.setOpacity(1.0); // Prender imagen de fuego
+        alertlabel.setOpacity(1.0); // Mostrar imagen de alerta
 
         // Crear pop-up de alerta
         StackPane popUpPane = new StackPane();
@@ -164,10 +130,10 @@ public class DasboardGuardiaController {
         fondoRectangulo.setArcHeight(20.0);
         fondoRectangulo.setEffect(new javafx.scene.effect.DropShadow(20, Color.BLACK));
 
-        // Barra superior (roja, opaca)
+        // Barra superior (roja opaca)
         javafx.scene.shape.Rectangle barraSuperior = new javafx.scene.shape.Rectangle(400.0, 50.0);
-        barraSuperior.setFill(Color.web("#a81313")); // Color rojo completamente opaco
-        barraSuperior.setTranslateY(-125.0); // Coloca la barra en la parte superior del popup
+        barraSuperior.setFill(Color.web("#a81313")); // Rojo opaco
+        barraSuperior.setTranslateY(-125.0); // Posición de la barra
 
         // Imagen de alerta
         ImageView imagenAlerta = new ImageView(new Image(getClass().getResourceAsStream("/Images/alertaAmarilla.png")));
@@ -190,19 +156,19 @@ public class DasboardGuardiaController {
         cerrarLabel.setTextFill(Color.WHITE);
         cerrarLabel.setOnMouseClicked(event -> cerrarPopUp(event, popUpPane));
 
-        // Layout interno del Pop-Up (sin incluir la barra roja)
+        // Layout interno del pop-up
         VBox contenidoPopUp = new VBox(20, imagenAlerta, textoAlerta, descripcionAlerta, cerrarLabel);
         contenidoPopUp.setAlignment(Pos.CENTER);
         contenidoPopUp.setPrefSize(400, 300);
-        contenidoPopUp.setPadding(new javafx.geometry.Insets(60, 10, 10, 10)); // Espacio debajo de la barra roja
+        contenidoPopUp.setPadding(new javafx.geometry.Insets(60, 10, 10, 10)); // Espaciado adicional
 
-        // Añadir fondo, barra roja y contenido al StackPane
+        // Añadir elementos al StackPane
         popUpPane.getChildren().addAll(fondoRectangulo, contenidoPopUp, barraSuperior);
 
-        // Añadir el pop-up al root
+        // Añadir el pop-up al contenedor raíz
         root.getChildren().add(popUpPane);
 
-        // Listener para mantener el pop-up centrado
+        // Centrado dinámico del pop-up
         root.widthProperty().addListener((observable, oldValue, newValue) -> {
             popUpPane.setLayoutX((root.getWidth() - popUpPane.getPrefWidth()) / 2);
         });
@@ -210,7 +176,7 @@ public class DasboardGuardiaController {
             popUpPane.setLayoutY((root.getHeight() - popUpPane.getPrefHeight()) / 2);
         });
 
-        // Centrar inicialmente el pop-up
+        // Centrado inicial
         Platform.runLater(() -> {
             popUpPane.setLayoutX((root.getWidth() - popUpPane.getPrefWidth()) / 2);
             popUpPane.setLayoutY((root.getHeight() - popUpPane.getPrefHeight()) / 2);

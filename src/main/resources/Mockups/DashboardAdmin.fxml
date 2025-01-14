@@ -42,6 +42,18 @@
                     <Image url="@../Images/add.png" />
                 </image>
             </ImageView>
+            <!-- Icono de gestión de sensores -->
+            <ImageView styleClass="side-bar-image" pickOnBounds="true" fx:id="imvwGestionarSensores" fitHeight="35.0" fitWidth="32.0" layoutX="6.0" layoutY="237.0" onMouseClicked="#navegar">
+                <image>
+                    <Image url="@../Images/editar.png" />
+                </image>
+            </ImageView>
+            <!-- Icono de inicio -->
+            <ImageView fx:id="imvwDashboard" fitHeight="35.0" fitWidth="32.0" pickOnBounds="false" styleClass="side-bar-image" style="-fx-background-color: rgba(128, 128, 128, 0.5); -fx-opacity: 0.5;">
+                <image>
+                    <Image url="@../Images/home.png" />
+                </image>
+            </ImageView>
         </VBox>
         <!-- Barra superior -->
         <VBox fx:id="topBar" styleClass="barra-superior" prefHeight="44.0"

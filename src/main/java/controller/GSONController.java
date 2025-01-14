@@ -2,6 +2,7 @@ package controller;
 
 import com.google.gson.*;
 import com.google.gson.reflect.TypeToken;
+import model.LinkedList;
 
 import java.io.FileReader;
 import java.io.FileWriter;

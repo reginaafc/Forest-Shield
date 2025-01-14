@@ -2,105 +2,88 @@ package controller;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
-import javafx.scene.layout.VBox;
-import javafx.scene.layout.AnchorPane;
-import javafx.scene.control.TextField;
-import com.google.gson.JsonObject;
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
+import javafx.scene.layout.*;
 import com.google.gson.*;
 import model.Usuario;
-
-import java.io.FileReader;
-import java.util.ArrayList;
-import java.util.List;
-
-
+import java.io.*;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.*;
 
 public class ConfigSensoresController {
+    // Elementos de la interfaz de usuario
     @FXML
-    private VBox mainVBox; // El VBox que quieres posicionar
+    private VBox mainVBox; // VBox para configurar el tamaño y posición
     @FXML
-    private AnchorPane root, rootPane; // El contenedor principal (AnchorPane)
-
+    private AnchorPane root, rootPane; // Contenedores para el diseño
     @FXML
-    private TextField txtTemperatura;
-
+    private TextField txtTemperatura, txtHumedad; // Campos de texto para ingresar valores
     @FXML
-    private TextField txtHumedad;
-
+    private Label lblMensajeConfirmacion; // Etiqueta para mostrar confirmaciones
     @FXML
-    private Label lblMensajeConfirmacion;
+    private ImageView imvwRegresar; // Imagen para regresar a la pantalla anterior
 
-    @FXML
-    private Label lblError;
-
-    @FXML
-    private Button btnAceptar;
-
-    @FXML
-    private ImageView imvwRegresar;
-
-    private static final String CONFIG_FILE = "limites.json"; // Archivo para guardar límites
-
-
-    /*private static final String CONFIG_FILE = "limites.json"; // Archivo para guardar límites
-    private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
-*/
+    // Archivo donde se almacenarán los límites configurados
+    private static final String CONFIG_FILE = "limites.json";
 
     /**
-     * Inicializa el controlador.
+     * Método de inicialización que se ejecuta al cargar el controlador.
      */
     public void initialize() throws IOException {
+        // Ajustar el diseño de acuerdo al tamaño de la ventana
         Platform.runLater(() -> adjustLayout(rootPane.getWidth(), rootPane.getHeight()));
         rootPane.widthProperty().addListener((obs, oldVal, newVal) -> adjustLayout(newVal.doubleValue(), rootPane.getHeight()));
         rootPane.heightProperty().addListener((obs, oldVal, newVal) -> adjustLayout(rootPane.getWidth(), newVal.doubleValue()));
 
-        // Listener para cambios de tamaño del AnchorPane
+        // Ajustar el tamaño dinámicamente del VBox
         root.widthProperty().addListener((observable, oldValue, newValue) -> adjustVBoxSize());
         root.heightProperty().addListener((observable, oldValue, newValue) -> adjustVBoxSize());
 
-        // Configuración inicial
+        // Configuración inicial de la interfaz
         adjustVBoxSize();
         updateTexto();
 
+        // Solicitar el foco en el campo de humedad
         Platform.runLater(() -> txtHumedad.getParent().requestFocus());
     }
 
+    /**
+     * Ajusta el tamaño y el fondo según las dimensiones de la ventana.
+     */
     private void adjustLayout(double width, double height) {
+        // Ajustar el fondo de la interfaz
         ImageView backgroundImage = (ImageView) rootPane.lookup("#backgroundImage");
         if (backgroundImage != null) {
             backgroundImage.setFitWidth(width);
             backgroundImage.setFitHeight(height);
         }
 
+        // Ajustar el tamaño del logo
         ImageView logoImage = (ImageView) rootPane.lookup("#logoImage");
-        logoImage.fitWidthProperty().bind(rootPane.widthProperty().multiply(0.08)); // 8% del ancho de la ventana
-        logoImage.fitHeightProperty().bind(logoImage.fitWidthProperty()); // Mantener proporción
-
-
+        logoImage.fitWidthProperty().bind(rootPane.widthProperty().multiply(0.08)); // 8% del ancho
+        logoImage.fitHeightProperty().bind(logoImage.fitWidthProperty()); // Mantener la proporción
     }
 
+    /**
+     * Actualiza los textos de los campos con los valores actuales de los límites.
+     */
     private void updateTexto() throws IOException {
+        // Leer los límites desde el archivo JSON
         List<JsonObject> limites = GSONController.leerArchivo("limites.json", JsonObject.class);
         double temperatura = limites.get(limites.size() - 1).get("temperatura").getAsDouble();
         double humedad = limites.get(limites.size() - 1).get("humedad").getAsDouble();
 
+        // Establecer los valores como texto de sugerencia en los campos
         txtTemperatura.setPromptText(temperatura + " °C");
         txtHumedad.setPromptText(humedad + " %");
     }
 
     /**
-     * Método para manejar la acción del botón "Aceptar".
+     * Maneja la acción de hacer clic en el botón "Aceptar".
      */
     @FXML
     private void handleAceptar() {
@@ -112,10 +95,10 @@ public class ConfigSensoresController {
             // Obtener el nombre del usuario logueado
             String nombreUsuario = SesionController.getUsuarioLogueado().getNombre();
 
-            // Guardar los valores en el archivo JSON
+            // Guardar los límites en el archivo JSON
             guardarLimites(nombreUsuario, limiteTemperatura, limiteHumedad);
 
-            // Mostrar mensaje de confirmación
+            // Mostrar un mensaje de confirmación
             lblMensajeConfirmacion.setText("Umbrales guardados correctamente");
             lblMensajeConfirmacion.setTextFill(javafx.scene.paint.Color.GREEN);
             lblMensajeConfirmacion.setVisible(true);
@@ -130,26 +113,27 @@ public class ConfigSensoresController {
     }
 
     /**
-     * Valida y convierte el texto a un número.
+     * Valida y convierte el texto ingresado a un número (double).
      */
     private double validarYObtenerValor(String valor, String campo) {
         try {
             return Double.parseDouble(valor);
         } catch (NumberFormatException e) {
+            // Mostrar mensaje de error si el valor no es válido
             lblMensajeConfirmacion.setText("Valores no válidos. Intenta de nuevo.");
             lblMensajeConfirmacion.setTextFill(javafx.scene.paint.Color.RED);
             lblMensajeConfirmacion.setVisible(true);
 
+            // Lanzar una excepción con el mensaje correspondiente
             throw new IllegalArgumentException("Por favor, introduce un valor numérico válido para " + campo + ".");
         }
     }
 
-
     /**
-     * Guarda los límites en un archivo JSON.
+     * Guarda los límites configurados en un archivo JSON.
      */
     private void guardarLimites(String nombreUsuario, double temperatura, double humedad) throws IOException {
-        // Crear un objeto JSON para el nuevo límite
+        // Crear un objeto JSON para almacenar el nuevo límite
         JsonObject nuevoLimite = new JsonObject();
         nuevoLimite.addProperty("nombre", nombreUsuario);
         nuevoLimite.addProperty("temperatura", temperatura);
@@ -160,7 +144,7 @@ public class ConfigSensoresController {
         String fechaHoraActual = LocalDateTime.now().format(formatter);
         nuevoLimite.addProperty("fechaHora", fechaHoraActual);
 
-        // Leer los datos existentes del archivo JSON
+        // Leer los límites existentes desde el archivo JSON
         List<JsonObject> limitesExistentes = new ArrayList<>();
         try (FileReader reader = new FileReader(CONFIG_FILE)) {
             JsonElement jsonElement = JsonParser.parseReader(reader);
@@ -170,36 +154,41 @@ public class ConfigSensoresController {
                 }
             }
         } catch (IOException e) {
+            // Si el archivo no existe, se crea uno nuevo
             System.out.println("No se encontró el archivo, se creará uno nuevo.");
         }
 
         // Añadir el nuevo límite a la lista de límites existentes
         limitesExistentes.add(nuevoLimite);
 
-        // Guardar la lista actualizada en el archivo JSON
+        // Guardar los límites actualizados en el archivo JSON
         try (FileWriter writer = new FileWriter(CONFIG_FILE)) {
             Gson gson = new GsonBuilder().setPrettyPrinting().create();
             gson.toJson(limitesExistentes, writer);
         }
     }
 
-
+    /**
+     * Ajusta el tamaño del VBox según el tamaño del contenedor principal.
+     */
     private void adjustVBoxSize() {
-        // Obtiene las dimensiones actuales del contenedor principal
+        // Obtener las dimensiones actuales del contenedor principal
         double width = root.getWidth();
         double height = root.getHeight();
 
-        // Configura los anclajes dinámicos para el VBox
-        AnchorPane.setLeftAnchor(mainVBox, width * 0.30); // 20% desde la izquierda
-        AnchorPane.setRightAnchor(mainVBox, width * 0.30); // 20% desde la derecha
-        AnchorPane.setTopAnchor(mainVBox, height * 0.50); // 10% desde arriba
-        AnchorPane.setBottomAnchor(mainVBox, height * 0.30); // 20% desde abajo
+        // Establecer los márgenes dinámicos del VBox
+        AnchorPane.setLeftAnchor(mainVBox, width * 0.30); // 30% desde la izquierda
+        AnchorPane.setRightAnchor(mainVBox, width * 0.30); // 30% desde la derecha
+        AnchorPane.setTopAnchor(mainVBox, height * 0.50); // 50% desde arriba
+        AnchorPane.setBottomAnchor(mainVBox, height * 0.30); // 30% desde abajo
     }
 
+    /**
+     * Maneja la acción de hacer clic en la imagen de regresar.
+     */
     public void navegar(MouseEvent event) {
         PantallasController pc = new PantallasController();
-        Stage stage = (Stage)this.imvwRegresar.getScene().getWindow();
-        pc.regresar(stage);
+        Stage stage = (Stage) this.imvwRegresar.getScene().getWindow();
+        pc.regresar(stage); // Regresar a la pantalla anterior
     }
-
 }

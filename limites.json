@@ -172,5 +172,41 @@
     "temperatura": 30.0,
     "humedad": 10.0,
     "fechaHora": "14/01/2025 12:28"
+  },
+  {
+    "nombre": "2",
+    "temperatura": 35.0,
+    "humedad": 10.0,
+    "fechaHora": "14/01/2025 14:09"
+  },
+  {
+    "nombre": "2",
+    "temperatura": 35.0,
+    "humedad": 20.0,
+    "fechaHora": "14/01/2025 14:09"
+  },
+  {
+    "nombre": "2",
+    "temperatura": 35.0,
+    "humedad": 10.0,
+    "fechaHora": "14/01/2025 14:09"
+  },
+  {
+    "nombre": "2",
+    "temperatura": 40.0,
+    "humedad": 10.0,
+    "fechaHora": "14/01/2025 14:20"
+  },
+  {
+    "nombre": "2",
+    "temperatura": 20.0,
+    "humedad": 20.0,
+    "fechaHora": "14/01/2025 14:25"
+  },
+  {
+    "nombre": "1",
+    "temperatura": 40.0,
+    "humedad": 10.0,
+    "fechaHora": "14/01/2025 14:53"
   }
 ]

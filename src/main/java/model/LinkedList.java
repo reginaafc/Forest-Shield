@@ -1,35 +1,9 @@
-package controller;
+package model;
 
 import java.util.Iterator;
 
-class Node<T> {
-    protected T data;
-    protected Node<T> next;
-
-    public Node() {
-        this.next = null;
-    }
-
-    public Node(T data) {
-        this.data = data;
-        this.next = null;
-    }
-
-    public Node<T> getNext() {
-        return this.next;
-    }
-
-    public T getData() {
-        return this.data;
-    }
-
-    public void setNext(Node<T> n) {
-        this.next = n;
-    }
-}
-
-class LinkedList<T> implements Iterable<T> {
-    Node<T> first;
+public class LinkedList<T> implements Iterable<T> {
+    private Node<T> first;
     private Node<T> last;
     private int size;
 
@@ -37,6 +11,10 @@ class LinkedList<T> implements Iterable<T> {
         this.first = null;
         this.last = null;
         this.size = 0;
+    }
+
+    public Node<T> getFirst() {
+        return first;
     }
 
     public void addStart(T data) {

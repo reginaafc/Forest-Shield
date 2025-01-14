@@ -36,27 +36,37 @@
             AnchorPane.topAnchor="0.0"
             AnchorPane.bottomAnchor="0.0"
             AnchorPane.leftAnchor="0.0" spacing="20" alignment="CENTER" >
-         <!-- Espaciador para empujar los íconos hacia el centro -->
+
+         <!-- Espaciador para empujar los elementos al centro -->
          <Pane VBox.vgrow="always" />
-         <ImageView styleClass="side-bar-image" fx:id="imvwDashboard" fitHeight="35.0" fitWidth="32.0" onMouseClicked="#navegar">
-
-            <!-- Botón para navegar al Dashboard -->
-            <image>
-               <Image url="@../Images/home.png" />
-            </image>
-         </ImageView>
-
-         <!-- Botón para navegar a Mensajería -->
+         <!-- Icono de mensajería -->
          <ImageView styleClass="side-bar-image" pickOnBounds="true" fx:id="imvwMensajeria" fitHeight="36.0" fitWidth="32.0" layoutX="6.0" layoutY="319.0" onMouseClicked="#navegar">
             <image>
                <Image url="@../Images/mensaje.png" />
             </image>
          </ImageView>
-
-         <!-- Botón para gestionar usuarios -->
+         <!-- Icono de dashboard privilegiado -->
+         <ImageView styleClass="side-bar-image" fx:id="imvwDashboardPrivilegiado" fitHeight="35.0" fitWidth="32.0" pickOnBounds="false" style="-fx-background-color: rgba(128, 128, 128, 0.5); -fx-opacity: 0.5;">
+            <image>
+               <Image url="@../Images/stats.png" />
+            </image>
+         </ImageView>
+         <!-- Icono de gestión de usuarios -->
          <ImageView styleClass="side-bar-image" pickOnBounds="true" fx:id="imvwGestionarUsuario" fitHeight="35.0" fitWidth="32.0" layoutX="6.0" layoutY="237.0" onMouseClicked="#navegar">
             <image>
                <Image url="@../Images/add.png" />
+            </image>
+         </ImageView>
+         <!-- Icono de gestión de sensores -->
+         <ImageView styleClass="side-bar-image" pickOnBounds="true" fx:id="imvwGestionarSensores" fitHeight="35.0" fitWidth="32.0" layoutX="6.0" layoutY="237.0" onMouseClicked="#navegar">
+            <image>
+               <Image url="@../Images/editar.png" />
+            </image>
+         </ImageView>
+         <!-- Icono de inicio -->
+         <ImageView fx:id="imvwDashboard" fitHeight="35.0" fitWidth="32.0" pickOnBounds="true" styleClass="side-bar-image" onMouseClicked="#navegar">
+            <image>
+               <Image url="@../Images/home.png" />
             </image>
          </ImageView>
       </VBox>

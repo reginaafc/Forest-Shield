@@ -236,6 +236,8 @@ public class GestionarUsuarioController {
                 return "/Mockups/DatosUsuario.fxml";
             case "imvwGestionarUsuario":
                 return "/Mockups/GestionarUsuario.fxml";
+            case "imvwGestionarSensores":
+                return "/Mockups/ConfigSensores.fxml";
             default:
                 return "";
         }
