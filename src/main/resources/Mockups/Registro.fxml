@@ -12,6 +12,7 @@
 <?import javafx.scene.paint.Color?>
 <?import javafx.scene.text.Font?>
 
+<!-- Pantalla de registro -->
 <AnchorPane fx:id="rootPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.RegisterController">
    <children>
       <!-- Imagen de fondo responsive -->
@@ -20,6 +21,7 @@
             <Image url="@../Images/fondo.png" />
          </image>
       </ImageView>
+      <!-- Logotipo en la esquina inferior derecha -->
       <ImageView fx:id="logoImage" styleClass="logo-icon"
                  AnchorPane.rightAnchor="20.0"
                  AnchorPane.bottomAnchor="20.0">
@@ -38,16 +40,20 @@
       <!-- Contenedor central -->
       <VBox fx:id="contenedorCentro" alignment="CENTER" prefHeight="258.0" prefWidth="180.0" opacity="0.7" style="-fx-background-color: #FFFFFF; -fx-background-radius: 20; -fx-padding: 20;" spacing="10.0">
          <children>
+            <!-- Ícono de usuario -->
             <ImageView fitHeight="25.0" fitWidth="39.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../Images/user.png" />
                </image>
             </ImageView>
+
+            <!-- Título "Registro" -->
             <Label text="Registro" textAlignment="CENTER">
                <font>
                   <Font name="System Bold" size="13.0" />
                </font>
             </Label>
+            <!-- Campo de texto para el nombre -->
             <TextField fx:id="txtNombre" opacity="0.4" prefHeight="31.0" prefWidth="164.0" promptText="Nombre" style="-fx-background-color: D9D9D9; -fx-background-radius: 30; -fx-font-size: 13; -fx-prompt-text-fill: #333333;">
                <effect>
                   <InnerShadow>
@@ -57,6 +63,7 @@
                   </InnerShadow>
                </effect>
             </TextField>
+            <!-- Campo de texto para el correo electrónico -->
             <TextField fx:id="txtEmail" opacity="0.4" prefHeight="31.0" prefWidth="164.0" promptText="Email" style="-fx-background-color: D9D9D9; -fx-background-radius: 30; -fx-font-size: 13; -fx-prompt-text-fill: #333333;">
                <effect>
                   <InnerShadow>
@@ -66,6 +73,7 @@
                   </InnerShadow>
                </effect>
             </TextField>
+            <!-- Campo de texto para la contraseña -->
             <TextField fx:id="txtPassword" opacity="0.4" prefHeight="31.0" prefWidth="164.0" promptText="Contraseña" style="-fx-background-color: D9D9D9; -fx-background-radius: 30; -fx-font-size: 13; -fx-prompt-text-fill: #333333;">
                <effect>
                   <InnerShadow>
@@ -75,6 +83,7 @@
                   </InnerShadow>
                </effect>
             </TextField>
+            <!-- Botón para registrarse -->
             <Button fx:id="btnRegistrarse" blendMode="SRC_ATOP" onAction="#registrarUsuario" style="-fx-background-color: D9D9D9; -fx-background-radius: 30; -fx-font-size: 12; -fx-text-fill: #000000;" text="REGISTRARSE" textAlignment="CENTER">
                <effect>
                   <DropShadow />
@@ -84,6 +93,7 @@
                </font>
             </Button>
          </children>
+         <!-- Etiqueta para mostrar mensajes de error -->
          <Label fx:id="lblError" contentDisplay="CENTER" text="Error message" visible="false" textFill="#941414">
             <font>
                <Font size="10.0" />

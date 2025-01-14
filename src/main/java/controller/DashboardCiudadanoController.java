@@ -42,18 +42,11 @@ public class DashboardCiudadanoController {
      * Inicializa el controlador.
      */
     public void initialize() {
-        // Configurar layout inicial
         Platform.runLater(() -> updateResponsiveLayoutright());
-        updateResponsiveLayoutright();
-
         actualizarIndicadores();
         // Ajustar dinámicamente el tamaño del logo
         logoIcon.fitWidthProperty().bind(root.widthProperty().multiply(0.08)); // 8% del ancho de la ventana
         logoIcon.fitHeightProperty().bind(logoIcon.fitWidthProperty()); // Mantener proporción
-
-        // Los ajustes de dimensiones
-        root.widthProperty().addListener((obs, oldVal, newVal) -> updateResponsiveLayoutright());
-        root.heightProperty().addListener((obs, oldVal, newVal) -> updateResponsiveLayoutright());
 
         root.widthProperty().addListener((obs, oldVal, newVal) -> {
             updateResponsiveLayout();
@@ -88,7 +81,7 @@ public class DashboardCiudadanoController {
         sideBar.prefWidthProperty().bind(root.widthProperty().multiply(0.07)); // 20% del ancho
         sideBar.prefHeightProperty().bind(root.heightProperty()); // 100% de la altura
 
-        lblDatosUsuario.setText(SesionController.getUsuarioLogueado().getNombre()); // Cambiar por el nombre del usuario logueado
+        lblDatosUsuario.setText(SesionController.getUsuarioLogueado().getRol() + ": " + SesionController.getUsuarioLogueado().getNombre()); // Cambiar por el nombre del usuario logueado
         mostrarUltimaTemperaturaCiu();
         mostrarUltimaHumedadadCiu();
     }
@@ -129,26 +122,21 @@ public class DashboardCiudadanoController {
         System.out.println("El sensor de gas está activado: " + sensorGas);
 
 
-        // Lógica para los rectángulos
         Platform.runLater(() -> {
-            // La luz roja prenderá siempre que haya chispa de gas, a menos que la humedad sea buena
-            if (sensorGas && ultimaHumedad <= humedadLimite) {
+            // La luz roja prenderá siempre que haya chispa de gas y mala humedad
+            if (sensorGas && ultimaHumedad < humedadLimite) {
                 // Cambiar el color a un rojo translúcido
                 square1.setFill(Color.rgb(255, 0, 0, 0.8)); // RGB con 50% de opacidad
                 // Activar el modo de alerta
                 modoAlerta();
+            } else if ((ultimaHumedad >= humedadLimite) && (ultimaTemperatura < temperaturaLimite)) {  // La luz verde prenderá si la humedad es buena y la temperatura está dentro del límite
+                square3.setFill(Color.rgb(76, 227, 38, 0.8)); // Color verde translúcido
 
-                // La luz ámbar prenderá si hay presencia de gas y la humedad es buena o si hay altas temperaturas sin humedad buena
-            } else if ((sensorGas && (ultimaHumedad > humedadLimite)) || ((ultimaHumedad <= humedadLimite) && (ultimaTemperatura >= temperaturaLimite))) {
+            } else {
                 // Crear el color con los valores RGBA
                 Color colorAmbarTranslucido = Color.rgb(252, 255, 96, 0.8);
                 square2.setFill(colorAmbarTranslucido);
-
-                // La luz verde prenderá en los demás casos
-            } else {
-                square3.setFill(Color.rgb(76, 227, 38, 0.8)); // Color verde translúcido
             }
-
         });
     }
 

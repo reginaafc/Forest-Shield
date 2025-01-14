@@ -3,10 +3,11 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.Font?>
 
+<!-- Pantalla de configuración de sensores -->
 <AnchorPane fx:id="rootPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" stylesheets="@configSensores.css" xmlns="http://javafx.com/javafx/17.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ConfigSensoresController">
    <children>
+      <!-- Imagen de fondo -->
       <ImageView fx:id="backgroundImage" layoutX="0" layoutY="0" pickOnBounds="true" preserveRatio="false">
          <image>
             <Image url="@../Images/fondo.png" />
@@ -44,9 +45,11 @@
          </AnchorPane>
 
          <AnchorPane prefHeight="367.0" prefWidth="447.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="-47.0" AnchorPane.rightAnchor="-46.0" AnchorPane.topAnchor="52.0">
+
             <!-- Contenido principal -->
             <VBox fx:id="mainVBox" alignment="CENTER" prefHeight="199.0" prefWidth="202.0" spacing="15.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="55.0" AnchorPane.rightAnchor="46.0">
                <!-- Campo para Temperatura -->
+
                <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="label-style">
                   <Label styleClass="label-style" text="Temperatura límite:" />
                </HBox>
@@ -66,15 +69,11 @@
                <HBox alignment="CENTER">
                   <Button fx:id="btnAceptar" onAction="#handleAceptar" prefWidth="120.0" styleClass="accept-button" text="Aceptar" />
                </HBox>
-
+               <!-- Etiqueta de confirmación-->
                <HBox alignment="CENTER">
-                  <Label fx:id="lblMensajeConfirmacion" layoutX="211.0" layoutY="330.0" prefHeight="28.0" prefWidth="173.0" style="-fx-text-fill: green; -fx-font-size: 11px;" text="Umbrales guardados con éxito" visible="false" />
+                  <Label fx:id="lblMensajeConfirmacion" layoutX="211.0" layoutY="330.0" prefHeight="28.0" prefWidth="173.0" style="-fx-text-fill: green; -fx-font-size: 12px;" text="Umbrales guardados con éxito" visible="false" />
                </HBox>
-
             </VBox>
-
-
-
          </AnchorPane>
       </AnchorPane>
    </children>

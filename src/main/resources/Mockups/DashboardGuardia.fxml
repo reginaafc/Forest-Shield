@@ -1,48 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.chart.BarChart?>
-<?import javafx.scene.chart.CategoryAxis?>
-<?import javafx.scene.chart.NumberAxis?>
-<?import javafx.scene.chart.StackedBarChart?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.paint.Color?>
-<?import javafx.scene.paint.LinearGradient?>
-<?import javafx.scene.paint.Stop?>
-<?import javafx.scene.shape.Circle?>
-<?import javafx.scene.shape.Rectangle?>
-<?import javafx.scene.text.Font?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.paint.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
 
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.VBox?>
+<!-- Pantalla de Dashboard para el Guardia -->
 <AnchorPane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" stylesheets="@styles.css" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DasboardGuardiaController">
    <children>
+      <!-- Imagen de fondo -->
       <ImageView fx:id="backgroundImage" layoutX="0" layoutY="0" pickOnBounds="true" preserveRatio="false">
          <image>
             <Image url="@../Images/fondo.png" />
          </image>
+         <!-- Anclajes para expandir la imagen a todo el fondo-->
          <AnchorPane.topAnchor>0.0</AnchorPane.topAnchor>
          <AnchorPane.bottomAnchor>0.0</AnchorPane.bottomAnchor>
          <AnchorPane.leftAnchor>0.0</AnchorPane.leftAnchor>
          <AnchorPane.rightAnchor>0.0</AnchorPane.rightAnchor>
       </ImageView>
 
+      <!-- panel izqiuierdo con graficos-->
       <GridPane fx:id="panelIzq" layoutX="53.0" layoutY="80.0" prefHeight="300.0" prefWidth="250.0" AnchorPane.leftAnchor="53.0" AnchorPane.topAnchor="64.0" AnchorPane.bottomAnchor="0" hgap="10" vgap="20">
          <children>
-            <!-- Primer VBox -->
+            <!-- Contenedor humedad historica  -->
             <VBox styleClass="responsive-rectangle" GridPane.rowIndex="0" alignment="CENTER" >
-               <!-- Título con fondo en color #E3D7C4 -->
+               <!-- Título del grafico-->
                <VBox alignment="CENTER" spacing="20" style="-fx-background-color: rgba(226, 223, 215, 0.8); -fx-padding: 15px; -fx-background-radius: 10px 10px 0 0;">
                   <Label style="-fx-font-family: 'Inter'; -fx-font-weight: bold; -fx-font-size: 18px; -fx-letter-spacing: 2%; -fx-text-fill: #000000;" text="Humedad histórica:" />
                </VBox>
-
-               <!-- Contenedor principal con fondo en color #DECFB8 -->
+               <!-- Contenedor del grafico -->
                <VBox alignment="CENTER" prefHeight="100.0" prefWidth="250.0" spacing="20" style="-fx-background-color: rgba(211, 207, 196, 0.8); -fx-padding: 5px; -fx-background-radius: 0 0 10px 10px;">
                   <BarChart fx:id="barChartTemperatura" layoutX="0.0" layoutY="24.0" prefHeight="118.0" prefWidth="241.0">
                      <xAxis>
@@ -58,14 +48,14 @@
             <!-- Separación entre VBoxes -->
             <Pane GridPane.rowIndex="1" prefHeight="8.0" />
 
-            <!-- Segundo VBox -->
+            <!-- Contenedor de temperatura historica -->
             <VBox styleClass="responsive-rectangle" GridPane.rowIndex="2" alignment="CENTER">
-               <!-- Título con fondo en color #E3D7C4 -->
+               <!-- Título del grafico -->
                <VBox alignment="CENTER" spacing="20" style="-fx-background-color: rgba(226, 223, 215, 0.8); -fx-padding: 15px; -fx-background-radius: 10px 10px 0 0;">
                   <Label style="-fx-font-family: 'Inter'; -fx-font-weight: bold; -fx-font-size: 18px; -fx-letter-spacing: 2%; -fx-text-fill: #000000;" text="Temperatura histórica:" />
                </VBox>
 
-               <!-- Contenedor principal con fondo en color #DECFB8 -->
+               <!-- Contenedor principal del grafico -->
                <VBox alignment="CENTER" prefHeight="100.0" prefWidth="250.0" spacing="20" style="-fx-background-color: rgba(211, 207, 196, 0.8); -fx-padding: 5px; -fx-background-radius: 0 0 10px 10px;">
                   <StackedBarChart fx:id="stackedBarChart" layoutX="0.0" layoutY="14.0" prefHeight="173.0" prefWidth="243.0">
                      <xAxis>
@@ -80,6 +70,7 @@
          </children>
       </GridPane>
 
+      <!-- Logo en la esquina inferior derecha -->
       <ImageView fx:id="logoIcon" styleClass="logo-icon"
                  AnchorPane.rightAnchor="20.0"
                  AnchorPane.bottomAnchor="20.0">
@@ -87,18 +78,8 @@
             <Image url="@../Images/logo.png" />
          </image>
       </ImageView>
-      <ImageView fitHeight="37.0" fitWidth="42.0" layoutX="-1.0" layoutY="351.0">
-         <AnchorPane.bottomAnchor>0.0</AnchorPane.bottomAnchor>
-         <AnchorPane.leftAnchor>0.0</AnchorPane.leftAnchor>
-      </ImageView>
-      <ImageView fitHeight="56.0" fitWidth="58.0" layoutX="542.0" layoutY="-8.0">
-         <AnchorPane.topAnchor>0.0</AnchorPane.topAnchor>
-         <AnchorPane.rightAnchor>0.0</AnchorPane.rightAnchor>
-      </ImageView>
-      <ImageView fitHeight="38.0" fitWidth="200.0" layoutX="41.0" layoutY="2.0">
-         <AnchorPane.topAnchor>2.0</AnchorPane.topAnchor>
-         <AnchorPane.leftAnchor>41.0</AnchorPane.leftAnchor>
-      </ImageView>
+
+      <!-- Barra lateral -->
       <VBox fx:id="sideBar" styleClass="barra-lateral"
             AnchorPane.topAnchor="0.0"
             AnchorPane.bottomAnchor="0.0"
@@ -113,6 +94,7 @@
          </ImageView>
       </VBox>
 
+      <!-- Barra superior con título -->
       <VBox fx:id="topBar" styleClass="barra-superior" prefHeight="44.0"
             AnchorPane.topAnchor="0.0"
             AnchorPane.leftAnchor="0.0"
@@ -137,13 +119,15 @@
          </HBox>
       </VBox>
 
+      <!-- Panel derecho con indicadores -->
       <GridPane fx:id="panelDcha" layoutX="310.0" prefHeight="300.0" prefWidth="269.0" AnchorPane.rightAnchor="20" AnchorPane.topAnchor="63.0" AnchorPane.bottomAnchor="0" hgap="10" vgap="10">
          <children>
+
             <VBox styleClass="responsive-rectangle" GridPane.rowIndex="1" GridPane.columnIndex="1" alignment="CENTER">
                <VBox alignment="CENTER" spacing="20" style="-fx-background-color: rgba(209, 214, 206, 0.8); -fx-background-radius: 10px; -fx-padding: 15px;">
                   <Label style="-fx-font-family: 'Inter'; -fx-font-weight: bold; -fx-font-size: 18px; -fx-letter-spacing: 2%; -fx-text-fill: #1E1E1E;" text="Temperatura:" />
                </VBox>
-
+               <!-- Contenedor de última temperatura -->
                <VBox alignment="CENTER" prefHeight="100.0" prefWidth="250.0" spacing="20" style="-fx-background-color: rgba(195, 207, 188, 0.8); -fx-background-radius: 10px; -fx-padding: 5px;">
                   <Label fx:id="lblUltimaTemperatura" alignment="CENTER" prefHeight="83.0" prefWidth="140.0" text="20º">
                      <font>
@@ -152,7 +136,7 @@
                   </Label>
                </VBox>
             </VBox>
-
+            <!-- Contenedor de última humedad -->
             <VBox styleClass="responsive-rectangle" GridPane.rowIndex="0" GridPane.columnIndex="1" alignment="CENTER">
                <VBox alignment="CENTER" spacing="20" style="-fx-background-color: rgba(209, 214, 206, 0.8); -fx-background-radius: 10px; -fx-padding: 15px;">
                   <Label style="-fx-font-family: 'Inter'; -fx-font-weight: bold; -fx-font-size: 18px; -fx-letter-spacing: 2%; -fx-text-fill: #1E1E1E;" text="Humedad:" />
@@ -167,11 +151,11 @@
                </VBox>
             </VBox>
 
+            <!-- Contenedor de alertas activas -->
             <VBox styleClass="responsive-rectangle" GridPane.rowIndex="1" GridPane.columnIndex="0">
                <VBox alignment="CENTER" spacing="20" style="-fx-background-color: rgba(209, 214, 206, 0.8); -fx-background-radius: 10px; -fx-padding: 15px;">
                   <Label style="-fx-font-family: 'Inter'; -fx-font-weight: bold; -fx-font-size: 18px; -fx-letter-spacing: 2%; -fx-text-fill: #1E1E1E;" text="Alertas activas" />
                </VBox>
-
                <VBox alignment="CENTER" prefHeight="100.0" prefWidth="250.0" spacing="20" style="-fx-background-color: rgba(195, 207, 188, 0.8); -fx-background-radius: 10px; -fx-padding: 5px;">
                   <ImageView fx:id="alertlabel" fitHeight="100.0" fitWidth="200" opacity="0.2" preserveRatio="true">
                      <image>
@@ -180,7 +164,7 @@
                   </ImageView>
                </VBox>
             </VBox>
-
+            <!-- Contenedor de riesgo de incendio -->
             <VBox styleClass="responsive-rectangle">
                <VBox alignment="CENTER" spacing="20" style="-fx-background-color: rgba(209, 214, 206, 0.8); -fx-background-radius: 10px; -fx-padding: 15px;">
                   <Label style="-fx-font-family: 'Inter'; -fx-font-weight: bold; -fx-font-size: 18px; -fx-letter-spacing: 2%; -fx-text-fill: #1E1E1E;" text="Riesgo de incendio" />
@@ -195,7 +179,7 @@
                   </HBox>
                </VBox>
             </VBox>
-
+            <!-- Botón para ajustar sensores -->
             <VBox styleClass="responsive-rectangle" GridPane.rowIndex="2" GridPane.columnIndex="0" alignment="CENTER">
                <Button fx:id="btnAjustar" mnemonicParsing="false" onMouseClicked="#navegar" prefHeight="36.0" prefWidth="144.0" style="-fx-background-color: #596b4e; -fx-background-radius: 30; -fx-font-size: 16px;" text="Ajustar sensores">
                   <font>

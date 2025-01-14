@@ -40,7 +40,7 @@ public class GestionarUsuarioController {
     private final GSONController gsonController = new GSONController();
 
     public void initialize() throws IOException {
-        lblDatosUsuario.setText(SesionController.getUsuarioLogueado().getNombre());
+        lblDatosUsuario.setText(SesionController.getUsuarioLogueado().getRol() + ": " + SesionController.getUsuarioLogueado().getNombre()); // Cambiar por el nombre del usuario logueado
         Platform.runLater(() -> adjustLayout(rootPane.getWidth(), rootPane.getHeight()));
         rootPane.widthProperty().addListener((obs, oldVal, newVal) -> adjustLayout(newVal.doubleValue(), rootPane.getHeight()));
         rootPane.heightProperty().addListener((obs, oldVal, newVal) -> adjustLayout(rootPane.getWidth(), newVal.doubleValue()));

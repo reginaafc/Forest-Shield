@@ -87,7 +87,7 @@ public class DashboardAdminController {
         topBar.prefWidthProperty().bind(root.widthProperty()); // 100% del ancho
 
 
-        lblDatosUsuario.setText(SesionController.getUsuarioLogueado().getNombre()); // Cambiar por el nombre del usuario logueado
+        lblDatosUsuario.setText(SesionController.getUsuarioLogueado().getRol() + ": " + SesionController.getUsuarioLogueado().getNombre()); // Cambiar por el nombre del usuario logueado
         mostrarUltimaTemperaturaadmin();
         mostrarUltimaHumedadadmin();
 
@@ -127,26 +127,21 @@ public class DashboardAdminController {
         boolean sensorGas = new Random().nextBoolean();
 
 
-        // Lógica para los rectángulos
         Platform.runLater(() -> {
-            // La luz roja prenderá siempre que haya chispa de gas, a menos que la humedad sea buena
-            if (sensorGas && ultimaHumedad <= humedadLimite) {
+            // La luz roja prenderá siempre que haya chispa de gas y mala humedad
+            if (sensorGas && ultimaHumedad < humedadLimite) {
                 // Cambiar el color a un rojo translúcido
                 square1.setFill(Color.rgb(255, 0, 0, 0.8)); // RGB con 50% de opacidad
                 // Activar el modo de alerta
                 modoAlerta();
+            } else if ((ultimaHumedad >= humedadLimite) && (ultimaTemperatura < temperaturaLimite)) {  // La luz verde prenderá si la humedad es buena y la temperatura está dentro del límite
+                square3.setFill(Color.rgb(76, 227, 38, 0.8)); // Color verde translúcido
 
-                // La luz ámbar prenderá si hay presencia de gas y la humedad es buena o si hay altas temperaturas sin humedad buena
-            } else if ((sensorGas && (ultimaHumedad > humedadLimite)) || ((ultimaHumedad <= humedadLimite) && (ultimaTemperatura >= temperaturaLimite))) {
+            } else {
                 // Crear el color con los valores RGBA
                 Color colorAmbarTranslucido = Color.rgb(252, 255, 96, 0.8);
                 square2.setFill(colorAmbarTranslucido);
-
-                // La luz verde prenderá en los demás casos
-            } else {
-                square3.setFill(Color.rgb(76, 227, 38, 0.8)); // Color verde translúcido
             }
-
         });
     }
 
