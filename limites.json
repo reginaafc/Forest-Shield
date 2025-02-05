@@ -214,5 +214,11 @@
     "temperatura": 30.0,
     "humedad": 5.0,
     "fechaHora": "14/01/2025 19:17"
+  },
+  {
+    "nombre": "2",
+    "temperatura": 10.0,
+    "humedad": 30.0,
+    "fechaHora": "18/01/2025 19:45"
   }
 ]

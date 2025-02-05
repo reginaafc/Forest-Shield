@@ -199,6 +199,7 @@ public class DashboardCiudadanoController {
     private void updateResponsiveLayout() {
         double width = root.getWidth();
         double height = root.getHeight();
+        updateResponsiveLayoutright();
 
         // Márgenes dinámicos para `responsiveArea`
         AnchorPane.setLeftAnchor(responsiveArea, width * 0.10);
