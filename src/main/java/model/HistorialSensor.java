@@ -5,16 +5,18 @@ public class HistorialSensor {
     private double temperatura;
     private double humedad;
     private String fechaHora;
+    private String ubicacion;
 
     // Constructor vacío (necesario para Gson)
     public HistorialSensor() {}
 
     // Constructor completo
-    public HistorialSensor(String nombre, double temperatura, double humedad, String fechaHora) {
+    public HistorialSensor(String nombre, double temperatura, double humedad, String fechaHora, String ubicacion) {
         this.nombre = nombre;
         this.temperatura = temperatura;
         this.humedad = humedad;
         this.fechaHora = fechaHora;
+        this.ubicacion = ubicacion;
     }
 
     // Getters y Setters
@@ -50,6 +52,14 @@ public class HistorialSensor {
         this.fechaHora = fechaHora;
     }
 
+    public String getUbicacion() {
+        return ubicacion;
+    }
+
+    public void setUbicacion(String ubicacion) {
+        this.ubicacion = ubicacion;
+    }
+
     // Sobrescribir toString para facilitar la impresión
     @Override
     public String toString() {
@@ -58,6 +68,7 @@ public class HistorialSensor {
                 ", temperatura=" + temperatura +
                 ", humedad=" + humedad +
                 ", fechaHora='" + fechaHora + '\'' +
+                ", ubicacion='" + ubicacion + '\'' +
                 '}';
     }
 }

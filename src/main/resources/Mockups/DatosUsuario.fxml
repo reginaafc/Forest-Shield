@@ -52,6 +52,11 @@
             <VBox alignment="CENTER" style="-fx-background-color: #D9D9D9; -fx-background-radius: 30; -fx-border-radius: 30; -fx-padding: 10;">
                <Label fx:id="txtTipoUsuario" style="-fx-font-size: 13;" />
             </VBox>
+
+            <!-- Campo de texto para la provincia del usuario -->
+            <VBox alignment="CENTER" style="-fx-background-color: #D9D9D9; -fx-background-radius: 30; -fx-border-radius: 30; -fx-padding: 10;">
+               <Label fx:id="txtUbicacion" style="-fx-font-size: 13;" />
+            </VBox>
          </children>
       </VBox>
 

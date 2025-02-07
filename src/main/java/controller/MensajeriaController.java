@@ -53,12 +53,18 @@ public class MensajeriaController {
         // Cargar la lista de usuarios desde el archivo JSON
         List<Usuario> usuarios = GSONController.leerArchivo("usuarios.json", Usuario.class);
 
-
         // Agregar sólo si tienen pantalla de Mensajería (Admin y guardia) y no es el usuario logueado
         for (Usuario usuario : usuarios) {
-            if ((usuario.getRol().equals("Guardia Forestal") || usuario.getRol().equals("Administrador")) && !usuario.getEmail().equals(SesionController.getUsuarioLogueado().getNombre())) {
+            String ubicacionLogueado = SesionController.getUsuarioLogueado().getUbicacion();
+            boolean esAdminPremium = usuario.getNombre().equals("1"); // Es el admin general, tiene acceso a todo
+            boolean mismaProvincia = usuario.getUbicacion().equals(ubicacionLogueado);
+            boolean esAdminOGuardia = usuario.getRol().equals("Guardia Forestal") || usuario.getRol().equals("Administrador");
+            boolean esDiferenteUsuario = !usuario.getEmail().equals(SesionController.getUsuarioLogueado().getEmail());
+
+            // Determinar si se debe agregar el usuario
+            if ((esAdminPremium || mismaProvincia) && esAdminOGuardia && esDiferenteUsuario) {
                 // Crear un botón para cada usuario
-                Button btnUsuario = new Button(usuario.getNombre());
+                Button btnUsuario = new Button(usuario.getNombre() + " (" + usuario.getRol() + ")");
 
                 // Formato de botones
                 btnUsuario.setPrefWidth(600);
@@ -67,7 +73,6 @@ public class MensajeriaController {
 
                 // Cargar chat al elegir usuario
                 btnUsuario.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
-                    // Cargar la conversación con el usuario
                     cargarConversacion(usuario.getNombre());
                 });
 
@@ -83,6 +88,8 @@ public class MensajeriaController {
                 vBox.getChildren().add(btnUsuario);
             }
         }
+
+
 
         // Ajuste inicial
         Platform.runLater(() -> adjustLayout(rootPane.getWidth(), rootPane.getHeight()));

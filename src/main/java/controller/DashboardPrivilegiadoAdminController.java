@@ -19,11 +19,13 @@ import javafx.stage.Stage;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import model.Usuario;
 
 import java.io.FileReader;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 
 public class DashboardPrivilegiadoAdminController {
 
@@ -151,15 +153,22 @@ public class DashboardPrivilegiadoAdminController {
      * Método para cargar el historial de cambios en el panel de cambios.
      */
     private void cargarHistorialDeCambios() {
-        try (FileReader reader = new FileReader(CONFIG_FILE)) {
-            JsonArray cambiosArray = JsonParser.parseReader(reader).getAsJsonArray();
+        try {
+            List<JsonObject> cambiosArray = GSONController.leerArchivo(CONFIG_FILE, JsonObject.class);
+            Usuario usuarioLogueado = SesionController.getUsuarioLogueado();
+            String ubicacion = usuarioLogueado.getUbicacion();
 
-            for (int i = 0; i < cambiosArray.size(); i++) {
-                JsonObject cambio = cambiosArray.get(i).getAsJsonObject();
+            for (JsonObject cambio : cambiosArray) {
                 String nombreUsuario = cambio.get("nombre").getAsString();
                 double temperatura = cambio.get("temperatura").getAsDouble();
                 double humedad = cambio.get("humedad").getAsDouble();
                 String fechaHora = cambio.get("fechaHora").getAsString();
+                String ubicacionCambio = cambio.get("ubicacion").getAsString();
+
+                // Filtrar según el usuario logueado
+                if (!usuarioLogueado.getNombre().equals("1") && !ubicacionCambio.equals(ubicacion)) {
+                    continue;
+                }
 
                 // Crear un Label para cada cambio y agregarlo al VBox
                 Label cambioLabel = new Label(
@@ -170,7 +179,7 @@ public class DashboardPrivilegiadoAdminController {
 
                 vboxHistorialCambios.getChildren().add(cambioLabel);
             }
-        } catch (IOException e) {
+        }catch (IOException e) {
             System.err.println("Error al leer el archivo JSON: " + e.getMessage());
         } catch (Exception e) {
             System.err.println("Error inesperado: " + e.getMessage());
