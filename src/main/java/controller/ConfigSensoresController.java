@@ -73,13 +73,15 @@ public class ConfigSensoresController {
      */
     private void updateTexto() throws IOException {
         // Leer los límites desde el archivo JSON
-        List<JsonObject> limites = GSONController.leerArchivo("limites.json", JsonObject.class);
-        double temperatura = limites.get(limites.size() - 1).get("temperatura").getAsDouble();
-        double humedad = limites.get(limites.size() - 1).get("humedad").getAsDouble();
+        DatosSensoresController datosController = DatosSensoresController.getInstance();
+
+        // Últimos valores del guardia
+        Integer temperaturaLimite = datosController.obtenerUltimaTemperaturalimite();
+        Integer humedadLimite = datosController.obtenerUltimaHumedadlimite();
 
         // Establecer los valores como texto de sugerencia en los campos
-        txtTemperatura.setPromptText(temperatura + " °C");
-        txtHumedad.setPromptText(humedad + " %");
+        txtTemperatura.setPromptText(temperaturaLimite + " °C");
+        txtHumedad.setPromptText(humedadLimite + " %");
     }
 
     /**
@@ -94,9 +96,10 @@ public class ConfigSensoresController {
 
             // Obtener el nombre del usuario logueado
             String nombreUsuario = SesionController.getUsuarioLogueado().getNombre();
+            String ubicacion = SesionController.getUsuarioLogueado().getUbicacion();
 
             // Guardar los límites en el archivo JSON
-            guardarLimites(nombreUsuario, limiteTemperatura, limiteHumedad);
+            guardarLimites(nombreUsuario, limiteTemperatura, limiteHumedad, ubicacion);
 
             // Mostrar un mensaje de confirmación
             lblMensajeConfirmacion.setText("Umbrales guardados correctamente");
@@ -132,40 +135,27 @@ public class ConfigSensoresController {
     /**
      * Guarda los límites configurados en un archivo JSON.
      */
-    private void guardarLimites(String nombreUsuario, double temperatura, double humedad) throws IOException {
+    private void guardarLimites(String nombreUsuario, double temperatura, double humedad, String ubicacion) throws IOException {
         // Crear un objeto JSON para almacenar el nuevo límite
         JsonObject nuevoLimite = new JsonObject();
         nuevoLimite.addProperty("nombre", nombreUsuario);
         nuevoLimite.addProperty("temperatura", temperatura);
         nuevoLimite.addProperty("humedad", humedad);
+        nuevoLimite.addProperty("ubicacion", ubicacion);
 
         // Formatear la fecha y hora actual
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
         String fechaHoraActual = LocalDateTime.now().format(formatter);
         nuevoLimite.addProperty("fechaHora", fechaHoraActual);
 
-        // Leer los límites existentes desde el archivo JSON
-        List<JsonObject> limitesExistentes = new ArrayList<>();
-        try (FileReader reader = new FileReader(CONFIG_FILE)) {
-            JsonElement jsonElement = JsonParser.parseReader(reader);
-            if (jsonElement.isJsonArray()) {
-                for (JsonElement elemento : jsonElement.getAsJsonArray()) {
-                    limitesExistentes.add(elemento.getAsJsonObject());
-                }
-            }
-        } catch (IOException e) {
-            // Si el archivo no existe, se crea uno nuevo
-            System.out.println("No se encontró el archivo, se creará uno nuevo.");
-        }
+        // Leer los límites existentes desde el archivo JSON usando GSONController
+        List<JsonObject> limitesExistentes = GSONController.leerArchivo(CONFIG_FILE, JsonObject.class);
 
         // Añadir el nuevo límite a la lista de límites existentes
         limitesExistentes.add(nuevoLimite);
 
-        // Guardar los límites actualizados en el archivo JSON
-        try (FileWriter writer = new FileWriter(CONFIG_FILE)) {
-            Gson gson = new GsonBuilder().setPrettyPrinting().create();
-            gson.toJson(limitesExistentes, writer);
-        }
+        // Guardar los límites actualizados en el archivo JSON usando GSONController
+        GSONController.escribirArchivo(CONFIG_FILE, limitesExistentes);
     }
 
     /**

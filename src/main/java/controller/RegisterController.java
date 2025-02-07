@@ -3,6 +3,7 @@ package controller;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
@@ -34,6 +35,9 @@ public class RegisterController {
     private ImageView imvwBack;
     @FXML
     private Button btnRegistrarse;
+    @FXML
+    private ComboBox txtUbicacion;
+
 
     public void initialize() {
         // Ajuste inicial
@@ -65,6 +69,8 @@ public class RegisterController {
         txtEmail.setPrefWidth(elementWidth);
         txtPassword.setPrefWidth(elementWidth);
         txtNombre.setPrefWidth(elementWidth);
+        txtPassword.setPrefWidth(elementWidth);
+        txtUbicacion.setPrefWidth(elementWidth);
 
         lblError.setLayoutX((contenedorWidth - lblError.getWidth()) / 2);
         lblError.setLayoutY(contenedorCentro.getLayoutY() + contenedorHeight * 0.7);
@@ -98,7 +104,7 @@ public class RegisterController {
                 }
             }
 
-            if (txtEmail.getText().isBlank() || txtPassword.getText().isBlank()) {
+            if (txtEmail.getText().isBlank() || txtPassword.getText().isBlank() || txtNombre.getText().isBlank() || txtUbicacion.getValue() == null) {
                 lblError.setText("Los campos no pueden estar vacíos.");
                 lblError.setVisible(true);
                 return;
@@ -109,7 +115,8 @@ public class RegisterController {
                     txtNombre.getText(),
                     "Ciudadano",
                     txtEmail.getText(),
-                    txtPassword.getText()
+                    txtPassword.getText(),
+                    txtUbicacion.getValue().toString()
             );
             usuarios.add(nuevoUsuario);
 

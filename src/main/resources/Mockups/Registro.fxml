@@ -13,6 +13,9 @@
 <?import javafx.scene.text.Font?>
 
 <!-- Pantalla de registro -->
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
 <AnchorPane fx:id="rootPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.RegisterController">
    <children>
       <!-- Imagen de fondo responsive -->
@@ -83,6 +86,66 @@
                   </InnerShadow>
                </effect>
             </TextField>
+            <!-- Lista desplegable para provincias -->
+            <ComboBox fx:id="txtUbicacion" prefHeight="31.0" prefWidth="164.0" promptText="Provincia" style="-fx-background-color: D9D9D9; -fx-background-radius: 30; -fx-font-size: 13;">
+               <items>
+                  <FXCollections fx:factory="observableArrayList">
+                     <String fx:value="Álava" />
+                     <String fx:value="Albacete" />
+                     <String fx:value="Alicante" />
+                     <String fx:value="Almería" />
+                     <String fx:value="Asturias" />
+                     <String fx:value="Ávila" />
+                     <String fx:value="Badajoz" />
+                     <String fx:value="Barcelona" />
+                     <String fx:value="Burgos" />
+                     <String fx:value="Cáceres" />
+                     <String fx:value="Cádiz" />
+                     <String fx:value="Cantabria" />
+                     <String fx:value="Castellón" />
+                     <String fx:value="Ceuta" />
+                     <String fx:value="Ciudad Real" />
+                     <String fx:value="Córdoba" />
+                     <String fx:value="Cuenca" />
+                     <String fx:value="Girona" />
+                     <String fx:value="Granada" />
+                     <String fx:value="Guadalajara" />
+                     <String fx:value="Guipúzcoa" />
+                     <String fx:value="Huelva" />
+                     <String fx:value="Huesca" />
+                     <String fx:value="Islas Baleares" />
+                     <String fx:value="Jaén" />
+                     <String fx:value="La Coruña" />
+                     <String fx:value="La Rioja" />
+                     <String fx:value="Las Palmas" />
+                     <String fx:value="León" />
+                     <String fx:value="Lleida" />
+                     <String fx:value="Lugo" />
+                     <String fx:value="Madrid" />
+                     <String fx:value="Málaga" />
+                     <String fx:value="Melilla" />
+                     <String fx:value="Murcia" />
+                     <String fx:value="Navarra" />
+                     <String fx:value="Ourense" />
+                     <String fx:value="Palencia" />
+                     <String fx:value="Pontevedra" />
+                     <String fx:value="Salamanca" />
+                     <String fx:value="Santa Cruz de Tenerife" />
+                     <String fx:value="Segovia" />
+                     <String fx:value="Sevilla" />
+                     <String fx:value="Soria" />
+                     <String fx:value="Tarragona" />
+                     <String fx:value="Teruel" />
+                     <String fx:value="Toledo" />
+                     <String fx:value="Valencia" />
+                     <String fx:value="Valladolid" />
+                     <String fx:value="Vizcaya" />
+                     <String fx:value="Zamora" />
+                     <String fx:value="Zaragoza" />
+                  </FXCollections>
+               </items>
+            </ComboBox>
+
             <!-- Botón para registrarse -->
             <Button fx:id="btnRegistrarse" blendMode="SRC_ATOP" onAction="#registrarUsuario" style="-fx-background-color: D9D9D9; -fx-background-radius: 30; -fx-font-size: 12; -fx-text-fill: #000000;" text="REGISTRARSE" textAlignment="CENTER">
                <effect>

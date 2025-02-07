@@ -27,7 +27,7 @@ public class DashboardCiudadanoController {
     @FXML
     private StackPane tempPane, humPane;
     @FXML
-    private Label labeltempCiu, labelHumCiu, lblDatosUsuario, lblCondicionesActuales;
+    private Label labeltempCiu, labelHumCiu, lblDatosUsuario, lblCondicionesActuales, lblZona;
     @FXML
     private ImageView imvwDatosUsuario, logoIcon, backgroundImage, alertlabel;
     @FXML
@@ -52,6 +52,7 @@ public class DashboardCiudadanoController {
         labeltempCiu.styleProperty().bind(root.widthProperty().divide(40).asString("-fx-font-size: %.0fpx; -fx-font-weight: bold;"));
         lblCondicionesActuales.styleProperty().bind(root.widthProperty().divide(50).asString("-fx-font-size: %.0fpx; -fx-font-weight: bold;"));
 
+
         // Ajustar tamaño dinámico de los componentes en tempPane
         tempPane.prefWidthProperty().bind(root.widthProperty().multiply(0.5)); // 50% del ancho
         tempPane.prefHeightProperty().bind(root.heightProperty().multiply(0.2)); // 20% de la altura
@@ -74,6 +75,7 @@ public class DashboardCiudadanoController {
 
         // Mostrar datos del usuario logueado
         lblDatosUsuario.setText(SesionController.getUsuarioLogueado().getRol() + ": " + SesionController.getUsuarioLogueado().getNombre());
+
         mostrarUltimaTemperaturaCiu();
         mostrarUltimaHumedadadCiu();
     }

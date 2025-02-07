@@ -3,156 +3,182 @@
     "nombre": "1",
     "rol": "Administrador",
     "email": "1",
-    "password": "1"
+    "password": "1",
+    "ubicacion": "Madrid"
   },
   {
     "nombre": "2",
     "rol": "Guardia Forestal",
     "email": "2",
-    "password": "2"
+    "password": "2",
+    "ubicacion": "Barcelona"
   },
   {
     "nombre": "3",
     "rol": "Ciudadano",
     "email": "3",
-    "password": "3"
+    "password": "3",
+    "ubicacion": "Zaragoza"
   },
   {
     "nombre": "Regina",
     "rol": "Administrador",
     "email": "regina@gmail.com",
-    "password": "copito"
+    "password": "copito",
+    "ubicacion": "Zaragoza"
   },
   {
     "nombre": "Abdel",
     "rol": "Guardia Forestal",
     "email": "abdel@gmail.com",
-    "password": "abdel123"
+    "password": "abdel123",
+    "ubicacion": "Valencia"
   },
   {
     "nombre": "Sonia",
-    "rol": "Ciudadano",
+    "rol": "Guardia Forestal",
     "email": "sonia@gmail.com",
-    "password": "sonia123"
+    "password": "sonia123",
+    "ubicacion": "Barcelona"
   },
   {
     "nombre": "Flavia",
     "rol": "Administrador",
     "email": "fla@example.com",
-    "password": "password123"
+    "password": "password123",
+    "ubicacion": "Barcelona"
   },
   {
     "nombre": "María González",
     "rol": "Ciudadano",
     "email": "maria.gonzalez@example.com",
-    "password": "password456"
+    "password": "password456",
+    "ubicacion": "Zaragoza"
   },
   {
     "nombre": "Pedro Sánchez",
     "rol": "Guardia Forestal",
     "email": "pedro.sanchez@example.com",
-    "password": "password789"
+    "password": "password789",
+    "ubicacion": "Madrid"
   },
   {
     "nombre": "Lucía Fernández",
     "rol": "Ciudadano",
     "email": "lucia.fernandez@example.com",
-    "password": "password321"
+    "password": "password321",
+    "ubicacion": "Barcelona"
   },
   {
     "nombre": "Javier Torres",
     "rol": "Ciudadano",
     "email": "javier.torres@example.com",
-    "password": "password654"
+    "password": "password654",
+    "ubicacion": "Zaragoza"
   },
   {
     "nombre": "Ana Martínez",
     "rol": "Guardia Forestal",
     "email": "ana.martinez@example.com",
-    "password": "password987"
+    "password": "password987",
+    "ubicacion": "Madrid"
   },
   {
     "nombre": "Laura Pérez",
     "rol": "Ciudadano",
     "email": "laura.perez@example.com",
-    "password": "password147"
+    "password": "password147",
+    "ubicacion": "Barcelona"
   },
   {
     "nombre": "Miguel Herrera",
     "rol": "Guardia Forestal",
     "email": "miguel.herrera@example.com",
-    "password": "password258"
+    "password": "password258",
+    "ubicacion": "Zaragoza"
   },
   {
     "nombre": "Carmen Castillo",
     "rol": "Administrador",
     "email": "carmen.castillo@example.com",
-    "password": "password369"
+    "password": "password369",
+    "ubicacion": "Madrid"
   },
   {
     "nombre": "Sofía Romero",
     "rol": "Ciudadano",
     "email": "sofia.romero@example.com",
-    "password": "password741"
+    "password": "password741",
+    "ubicacion": "Barcelona"
   },
   {
     "nombre": "Luis Domínguez",
     "rol": "Guardia Forestal",
     "email": "luis.dominguez@example.com",
-    "password": "password852"
+    "password": "password852",
+    "ubicacion": "Zaragoza"
   },
   {
     "nombre": "Beatriz Vega",
     "rol": "Administrador",
     "email": "beatriz.vega@example.com",
-    "password": "password963"
+    "password": "password963",
+    "ubicacion": "Madrid"
   },
   {
     "nombre": "Pablo Ruiz",
     "rol": "Ciudadano",
     "email": "pablo.ruiz@example.com",
-    "password": "password1234"
+    "password": "password1234",
+    "ubicacion": "Barcelona"
   },
   {
     "nombre": "Claudia Ortega",
     "rol": "Guardia Forestal",
     "email": "claudia.ortega@example.com",
-    "password": "password5678"
+    "password": "password5678",
+    "ubicacion": "Zaragoza"
   },
   {
     "nombre": "Fernando Silva",
     "rol": "Guardia Forestal",
     "email": "fernando.silva@example.com",
-    "password": "password91011"
+    "password": "password91011",
+    "ubicacion": "Madrid"
   },
   {
     "nombre": "Andrea Morales",
     "rol": "Administrador",
     "email": "andrea.morales@example.com",
-    "password": "password11213"
+    "password": "password11213",
+    "ubicacion": "Barcelona"
   },
   {
     "nombre": "Isabel Álvarez",
     "rol": "Ciudadano",
     "email": "isabel.alvarez@example.com",
-    "password": "password1415"
+    "password": "password1415",
+    "ubicacion": "Zaragoza"
   },
   {
     "nombre": "Daniel Navarro",
     "rol": "Guardia Forestal",
     "email": "daniel.navarro@example.com",
-    "password": "password1617"
+    "password": "password1617",
+    "ubicacion": "Madrid"
   },
   {
     "nombre": "Patricia Ramos",
     "rol": "Administrador",
     "email": "patricia.ramos@example.com",
-    "password": "password1819"
+    "password": "password1819",
+    "ubicacion": "Barcelona"
   },
   {
     "nombre": "Hugo Castro",
     "rol": "Ciudadano",
     "email": "hugo.castro@example.com",
-    "password": "password2021"
+    "password": "password2021",
+    "ubicacion": "Zaragoza"
   }
 ]

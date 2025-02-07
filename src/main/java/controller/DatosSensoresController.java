@@ -1,6 +1,8 @@
 package controller;
 
 import model.Datos;
+
+import java.awt.desktop.UserSessionEvent;
 import java.io.IOException;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -19,6 +21,7 @@ public class DatosSensoresController {
     private ArrayList<Integer> humedades;
     private ArrayList<Integer> temperaturaslimites;
     private ArrayList<Integer> humedadeslimites;
+    private String ubicacion;
 
 
     // Constructor privado
@@ -27,6 +30,7 @@ public class DatosSensoresController {
         humedades = new ArrayList<>();
         temperaturaslimites = new ArrayList<>();
         humedadeslimites = new ArrayList<>();
+        ubicacion = SesionController.getUsuarioLogueado().getUbicacion();
         cargarDatosDesdeJSON();
         cargarDatosDesdeJSONlimites();
     }
@@ -37,15 +41,17 @@ public class DatosSensoresController {
         return instancia;
     }
 
-    // Cargar datos desde JSON usando GSONController
+    // Cargar datos desde JSON usando GSONController (solo sensores de la ubicación actual)
     private void cargarDatosDesdeJSON() {
         Type listType = new TypeToken<List<Datos>>() {}.getType();
         try {
             List<Datos> datos = GSONController.leerArchivo("data.json", Datos.class);
             for (Datos dato : datos) {
-                // Convertimos los datos double a int antes de agregar a las listas
-                temperaturas.add((int) Math.round(dato.getTemperatura()));
-                humedades.add((int) Math.round(dato.getHumedad()));
+                // Solo agregar datos si la ubicación del sensor coincide con la del controlador
+                if (dato.getUbicacion().equals(ubicacion)) {
+                    temperaturas.add((int) Math.round(dato.getTemperatura()));
+                    humedades.add((int) Math.round(dato.getHumedad()));
+                }
             }
         } catch (IOException e) {
             System.err.println("Error al leer JSON: " + e.getMessage());
@@ -55,13 +61,15 @@ public class DatosSensoresController {
     }
 
     private void cargarDatosDesdeJSONlimites() {
-        Type listType = new TypeToken<List<Datos>>() {}.getType();
+        Type listType = new TypeToken<List<HistorialSensor>>() {}.getType();
         try {
             List<HistorialSensor> datoslimite = GSONController.leerArchivo("limites.json", HistorialSensor.class);
             for (HistorialSensor datolimite : datoslimite) {
-                // Convertimos los datos double a int antes de agregar a las listas
-                temperaturaslimites.add((int) Math.round(datolimite.getTemperatura()));
-                humedadeslimites.add((int) Math.round(datolimite.getHumedad()));
+                // Solo agregar datos si la ubicación del sensor coincide con la del controlador
+                if (datolimite.getUbicacion().equals(ubicacion)) {
+                    temperaturaslimites.add((int) Math.round(datolimite.getTemperatura()));
+                    humedadeslimites.add((int) Math.round(datolimite.getHumedad()));
+                }
             }
         } catch (IOException e) {
             System.err.println("Error al leer JSONlimites: " + e.getMessage());

@@ -1,8 +1,38 @@
 [
-  { "temperatura": 40.5, "humedad": 10.8 },
-  { "temperatura": 35.1, "humedad": 8.2 },
-  { "temperatura": 32.9, "humedad": 10.6 },
-  { "temperatura": 30, "humedad": 15 },
-  { "temperatura": 35, "humedad": 16 },
-  { "temperatura": 39, "humedad": 17 }
+  {
+    "temperatura": 40.5,
+    "humedad": 10.8,
+    "ubicacion": "Zaragoza",
+    "sensor_id": "1"
+  },
+  {
+    "temperatura": 35.1,
+    "humedad": 8.2,
+    "ubicacion": "Barcelona",
+    "sensor_id": "2"
+  },
+  {
+    "temperatura": 32.9,
+    "humedad": 10.6,
+    "ubicacion": "Barcelona",
+    "sensor_id": "3"
+  },
+  {
+    "temperatura": 30,
+    "humedad": 15,
+    "ubicacion": "Madrid",
+    "sensor_id": "4"
+  },
+  {
+    "temperatura": 35,
+    "humedad": 16,
+    "ubicacion": "Madrid",
+    "sensor_id": "5"
+  },
+  {
+    "temperatura": 39,
+    "humedad": 17,
+    "ubicacion": "Madrid",
+    "sensor_id": "6"
+  }
 ]

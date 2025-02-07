@@ -3,222 +3,273 @@
     "nombre": "2",
     "temperatura": 40.0,
     "humedad": 40.0,
-    "fechaHora": "10/01/2025 16:36"
+    "fechaHora": "10/01/2025 16:36",
+    "ubicacion": "Zaragoza"
   },
   {
     "nombre": "Usuario5",
     "temperatura": 20.0,
     "humedad": 20.0,
-    "fechaHora": "11/01/2025 12:18"
+    "fechaHora": "11/01/2025 12:18",
+    "ubicacion": "Madrid"
   },
   {
     "nombre": "2",
     "temperatura": 10.0,
     "humedad": 10.0,
-    "fechaHora": "11/01/2025 13:31"
+    "fechaHora": "11/01/2025 13:31",
+    "ubicacion": "Barcelona"
   },
   {
     "nombre": "2",
     "temperatura": 1.0,
     "humedad": 1.0,
-    "fechaHora": "11/01/2025 13:36"
+    "fechaHora": "11/01/2025 13:36",
+    "ubicacion": "Madrid"
   },
   {
     "nombre": "2",
     "temperatura": 30.0,
     "humedad": 10.0,
-    "fechaHora": "11/01/2025 13:36"
+    "fechaHora": "11/01/2025 13:36",
+    "ubicacion": "Barcelona"
   },
   {
     "nombre": "2",
     "temperatura": 25.0,
     "humedad": 12.0,
-    "fechaHora": "13/01/2025 10:31"
+    "fechaHora": "13/01/2025 10:31",
+    "ubicacion": "Madrid"
   },
   {
     "nombre": "2",
     "temperatura": 25.0,
     "humedad": 12.0,
-    "fechaHora": "13/01/2025 10:52"
+    "fechaHora": "13/01/2025 10:52",
+    "ubicacion": "Madrid"
   },
   {
     "nombre": "2",
     "temperatura": 40.0,
     "humedad": 10.0,
-    "fechaHora": "13/01/2025 10:54"
+    "fechaHora": "13/01/2025 10:54",
+    "ubicacion": "Madrid"
   },
   {
     "nombre": "2",
     "temperatura": 20.0,
     "humedad": 5.0,
-    "fechaHora": "14/01/2025 10:52"
+    "fechaHora": "14/01/2025 10:52",
+    "ubicacion": "Madrid"
   },
   {
     "nombre": "2",
     "temperatura": 40.0,
     "humedad": 10.0,
-    "fechaHora": "14/01/2025 10:53"
+    "fechaHora": "14/01/2025 10:53",
+    "ubicacion": "Madrid"
   },
   {
     "nombre": "2",
     "temperatura": 0.0,
     "humedad": 50.0,
-    "fechaHora": "14/01/2025 11:01"
+    "fechaHora": "14/01/2025 11:01",
+    "ubicacion": "Madrid"
   },
   {
     "nombre": "2",
     "temperatura": 40.0,
     "humedad": 5.0,
-    "fechaHora": "14/01/2025 11:11"
+    "fechaHora": "14/01/2025 11:11",
+    "ubicacion": "Barcelona"
   },
   {
     "nombre": "2",
     "temperatura": 40.0,
     "humedad": 10.0,
-    "fechaHora": "14/01/2025 11:18"
+    "fechaHora": "14/01/2025 11:18",
+    "ubicacion": "Madrid"
   },
   {
     "nombre": "2",
     "temperatura": 35.0,
     "humedad": 10.0,
-    "fechaHora": "14/01/2025 11:19"
+    "fechaHora": "14/01/2025 11:19",
+    "ubicacion": "Madrid"
   },
   {
     "nombre": "2",
     "temperatura": 40.0,
     "humedad": 10.0,
-    "fechaHora": "14/01/2025 11:21"
+    "fechaHora": "14/01/2025 11:21",
+    "ubicacion": "Barcelona"
   },
   {
     "nombre": "2",
     "temperatura": 40.0,
     "humedad": 5.0,
-    "fechaHora": "14/01/2025 11:21"
+    "fechaHora": "14/01/2025 11:21",
+    "ubicacion": "Madrid"
   },
   {
     "nombre": "2",
     "temperatura": 35.0,
     "humedad": 10.0,
-    "fechaHora": "14/01/2025 11:23"
+    "fechaHora": "14/01/2025 11:23",
+    "ubicacion": "Madrid"
   },
   {
     "nombre": "2",
     "temperatura": 30.0,
     "humedad": 10.0,
-    "fechaHora": "14/01/2025 11:25"
-  },
-  {
-    "nombre": "2",
-    "temperatura": 30.0,
-    "humedad": 5.0,
-    "fechaHora": "14/01/2025 11:25"
-  },
-  {
-    "nombre": "2",
-    "temperatura": 30.0,
-    "humedad": 10.0,
-    "fechaHora": "14/01/2025 11:28"
-  },
-  {
-    "nombre": "2",
-    "temperatura": 30.0,
-    "humedad": 5.0,
-    "fechaHora": "14/01/2025 11:30"
+    "fechaHora": "14/01/2025 11:25",
+    "ubicacion": "Barcelona"
   },
   {
     "nombre": "2",
     "temperatura": 40.0,
     "humedad": 5.0,
-    "fechaHora": "14/01/2025 11:31"
+    "fechaHora": "14/01/2025 11:31",
+    "ubicacion": "Barcelona"
   },
   {
     "nombre": "2",
     "temperatura": 30.0,
     "humedad": 10.0,
-    "fechaHora": "14/01/2025 11:32"
+    "fechaHora": "14/01/2025 11:32",
+    "ubicacion": "Madrid"
   },
   {
     "nombre": "2",
     "temperatura": 40.0,
     "humedad": 5.0,
-    "fechaHora": "14/01/2025 11:44"
+    "fechaHora": "14/01/2025 11:44",
+    "ubicacion": "Madrid"
   },
   {
     "nombre": "2",
     "temperatura": 35.0,
     "humedad": 5.0,
-    "fechaHora": "14/01/2025 12:06"
+    "fechaHora": "14/01/2025 12:06",
+    "ubicacion": "Madrid"
   },
   {
     "nombre": "2",
     "temperatura": 35.0,
     "humedad": 10.0,
-    "fechaHora": "14/01/2025 12:07"
+    "fechaHora": "14/01/2025 12:07",
+    "ubicacion": "Barcelona"
   },
   {
     "nombre": "2",
     "temperatura": 40.0,
     "humedad": 10.0,
-    "fechaHora": "14/01/2025 12:10"
+    "fechaHora": "14/01/2025 12:10",
+    "ubicacion": "Madrid"
   },
   {
     "nombre": "2",
     "temperatura": 30.0,
     "humedad": 5.0,
-    "fechaHora": "14/01/2025 12:10"
+    "fechaHora": "14/01/2025 12:10",
+    "ubicacion": "Barcelona"
   },
   {
     "nombre": "2",
     "temperatura": 30.0,
     "humedad": 10.0,
-    "fechaHora": "14/01/2025 12:28"
+    "fechaHora": "14/01/2025 12:28",
+    "ubicacion": "Barcelona"
   },
   {
     "nombre": "2",
     "temperatura": 35.0,
     "humedad": 10.0,
-    "fechaHora": "14/01/2025 14:09"
+    "fechaHora": "14/01/2025 14:09",
+    "ubicacion": "Madrid"
   },
   {
     "nombre": "2",
     "temperatura": 35.0,
     "humedad": 20.0,
-    "fechaHora": "14/01/2025 14:09"
+    "fechaHora": "14/01/2025 14:09",
+    "ubicacion": "Madrid"
   },
   {
     "nombre": "2",
     "temperatura": 35.0,
     "humedad": 10.0,
-    "fechaHora": "14/01/2025 14:09"
+    "fechaHora": "14/01/2025 14:09",
+    "ubicacion": "Barcelona"
   },
   {
     "nombre": "2",
     "temperatura": 40.0,
     "humedad": 10.0,
-    "fechaHora": "14/01/2025 14:20"
+    "fechaHora": "14/01/2025 14:20",
+    "ubicacion": "Barcelona"
   },
   {
     "nombre": "2",
     "temperatura": 20.0,
     "humedad": 20.0,
-    "fechaHora": "14/01/2025 14:25"
+    "fechaHora": "14/01/2025 14:25",
+    "ubicacion": "Barcelona"
   },
   {
     "nombre": "1",
     "temperatura": 40.0,
     "humedad": 10.0,
-    "fechaHora": "14/01/2025 14:53"
+    "fechaHora": "14/01/2025 14:53",
+    "ubicacion": "Madrid"
   },
   {
     "nombre": "1",
     "temperatura": 30.0,
     "humedad": 5.0,
-    "fechaHora": "14/01/2025 19:17"
+    "fechaHora": "14/01/2025 19:17",
+    "ubicacion": "Madrid"
   },
   {
     "nombre": "2",
     "temperatura": 10.0,
     "humedad": 30.0,
-    "fechaHora": "18/01/2025 19:45"
+    "fechaHora": "18/01/2025 19:45",
+    "ubicacion": "Barcelona"
+  },
+  {
+    "nombre": "2",
+    "temperatura": 1.0,
+    "humedad": 1.0,
+    "ubicacion": "Barcelona",
+    "fechaHora": "07/02/2025 14:43"
+  },
+  {
+    "nombre": "1",
+    "temperatura": 12.0,
+    "humedad": 12.0,
+    "ubicacion": "Madrid",
+    "fechaHora": "07/02/2025 14:44"
+  },
+  {
+    "nombre": "1",
+    "temperatura": 30.0,
+    "humedad": 10.0,
+    "ubicacion": "Madrid",
+    "fechaHora": "07/02/2025 14:50"
+  },
+  {
+    "nombre": "2",
+    "temperatura": 5.0,
+    "humedad": 2.0,
+    "ubicacion": "Barcelona",
+    "fechaHora": "07/02/2025 14:51"
+  },
+  {
+    "nombre": "Regina",
+    "temperatura": 40.0,
+    "humedad": 10.0,
+    "ubicacion": "Zaragoza",
+    "fechaHora": "07/02/2025 15:28"
   }
 ]

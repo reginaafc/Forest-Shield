@@ -5,12 +5,14 @@ public class Usuario {
     private String rol; // ADMIN, GUARDIA, CIUDADANO
     private String email;
     private String password;
+    private String ubicacion;
 
-    public Usuario(String nombre, String rol, String email, String password) {
+    public Usuario(String nombre, String rol, String email, String password, String ubicacion) {
         this.nombre = nombre;
         this.rol = rol;
         this.email = email;
         this.password = password;
+        this.ubicacion = ubicacion;
     }
 
     // Getters y Setters
@@ -37,6 +39,12 @@ public class Usuario {
     }
     public void setPassword(String password) {
         this.password = password;
+    }
+    public String getUbicacion() {
+        return ubicacion;
+    }
+    public void setUbicacion(String ubicacion) {
+        this.ubicacion = ubicacion;
     }
 
 }

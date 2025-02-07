@@ -8,13 +8,15 @@ public class Sensor {
     private double umbral;
     private boolean activo;
     private LocalDateTime ultimaLectura;
+    private String ubicacion;
 
-    public Sensor(String id, String tipo, double umbral, boolean activo, LocalDateTime ultimaLectura) {
+    public Sensor(String id, String tipo, double umbral, boolean activo, LocalDateTime ultimaLectura, String ubicacion) {
         this.id = id;
         this.tipo = tipo;
         this.umbral = umbral;
         this.activo = activo;
         this.ultimaLectura = ultimaLectura;
+        this.ubicacion = ubicacion;
     }
 
     // Getters y Setters
@@ -47,6 +49,12 @@ public class Sensor {
     }
     public void setUltimaLectura(LocalDateTime ultimaLectura) {
         this.ultimaLectura = ultimaLectura;
+    }
+    public String getUbicacion() {
+        return ubicacion;
+    }
+    public void setUbicacion(String ubicacion) {
+        this.ubicacion = ubicacion;
     }
 
 }

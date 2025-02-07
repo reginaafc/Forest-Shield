@@ -35,7 +35,7 @@ public class DatosUsuarioController {
     private Label txtEmail;
 
     @FXML
-    private Label txtTipoUsuario;
+    private Label txtTipoUsuario, txtUbicacion;
 
     @FXML
     private ImageView imvwBack;
@@ -57,6 +57,7 @@ public class DatosUsuarioController {
             txtNombre.setText("Nombre de usuario: " + usuarioLogueado.getNombre());
             txtEmail.setText("Email: " + usuarioLogueado.getEmail());
             txtTipoUsuario.setText("Tipo de usuario: " + usuarioLogueado.getRol());
+            txtUbicacion.setText("Ubicación: " + usuarioLogueado.getUbicacion());
         } else {
             System.err.println("No hay un usuario logueado en el sistema.");
         }

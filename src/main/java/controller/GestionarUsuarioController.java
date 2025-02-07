@@ -36,6 +36,8 @@ public class GestionarUsuarioController {
     private ScrollPane scrollPaneUsuarios;
     @FXML
     private VBox topBar, sideBar;
+    @FXML
+    private ComboBox<String> txtUbicacion;
 
     private final GSONController gsonController = new GSONController();
 
@@ -53,6 +55,7 @@ public class GestionarUsuarioController {
         // Ajusta dinámicamente el ancho y la altura de la barra lateral
         sideBar.prefWidthProperty().bind(rootPane.widthProperty().multiply(0.07)); // 20% del ancho
         sideBar.prefHeightProperty().bind(rootPane.heightProperty()); // 100% de la altura
+        txtUbicacion.setPromptText("Provincia");
     }
 
     @FXML
@@ -60,8 +63,7 @@ public class GestionarUsuarioController {
         if (!validarCampos()) {
             return;
         }
-
-        Usuario nuevoUsuario = new Usuario(txtNombreUsuario.getText(), menuTipoUsuario.getText(), txtEmailUsuario.getText(), txtPasswordUsuario.getText());
+        Usuario nuevoUsuario = new Usuario(txtNombreUsuario.getText(), menuTipoUsuario.getText(), txtEmailUsuario.getText(), txtPasswordUsuario.getText(), txtUbicacion.getValue().toString());
         List<Usuario> usuarios = gsonController.leerArchivo("usuarios.json", Usuario.class);
         usuarios.add(nuevoUsuario);
         gsonController.escribirArchivo("usuarios.json", usuarios);
@@ -72,6 +74,13 @@ public class GestionarUsuarioController {
 
     private void cargarUsuarios() throws IOException {
         List<Usuario> usuarios = gsonController.leerArchivo("usuarios.json", Usuario.class);
+        String ubicacion = SesionController.getUsuarioLogueado().getUbicacion();
+
+        Usuario usuarioLogueado = SesionController.getUsuarioLogueado();
+        if (!usuarioLogueado.getNombre().equals("1")) {
+            usuarios.removeIf(usuario -> !usuario.getUbicacion().equals(ubicacion));
+        }
+
         vboxUsuarios.getChildren().clear();
 
         for (Usuario usuario : usuarios) {
@@ -118,6 +127,7 @@ public class GestionarUsuarioController {
         txtEmailUsuario.setText(usuario.getEmail());
         txtPasswordUsuario.setText(usuario.getPassword());
         menuTipoUsuario.setText(usuario.getRol());
+        txtUbicacion.setValue(usuario.getUbicacion());
 
         btnCrearUsuario.setText("Guardar");
         lblCrearUsuario.setText("Editar usuario");
@@ -139,6 +149,7 @@ public class GestionarUsuarioController {
                 u.setEmail(txtEmailUsuario.getText());
                 u.setPassword(txtPasswordUsuario.getText());
                 u.setRol(menuTipoUsuario.getText());
+                u.setUbicacion(txtUbicacion.getValue().toString());
                 break;
             }
         }
@@ -176,6 +187,7 @@ public class GestionarUsuarioController {
             txtEmailUsuario.requestFocus();
             return false;
         }
+
         return true;
     }
 
@@ -184,6 +196,8 @@ public class GestionarUsuarioController {
         txtEmailUsuario.clear();
         txtPasswordUsuario.clear();
         menuTipoUsuario.setText("Tipo de usuario");
+        txtUbicacion.getSelectionModel().clearSelection();
+        txtUbicacion.setValue("Provincia");
         resetButtonToCreate();
     }
 
