@@ -19,6 +19,9 @@ import javafx.stage.Stage;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import model.HistorialSensor;
+import model.HistorialSensorDAO;
+import model.ZonaDAO;
 import model.Usuario;
 
 import java.io.FileReader;
@@ -153,38 +156,37 @@ public class DashboardPrivilegiadoAdminController {
      * Método para cargar el historial de cambios en el panel de cambios.
      */
     private void cargarHistorialDeCambios() {
-        try {
-            List<JsonObject> cambiosArray = GSONController.leerArchivo(CONFIG_FILE, JsonObject.class);
-            Usuario usuarioLogueado = SesionController.getUsuarioLogueado();
-            String ubicacion = usuarioLogueado.getUbicacion();
+        // Limpiar VBox antes de agregar nuevos datos
+        vboxHistorialCambios.getChildren().clear();
 
-            for (JsonObject cambio : cambiosArray) {
-                String nombreUsuario = cambio.get("nombre").getAsString();
-                double temperatura = cambio.get("temperatura").getAsDouble();
-                double humedad = cambio.get("humedad").getAsDouble();
-                String fechaHora = cambio.get("fechaHora").getAsString();
-                String ubicacionCambio = cambio.get("ubicacion").getAsString();
+        // Obtener el usuario logueado y su zona
+        Usuario usuarioLogueado = SesionController.getUsuarioLogueado();
+        int idZonaUsuario = ZonaDAO.obtenerIdZonaPorUsuario(usuarioLogueado.getId());
 
-                // Filtrar según el usuario logueado
-                if (!usuarioLogueado.getNombre().equals("1") && !ubicacionCambio.equals(ubicacion)) {
-                    continue;
-                }
+        // Obtener historial de cambios desde la base de datos
+        List<HistorialSensor> cambiosArray = HistorialSensorDAO.obtenerHistorialPorZona(idZonaUsuario);
 
-                // Crear un Label para cada cambio y agregarlo al VBox
-                Label cambioLabel = new Label(
-                        nombreUsuario + " ha cambiado los umbrales a " + temperatura + "º y " + humedad + "% el " + fechaHora
-                );
-                cambioLabel.setStyle("-fx-background-color: #FFFDFD66; -fx-padding: 10px; -fx-border-color: #878686b6; -fx-border-radius: 5px; -fx-background-radius: 5px;");
-                cambioLabel.setWrapText(true);
+        for (HistorialSensor cambio : cambiosArray) {
+            String nombreUsuario = usuarioLogueado.getNombre();  // No está en la BD, pero podríamos unirlo en una consulta avanzada
+            double temperatura = cambio.getDato();  // Puede ser temperatura o humedad, depende del tipo
+            String tipo = cambio.getTipo();
+            LocalDateTime fechaHora = cambio.getFecha();
 
-                vboxHistorialCambios.getChildren().add(cambioLabel);
-            }
-        }catch (IOException e) {
-            System.err.println("Error al leer el archivo JSON: " + e.getMessage());
-        } catch (Exception e) {
-            System.err.println("Error inesperado: " + e.getMessage());
+            // Formatear fecha y hora
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+            String fechaFormateada = fechaHora.format(formatter);
+
+            // Crear un Label para cada cambio y agregarlo al VBox
+            Label cambioLabel = new Label(
+                    nombreUsuario + " ha cambiado los umbrales de " + tipo + " a " + temperatura + " el " + fechaFormateada
+            );
+            cambioLabel.setStyle("-fx-background-color: #FFFDFD66; -fx-padding: 10px; -fx-border-color: #878686b6; -fx-border-radius: 5px; -fx-background-radius: 5px;");
+            cambioLabel.setWrapText(true);
+
+            vboxHistorialCambios.getChildren().add(cambioLabel);
         }
     }
+
 
     /**
      * Método de navegación entre pantallas.

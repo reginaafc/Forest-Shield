@@ -9,6 +9,9 @@ import javafx.stage.Stage;
 import javafx.scene.layout.*;
 import com.google.gson.*;
 import model.Usuario;
+import model.ZonaDAO;
+import model.HistorialSensorDAO;
+
 import java.io.*;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -95,25 +98,33 @@ public class ConfigSensoresController {
             double limiteHumedad = validarYObtenerValor(txtHumedad.getText(), "Humedad");
 
             // Obtener el nombre del usuario logueado
-            String nombreUsuario = SesionController.getUsuarioLogueado().getNombre();
-            String ubicacion = SesionController.getUsuarioLogueado().getUbicacion();
+            Usuario usuarioLogueado = SesionController.getUsuarioLogueado();
+            String nombreUsuario = usuarioLogueado.getNombre();
 
-            // Guardar los límites en el archivo JSON
-            guardarLimites(nombreUsuario, limiteTemperatura, limiteHumedad, ubicacion);
+            // Obtener la zona desde el ID
+            int idZona = usuarioLogueado.getIdZona();
+            String nombreZona = ZonaDAO.obtenerNombreZonaPorId(idZona);
+
+            if (nombreZona.equals("Sin Zona")) {
+                System.err.println("❌ Error: El usuario no tiene una zona asignada.");
+                return;
+            }
+
+            // Guardar los límites en la base de datos
+            guardarLimites(nombreUsuario, limiteTemperatura, limiteHumedad, nombreZona);
 
             // Mostrar un mensaje de confirmación
             lblMensajeConfirmacion.setText("Umbrales guardados correctamente");
             lblMensajeConfirmacion.setTextFill(javafx.scene.paint.Color.GREEN);
             lblMensajeConfirmacion.setVisible(true);
 
-            System.out.println("Límites guardados: Temperatura = " + limiteTemperatura + ", Humedad = " + limiteHumedad);
+            System.out.println("✅ Límites guardados: Temperatura = " + limiteTemperatura + ", Humedad = " + limiteHumedad);
 
         } catch (IllegalArgumentException e) {
             System.err.println(e.getMessage());
-        } catch (IOException e) {
-            System.err.println("Error al guardar los límites: " + e.getMessage());
         }
     }
+
 
     /**
      * Valida y convierte el texto ingresado a un número (double).
@@ -135,28 +146,25 @@ public class ConfigSensoresController {
     /**
      * Guarda los límites configurados en un archivo JSON.
      */
-    private void guardarLimites(String nombreUsuario, double temperatura, double humedad, String ubicacion) throws IOException {
-        // Crear un objeto JSON para almacenar el nuevo límite
-        JsonObject nuevoLimite = new JsonObject();
-        nuevoLimite.addProperty("nombre", nombreUsuario);
-        nuevoLimite.addProperty("temperatura", temperatura);
-        nuevoLimite.addProperty("humedad", humedad);
-        nuevoLimite.addProperty("ubicacion", ubicacion);
+    private void guardarLimites(String nombreUsuario, double temperatura, double humedad, String ubicacion) {
+        // Obtener el ID de la zona según la ubicación
+        int idZona = ZonaDAO.obtenerIdZonaPorNombre(ubicacion);
 
-        // Formatear la fecha y hora actual
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
-        String fechaHoraActual = LocalDateTime.now().format(formatter);
-        nuevoLimite.addProperty("fechaHora", fechaHoraActual);
+        if (idZona == -1) {
+            System.err.println("❌ Error: No se encontró la zona con nombre " + ubicacion);
+            return;
+        }
 
-        // Leer los límites existentes desde el archivo JSON usando GSONController
-        List<JsonObject> limitesExistentes = GSONController.leerArchivo(CONFIG_FILE, JsonObject.class);
+        // Obtener la fecha y hora actual
+        LocalDateTime fechaHoraActual = LocalDateTime.now();
 
-        // Añadir el nuevo límite a la lista de límites existentes
-        limitesExistentes.add(nuevoLimite);
+        // Insertar los límites en la base de datos
+        HistorialSensorDAO.insertarHistorial(idZona, "Temperatura", temperatura, fechaHoraActual);
+        HistorialSensorDAO.insertarHistorial(idZona, "Humedad", humedad, fechaHoraActual);
 
-        // Guardar los límites actualizados en el archivo JSON usando GSONController
-        GSONController.escribirArchivo(CONFIG_FILE, limitesExistentes);
+        System.out.println("✅ Límites guardados correctamente en la BD.");
     }
+
 
     /**
      * Ajusta el tamaño del VBox según el tamaño del contenedor principal.

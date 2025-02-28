@@ -10,6 +10,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import model.Usuario;
+import model.ZonaDAO;
 
 import java.awt.event.MouseEvent;
 import java.io.IOException;
@@ -57,17 +58,25 @@ public class DatosUsuarioController {
             txtNombre.setText("Nombre de usuario: " + usuarioLogueado.getNombre());
             txtEmail.setText("Email: " + usuarioLogueado.getEmail());
             txtTipoUsuario.setText("Tipo de usuario: " + usuarioLogueado.getRol());
-            txtUbicacion.setText("Ubicación: " + usuarioLogueado.getUbicacion());
+
+            // Obtener la zona desde el ID
+            int idZona = usuarioLogueado.getIdZona();
+            String nombreZona = ZonaDAO.obtenerNombreZonaPorId(idZona);
+
+            // Mostrar la zona (si no tiene, mostrar "Sin Zona")
+            txtUbicacion.setText("Ubicación: " + nombreZona);
+
         } else {
-            System.err.println("No hay un usuario logueado en el sistema.");
+            System.err.println("❌ No hay un usuario logueado en el sistema.");
         }
 
-        // Ajuste inicial
+        // Ajuste inicial del layout
         Platform.runLater(() -> adjustLayout(rootPane.getWidth(), rootPane.getHeight()));
         rootPane.widthProperty().addListener((obs, oldVal, newVal) -> adjustLayout(newVal.doubleValue(), rootPane.getHeight()));
         rootPane.heightProperty().addListener((obs, oldVal, newVal) -> adjustLayout(rootPane.getWidth(), newVal.doubleValue()));
         Platform.runLater(() -> txtNombre.getParent().requestFocus());
     }
+
 
     private void adjustLayout(double width, double height) {
         // Ajuste del contenedor central
