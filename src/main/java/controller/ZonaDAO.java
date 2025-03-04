@@ -1,4 +1,6 @@
-package model;
+package controller;
+
+import model.HistorialSensor;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -21,7 +23,7 @@ public class ZonaDAO {
             }
 
         } catch (SQLException e) {
-            System.err.println("❌ Error obteniendo ID de zona: " + e.getMessage());
+            System.err.println("Error obteniendo ID de zona: " + e.getMessage());
         }
         return -1; // Si no se encuentra, devolver -1
     }
@@ -39,7 +41,7 @@ public class ZonaDAO {
             }
 
         } catch (SQLException e) {
-            System.err.println("❌ Error obteniendo nombres de zonas: " + e.getMessage());
+            System.err.println("Error obteniendo nombres de zonas: " + e.getMessage());
         }
         return zonas;
     }
@@ -68,7 +70,7 @@ public class ZonaDAO {
             }
 
         } catch (SQLException e) {
-            System.err.println("❌ Error obteniendo historial de sensores: " + e.getMessage());
+            System.err.println("Error obteniendo historial de sensores: " + e.getMessage());
         }
         return historial;
     }
@@ -87,7 +89,7 @@ public class ZonaDAO {
             }
 
         } catch (SQLException e) {
-            System.err.println("❌ Error obteniendo nombre de zona: " + e.getMessage());
+            System.err.println("Error obteniendo nombre de zona: " + e.getMessage());
         }
 
         return "Sin Zona";  // Si no se encuentra la zona, mostrar "Sin Zona"
@@ -107,11 +109,10 @@ public class ZonaDAO {
             }
 
         } catch (SQLException e) {
-            System.err.println("❌ Error obteniendo ID de zona del usuario: " + e.getMessage());
+            System.err.println("Error obteniendo ID de zona del usuario: " + e.getMessage());
         }
 
         return -1; // Si no se encuentra la zona, devolver -1
     }
 
 }
-

@@ -11,11 +11,8 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import model.Usuario;
-import model.UsuarioDAO;
-import model.ZonaDAO;
 
 import java.io.IOException;
-import java.util.List;
 
 public class RegisterController {
     @FXML

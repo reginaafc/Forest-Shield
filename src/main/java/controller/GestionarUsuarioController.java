@@ -13,8 +13,6 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import model.Usuario;
-import model.UsuarioDAO;
-import model.ZonaDAO;
 
 import java.io.IOException;
 import java.util.List;
@@ -71,7 +69,7 @@ public class GestionarUsuarioController {
         int idZona = ZonaDAO.obtenerIdZonaPorNombre(nombreZona);
 
         if (idZona == -1) {
-            System.err.println("❌ Error: No se encontró la zona seleccionada.");
+            System.err.println("Error: No se encontró la zona seleccionada.");
             return;
         }
 

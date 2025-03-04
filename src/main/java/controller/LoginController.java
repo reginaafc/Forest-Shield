@@ -3,19 +3,16 @@ package controller;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
-import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
-import model.LinkedList;
 import model.Usuario;
 import javafx.stage.Stage;
 import javafx.scene.control.TextField;
-import java.util.List;
-import model.UsuarioDAO;
+
 import java.io.IOException;
 
 
@@ -112,7 +109,7 @@ public class LoginController {
         Usuario usuario = UsuarioDAO.obtenerUsuarioPorCredenciales(emailIngresado, passwordIngresada);
 
         if (usuario != null) {
-            System.out.println("✅ Inicio de sesión exitoso. Tipo de usuario: " + usuario.getRol());
+            System.out.println("Inicio de sesión exitoso. Tipo de usuario: " + usuario.getRol());
 
             // Guardar sesión
             SesionController.setUsuarioLogueado(usuario);
@@ -126,9 +123,9 @@ public class LoginController {
                 pc.navegar(fxmlFile, stage);
             }
         } else {
-            lblError.setText("❌ Credenciales incorrectas. Verifica tu email y contraseña.");
+            lblError.setText("Credenciales incorrectas. Verifica tu email y contraseña.");
             lblError.setVisible(true);
-            System.out.println("❌ Credenciales incorrectas.");
+            System.out.println("Credenciales incorrectas.");
         }
     }
 

@@ -7,15 +7,10 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 import javafx.scene.layout.*;
-import com.google.gson.*;
 import model.Usuario;
-import model.ZonaDAO;
-import model.HistorialSensorDAO;
 
 import java.io.*;
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.*;
 
 public class ConfigSensoresController {
     // Elementos de la interfaz de usuario
@@ -106,7 +101,7 @@ public class ConfigSensoresController {
             String nombreZona = ZonaDAO.obtenerNombreZonaPorId(idZona);
 
             if (nombreZona.equals("Sin Zona")) {
-                System.err.println("❌ Error: El usuario no tiene una zona asignada.");
+                System.err.println("Error: El usuario no tiene una zona asignada.");
                 return;
             }
 
@@ -151,7 +146,7 @@ public class ConfigSensoresController {
         int idZona = ZonaDAO.obtenerIdZonaPorNombre(ubicacion);
 
         if (idZona == -1) {
-            System.err.println("❌ Error: No se encontró la zona con nombre " + ubicacion);
+            System.err.println("Error: No se encontró la zona con nombre " + ubicacion);
             return;
         }
 
@@ -162,7 +157,7 @@ public class ConfigSensoresController {
         HistorialSensorDAO.insertarHistorial(idZona, "Temperatura", temperatura, fechaHoraActual);
         HistorialSensorDAO.insertarHistorial(idZona, "Humedad", humedad, fechaHoraActual);
 
-        System.out.println("✅ Límites guardados correctamente en la BD.");
+        System.out.println("Límites guardados correctamente en la BD.");
     }
 
 

@@ -3,16 +3,12 @@ package controller;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
-import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import model.Usuario;
-import model.ZonaDAO;
 
-import java.awt.event.MouseEvent;
 import java.io.IOException;
 
 public class DatosUsuarioController {
@@ -67,7 +63,7 @@ public class DatosUsuarioController {
             txtUbicacion.setText("Ubicación: " + nombreZona);
 
         } else {
-            System.err.println("❌ No hay un usuario logueado en el sistema.");
+            System.err.println("No hay un usuario logueado en el sistema.");
         }
 
         // Ajuste inicial del layout

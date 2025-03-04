@@ -58,13 +58,13 @@ public class PantallasController {
         String url = "";
 
         switch (usuario.getRol()) {
-            case "Administrador":
+            case "ADMIN":
                 url = "/Mockups/DashboardAdmin.fxml";
                 break;
-            case "Ciudadano":
+            case "CIUDADANO":
                 url = "/Mockups/DashboardCiudadano.fxml";
                 break;
-            case "Guardia Forestal":
+            case "GUARDIA":
                 url = "/Mockups/DashboardGuardia.fxml";
                 break;
         }

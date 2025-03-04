@@ -1,4 +1,6 @@
-package model;
+package controller;
+
+import model.HistorialSensor;
 
 import java.sql.*;
 import java.time.LocalDateTime;
@@ -6,10 +8,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class HistorialSensorDAO {
-
     private static final String URL = "jdbc:mariadb://localhost:3306/forest_shield";
     private static final String USER = "root";
-    private static final String PASSWORD = ""; // Cambia si tienes contraseña
+    private static final String PASSWORD = "";
 
     // Obtener todos los registros de sensores por zona
     public static List<HistorialSensor> obtenerHistorialPorZona(int idZona) {
@@ -79,16 +80,16 @@ public class HistorialSensorDAO {
 
             stmt.setInt(1, idZona);
             stmt.setString(2, "Sensor-" + tipo);
-            stmt.setDouble(3, 0.0);  // Puede cambiarse si umbral tiene un significado específico
+            stmt.setDouble(3, 0.0);
             stmt.setString(4, tipo);
             stmt.setDouble(5, dato);
             stmt.setTimestamp(6, Timestamp.valueOf(fechaHora));
 
             stmt.executeUpdate();
-            System.out.println("✅ Registro insertado en HistorialSensor: " + tipo);
+            System.out.println("Registro insertado en HistorialSensor: " + tipo);
 
         } catch (SQLException e) {
-            System.err.println("❌ Error al insertar historial de sensores: " + e.getMessage());
+            System.err.println("Error al insertar historial de sensores: " + e.getMessage());
         }
     }
 }

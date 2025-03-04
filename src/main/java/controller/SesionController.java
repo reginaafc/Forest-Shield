@@ -1,8 +1,12 @@
 package controller;
 
+import model.HistorialSensor;
 import model.Usuario;
 
 import java.sql.*;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 public class SesionController {
     // Manejo de sesion activa
@@ -39,6 +43,5 @@ public class SesionController {
 
         return -1; // Si no se encuentra, devuelve -1
     }
-
 
 }

@@ -1,7 +1,7 @@
 package controller;
 
 import model.HistorialSensor;
-import model.HistorialSensorDAO;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -45,7 +45,7 @@ public class DatosSensoresController {
                 humedades.add((int) Math.round(dato.getDato()));
             }
         } catch (Exception e) {
-            System.err.println("❌ Error cargando datos de sensores: " + e.getMessage());
+            System.err.println("Error cargando datos de sensores: " + e.getMessage());
         }
     }
 
