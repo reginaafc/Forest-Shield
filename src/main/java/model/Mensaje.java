@@ -3,14 +3,14 @@ package model;
 import java.time.LocalDateTime;
 
 public class Mensaje {
-    private String id;
-    private String remitente; // ID del usuario remitente
-    private String destinatario; // ID del usuario destinatario
+    private int idMensaje; // Cambiado de String a int
+    private int remitente; // Cambiado de String a int (ID de Usuario)
+    private int destinatario; // Cambiado de String a int (ID de Usuario)
     private String contenido;
     private LocalDateTime fechaEnvio;
 
-    public Mensaje(String id, String remitente, String destinatario, String contenido, LocalDateTime fechaEnvio) {
-        this.id = id;
+    public Mensaje(int idMensaje, int remitente, int destinatario, String contenido, LocalDateTime fechaEnvio) {
+        this.idMensaje = idMensaje;
         this.remitente = remitente;
         this.destinatario = destinatario;
         this.contenido = contenido;
@@ -18,32 +18,40 @@ public class Mensaje {
     }
 
     // Getters y Setters
-    public String getId() {
-        return id;
+    public int getIdMensaje() {
+        return idMensaje;
     }
-    public void setId(String id) {
-        this.id = id;
+    public void setIdMensaje(int idMensaje) {
+        this.idMensaje = idMensaje;
     }
-    public String getRemitente() {
+    public int getRemitente() {
         return remitente;
     }
-    public void setRemitente(String remitente) {
+
+    public void setRemitente(int remitente) {
         this.remitente = remitente;
     }
-    public String getDestinatario() {
+
+    public int getDestinatario() {
         return destinatario;
     }
-    public void setDestinatario(String destinatario) {
+
+    public void setDestinatario(int destinatario) {
         this.destinatario = destinatario;
     }
+
     public String getContenido() {
-        return contenido; }
+        return contenido;
+    }
+
     public void setContenido(String contenido) {
         this.contenido = contenido;
     }
+
     public LocalDateTime getFechaEnvio() {
         return fechaEnvio;
     }
+
     public void setFechaEnvio(LocalDateTime fechaEnvio) {
         this.fechaEnvio = fechaEnvio;
     }

@@ -39,7 +39,6 @@ public class GestionarUsuarioController {
     @FXML
     private ComboBox<String> txtUbicacion;
 
-    private final GSONController gsonController = new GSONController();
 
     public void initialize() throws IOException {
         lblDatosUsuario.setText(SesionController.getUsuarioLogueado().getRol() + ": " + SesionController.getUsuarioLogueado().getNombre()); // Cambiar por el nombre del usuario logueado
@@ -58,35 +57,73 @@ public class GestionarUsuarioController {
         txtUbicacion.setPromptText("Provincia");
     }
 
+
     @FXML
-    private void handleCrearUsuario() throws IOException {
+    private void handleCrearUsuario() {
         if (!validarCampos()) {
             return;
         }
-        Usuario nuevoUsuario = new Usuario(txtNombreUsuario.getText(), menuTipoUsuario.getText(), txtEmailUsuario.getText(), txtPasswordUsuario.getText(), txtUbicacion.getValue().toString());
-        List<Usuario> usuarios = gsonController.leerArchivo("usuarios.json", Usuario.class);
-        usuarios.add(nuevoUsuario);
-        gsonController.escribirArchivo("usuarios.json", usuarios);
 
+        // Obtener el ID de la zona seleccionada
+        String nombreZona = txtUbicacion.getValue();
+        int idZona = ZonaDAO.obtenerIdZonaPorNombre(nombreZona);
+
+        if (idZona == -1) {
+            System.err.println("Error: No se encontró la zona seleccionada.");
+            return;
+        }
+
+        // Crear usuario sin ID (se auto-generará en la BD)
+        Usuario nuevoUsuario = new Usuario(
+                0, // ID auto-generado
+                txtNombreUsuario.getText(),
+                menuTipoUsuario.getText(),
+                txtEmailUsuario.getText(),
+                txtPasswordUsuario.getText()
+        );
+
+        // Guardar en la base de datos y asignar zona
+        UsuarioDAO.insertarUsuario(nuevoUsuario, idZona);
+
+        // Limpiar campos y recargar la lista de usuarios
         limpiarCampos();
         cargarUsuarios();
     }
 
-    private void cargarUsuarios() throws IOException {
-        List<Usuario> usuarios = gsonController.leerArchivo("usuarios.json", Usuario.class);
-        String ubicacion = SesionController.getUsuarioLogueado().getUbicacion();
 
+    // Obtener ID de zona desde la UI
+    private int obtenerIdZonaDesdeUI(String nombreZona) {
+        return ZonaDAO.obtenerIdZonaPorNombre(nombreZona);
+    }
+
+
+    private void cargarUsuarios() {
+        List<Usuario> usuarios = UsuarioDAO.obtenerUsuarios();
+
+        // Obtener la zona del usuario logueado
         Usuario usuarioLogueado = SesionController.getUsuarioLogueado();
+        int idZonaUsuarioLogueado = usuarioLogueado.getIdZona();
+
+        // Filtrar usuarios por la misma zona
         if (!usuarioLogueado.getNombre().equals("1")) {
-            usuarios.removeIf(usuario -> !usuario.getUbicacion().equals(ubicacion));
+            usuarios.removeIf(usuario -> usuario.getIdZona() != idZonaUsuarioLogueado);
         }
 
+        // Limpiar la vista antes de cargar los usuarios
         vboxUsuarios.getChildren().clear();
 
         for (Usuario usuario : usuarios) {
             HBox hbox = crearUsuarioHBox(usuario);
             vboxUsuarios.getChildren().add(hbox);
         }
+    }
+
+
+    // Método para cargar las zonas en el ComboBox
+    private void cargarZonas() {
+        List<String> zonas = ZonaDAO.obtenerNombresDeZonas();
+        txtUbicacion.getItems().clear();
+        txtUbicacion.getItems().addAll(zonas);
     }
 
     private HBox crearUsuarioHBox(Usuario usuario) {
@@ -101,11 +138,7 @@ public class GestionarUsuarioController {
         } else {
             ImageView editarImageView = crearImageView("/Images/editar.png", event -> editarUsuario(usuario));
             ImageView eliminarImageView = crearImageView("/Images/eliminar.png", event -> {
-                try {
-                    eliminarUsuario(usuario);
-                } catch (IOException e) {
-                    throw new RuntimeException(e);
-                }
+                eliminarUsuario(usuario);
             });
             hbox.getChildren().addAll(usuarioTextField, editarImageView, eliminarImageView);
         }
@@ -127,42 +160,44 @@ public class GestionarUsuarioController {
         txtEmailUsuario.setText(usuario.getEmail());
         txtPasswordUsuario.setText(usuario.getPassword());
         menuTipoUsuario.setText(usuario.getRol());
-        txtUbicacion.setValue(usuario.getUbicacion());
+
+        // Obtener el nombre de la zona a partir del ID
+        String nombreZona = ZonaDAO.obtenerNombreZonaPorId(usuario.getIdZona());
+        txtUbicacion.setValue(nombreZona);
 
         btnCrearUsuario.setText("Guardar");
         lblCrearUsuario.setText("Editar usuario");
         btnCrearUsuario.setOnAction(event -> {
-            try {
-                guardarCambiosUsuario(usuario);
-            } catch (IOException e) {
-                mostrarAlerta("Error al guardar los cambios: " + e.getMessage());
-            }
+            guardarCambiosUsuario(usuario);
         });
     }
 
-    private void guardarCambiosUsuario(Usuario usuario) throws IOException {
-        List<Usuario> usuarios = gsonController.leerArchivo("usuarios.json", Usuario.class);
 
-        for (Usuario u : usuarios) {
-            if (u.getNombre().equals(usuario.getNombre())) {
-                u.setNombre(txtNombreUsuario.getText());
-                u.setEmail(txtEmailUsuario.getText());
-                u.setPassword(txtPasswordUsuario.getText());
-                u.setRol(menuTipoUsuario.getText());
-                u.setUbicacion(txtUbicacion.getValue().toString());
-                break;
-            }
+
+    private void guardarCambiosUsuario(Usuario usuario) {
+        if (!validarCampos()) {
+            return;
         }
 
-        gsonController.escribirArchivo("usuarios.json", usuarios);
+        // Obtener la nueva zona seleccionada
+        int idZona = obtenerIdZonaDesdeUI(txtUbicacion.getValue());
+
+        // Actualizar usuario en la BD
+        usuario.setNombre(txtNombreUsuario.getText());
+        usuario.setEmail(txtEmailUsuario.getText());
+        usuario.setPassword(txtPasswordUsuario.getText());
+        usuario.setRol(menuTipoUsuario.getText());
+
+        UsuarioDAO.actualizarUsuario(usuario, idZona);
+
+        // Limpiar y recargar
         cargarUsuarios();
         limpiarCampos();
     }
 
-    private void eliminarUsuario(Usuario usuario) throws IOException {
-        List<Usuario> usuarios = gsonController.leerArchivo("usuarios.json", Usuario.class);
-        usuarios.removeIf(u -> u.getNombre().equals(usuario.getNombre()));
-        gsonController.escribirArchivo("usuarios.json", usuarios);
+
+    private void eliminarUsuario(Usuario usuario) {
+        UsuarioDAO.eliminarUsuario(usuario.getId());
         cargarUsuarios();
     }
 
@@ -204,11 +239,7 @@ public class GestionarUsuarioController {
     private void resetButtonToCreate() {
         btnCrearUsuario.setText("Crear");
         btnCrearUsuario.setOnAction(event -> {
-            try {
-                handleCrearUsuario();
-            } catch (IOException e) {
-                mostrarAlerta("Error al crear el usuario: " + e.getMessage());
-            }
+            handleCrearUsuario();
         });
     }
 

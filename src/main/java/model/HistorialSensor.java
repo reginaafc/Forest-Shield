@@ -1,74 +1,96 @@
 package model;
 
+import java.time.LocalDateTime;
+
 public class HistorialSensor {
-    private String nombre;
-    private double temperatura;
-    private double humedad;
-    private String fechaHora;
-    private String ubicacion;
+    private int idHistorial;
+    private int idZona; // Agregado
+    private String nombreSensor;
+    private double umbral;
+    private String tipo;
+    private double dato;
+    private LocalDateTime fecha;
 
     // Constructor vacío (necesario para Gson)
     public HistorialSensor() {}
 
-    // Constructor completo
-    public HistorialSensor(String nombre, double temperatura, double humedad, String fechaHora, String ubicacion) {
-        this.nombre = nombre;
-        this.temperatura = temperatura;
-        this.humedad = humedad;
-        this.fechaHora = fechaHora;
-        this.ubicacion = ubicacion;
+    // Constructor con ID
+    public HistorialSensor(int idHistorial, int idZona, String nombreSensor, double umbral, String tipo, double dato, LocalDateTime fecha) {
+        this.idHistorial = idHistorial;
+        this.idZona = idZona;
+        this.nombreSensor = nombreSensor;
+        this.umbral = umbral;
+        this.tipo = tipo;
+        this.dato = dato;
+        this.fecha = fecha;
     }
 
     // Getters y Setters
-    public String getNombre() {
-        return nombre;
+    public int getIdHistorial() {
+        return idHistorial;
+    }
+    public void setIdHistorial(int idHistorial) {
+        this.idHistorial = idHistorial;
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
+    public int getIdZona() {
+        return idZona;
+    }
+    public void setIdZona(int idZona) {
+        this.idZona = idZona;
     }
 
-    public double getTemperatura() {
-        return temperatura;
+    public String getNombreSensor() {
+        return nombreSensor;
+    }
+    public void setNombreSensor(String nombreSensor) {
+        this.nombreSensor = nombreSensor;
     }
 
-    public void setTemperatura(double temperatura) {
-        this.temperatura = temperatura;
+    public double getUmbral() {
+        return umbral;
     }
 
-    public double getHumedad() {
-        return humedad;
+    public void setUmbral(double umbral) {
+        this.umbral = umbral;
     }
 
-    public void setHumedad(double humedad) {
-        this.humedad = humedad;
+    public String getTipo() {
+        return tipo;
     }
 
-    public String getFechaHora() {
-        return fechaHora;
+    public void setTipo(String tipo) {
+        this.tipo = tipo;
     }
 
-    public void setFechaHora(String fechaHora) {
-        this.fechaHora = fechaHora;
+    public double getDato() {
+        return dato;
     }
 
-    public String getUbicacion() {
-        return ubicacion;
+    public void setDato(double dato) {
+        this.dato = dato;
     }
 
-    public void setUbicacion(String ubicacion) {
-        this.ubicacion = ubicacion;
+    public LocalDateTime getFecha() {
+        return fecha;
     }
+
+    public void setFecha(LocalDateTime fecha) {
+        this.fecha = fecha;
+    }
+
 
     // Sobrescribir toString para facilitar la impresión
     @Override
     public String toString() {
         return "HistorialSensor{" +
-                "nombre='" + nombre + '\'' +
-                ", temperatura=" + temperatura +
-                ", humedad=" + humedad +
-                ", fechaHora='" + fechaHora + '\'' +
-                ", ubicacion='" + ubicacion + '\'' +
+                "id='" + idHistorial + '\'' +
+                ", zona=" + idZona +
+                ", nombre=" + nombreSensor +
+                ", umbral='" + umbral + '\'' +
+                ", tipo='" + tipo + '\'' +
+                ", dato='" + dato + '\'' +
+                ", fecha='" + fecha + '\'' +
                 '}';
     }
 }

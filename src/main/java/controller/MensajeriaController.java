@@ -2,7 +2,6 @@ package controller;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
-import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.image.Image;
@@ -50,16 +49,25 @@ public class MensajeriaController {
 
     @FXML
     public void initialize() throws IOException {
-        // Cargar la lista de usuarios desde el archivo JSON
-        List<Usuario> usuarios = GSONController.leerArchivo("usuarios.json", Usuario.class);
+        // Obtener el usuario logueado
+        Usuario usuarioLogueado = SesionController.getUsuarioLogueado();
+
+        // Obtener el idZona del usuario logueado
+        int idZonaLogueado = usuarioLogueado.getIdZona();
+        String ubicacionLogueado = ZonaDAO.obtenerNombreZonaPorId(idZonaLogueado);
+
+        // Cargar la lista de usuarios desde la base de datos
+        List<Usuario> usuarios = UsuarioDAO.obtenerUsuarios();
 
         // Agregar sólo si tienen pantalla de Mensajería (Admin y guardia) y no es el usuario logueado
         for (Usuario usuario : usuarios) {
-            String ubicacionLogueado = SesionController.getUsuarioLogueado().getUbicacion();
+            int idZonaUsuario = usuario.getIdZona();
+            String ubicacionUsuario = ZonaDAO.obtenerNombreZonaPorId(idZonaUsuario);
+
             boolean esAdminPremium = usuario.getNombre().equals("1"); // Es el admin general, tiene acceso a todo
-            boolean mismaProvincia = usuario.getUbicacion().equals(ubicacionLogueado);
+            boolean mismaProvincia = ubicacionUsuario.equals(ubicacionLogueado);
             boolean esAdminOGuardia = usuario.getRol().equals("Guardia Forestal") || usuario.getRol().equals("Administrador");
-            boolean esDiferenteUsuario = !usuario.getEmail().equals(SesionController.getUsuarioLogueado().getEmail());
+            boolean esDiferenteUsuario = !usuario.getEmail().equals(usuarioLogueado.getEmail());
 
             // Determinar si se debe agregar el usuario
             if ((esAdminPremium || mismaProvincia) && esAdminOGuardia && esDiferenteUsuario) {
@@ -89,8 +97,6 @@ public class MensajeriaController {
             }
         }
 
-
-
         // Ajuste inicial
         Platform.runLater(() -> adjustLayout(rootPane.getWidth(), rootPane.getHeight()));
         rootPane.widthProperty().addListener((obs, oldVal, newVal) -> adjustLayout(newVal.doubleValue(), rootPane.getHeight()));
@@ -98,9 +104,8 @@ public class MensajeriaController {
 
         // Ajuste inicial basado en el tamaño de la ventana
         adjustLayout(rootPane.getWidth(), rootPane.getHeight());
-
-
     }
+
 
     private void adjustLayout(double width, double height) {
         // Ajusta la imagen de fondo para cubrir toda la ventana

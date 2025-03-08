@@ -3,18 +3,16 @@ package controller;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
-import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
-import model.LinkedList;
 import model.Usuario;
 import javafx.stage.Stage;
 import javafx.scene.control.TextField;
-import java.util.List;
+
 import java.io.IOException;
 
 
@@ -95,67 +93,56 @@ public class LoginController {
     }
 
 
-    public void iniciarSesion() {
-        try {
-            // Leer los usuarios desde el archivo JSON en una lista enlazada
-            LinkedList<Usuario> usuarios = GSONController.leerArchivoEnlazado("usuarios.json", Usuario.class);
+    public void iniciarSesion() throws IOException {
+        // Obtener el correo y la contraseña ingresados por el usuario
+        String emailIngresado = txtEmail.getText().trim();
+        String passwordIngresada = txtPassword.getText().trim();
 
-            // Validar credenciales
-            boolean valido = false;
-            String emailIngresado = txtEmail.getText().trim();
-            String passwordIngresada = txtPassword.getText().trim();
+        // Validar que los campos no estén vacíos
+        if (emailIngresado.isEmpty() || passwordIngresada.isEmpty()) {
+            lblError.setText("Por favor, completa todos los campos.");
+            lblError.setVisible(true);
+            return;
+        }
 
-            // Recorrer la lista enlazada de usuarios
-            model.Node<Usuario> currentNode = usuarios.getFirst();  // Inicia desde el primer nodo
-            while (currentNode != null) {
-                Usuario u = currentNode.getData();
+        // Consultar en la base de datos si el usuario existe
+        Usuario usuario = UsuarioDAO.obtenerUsuarioPorCredenciales(emailIngresado, passwordIngresada);
 
-                // Verificar si el correo y la contraseña coinciden
-                if (u.getEmail().equalsIgnoreCase(emailIngresado) && u.getPassword().equals(passwordIngresada)) {
-                    valido = true;
-                    System.out.println("Inicio de sesión exitoso. Tipo de usuario: " + u.getRol());
+        if (usuario != null) {
+            System.out.println("Inicio de sesión exitoso. Tipo de usuario: " + usuario.getRol());
 
-                    // Redirigir según el tipo
-                    String fxmlFile;
+            // Guardar sesión
+            SesionController.setUsuarioLogueado(usuario);
 
-                    switch (u.getRol()) {
-                        case "Administrador":
-                            fxmlFile = "/Mockups/DashboardAdmin.fxml";
-                            break;
-                        case "Ciudadano":
-                            fxmlFile = "/Mockups/DashboardCiudadano.fxml";
-                            break;
-                        case "Guardia Forestal":
-                            fxmlFile = "/Mockups/DashboardGuardia.fxml";
-                            break;
-                        default:
-                            fxmlFile = "";
-                            break;
-                    }
+            // Determinar la pantalla a la que se debe redirigir según el rol del usuario
+            String fxmlFile = determinarPantallaPorRol(usuario.getRol());
 
-                    // Guardar sesión
-                    SesionController.setUsuarioLogueado(u);
-
-                    PantallasController pc = new PantallasController();
-                    Stage stage = (Stage) txtEmail.getScene().getWindow();
-                    pc.navegar(fxmlFile, stage);
-
-                    break;
-                }
-
-                // Avanzar al siguiente nodo en la lista enlazada
-                currentNode = currentNode.getNext();
+            if (!fxmlFile.isEmpty()) {
+                PantallasController pc = new PantallasController();
+                Stage stage = (Stage) txtEmail.getScene().getWindow();
+                pc.navegar(fxmlFile, stage);
             }
-
-            if (!valido) {
-                lblError.setText("Credenciales incorrectas. Verifica tu email y contraseña.");
-                lblError.setVisible(true);
-                System.out.println("Credenciales incorrectas. Verifica tu email y contraseña.");
-            }
-        } catch (IOException e) {
-            System.err.println("Error al leer el archivo de usuarios: " + e.getMessage());
+        } else {
+            lblError.setText("Credenciales incorrectas. Verifica tu email y contraseña.");
+            lblError.setVisible(true);
+            System.out.println("Credenciales incorrectas.");
         }
     }
+
+    // Método auxiliar para determinar la pantalla según el rol del usuario
+    private String determinarPantallaPorRol(String rol) {
+        switch (rol.toUpperCase()) {  // Convertir a mayúsculas para evitar errores de comparación
+            case "ADMIN":
+                return "/Mockups/DashboardAdmin.fxml";
+            case "CIUDADANO":
+                return "/Mockups/DashboardCiudadano.fxml";
+            case "GUARDIA":
+                return "/Mockups/DashboardGuardia.fxml";
+            default:
+                return "";
+        }
+    }
+
 
     // Redireccionar
     public void redireccionar() {

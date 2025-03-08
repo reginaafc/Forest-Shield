@@ -11,8 +11,8 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import model.Usuario;
+
 import java.io.IOException;
-import java.util.List;
 
 public class RegisterController {
     @FXML
@@ -93,37 +93,48 @@ public class RegisterController {
 
     public void registrarUsuario() {
         try {
-            List<Usuario> usuarios = GSONController.leerArchivo("usuarios.json", Usuario.class);
+            // Verificar si el correo ya existe en la base de datos
+            String emailIngresado = txtEmail.getText().trim();
+            Usuario usuarioExistente = UsuarioDAO.obtenerUsuarioPorEmail(emailIngresado);
 
-            // Verificar si el correo ya existe
-            for (Usuario u : usuarios) {
-                if (u.getEmail().equals(txtEmail.getText())) {
-                    lblError.setText("El correo ya está registrado.");
-                    System.out.println("El correo ya está registrado.");
-                    return;
-                }
+            if (usuarioExistente != null) {
+                lblError.setText("El correo ya está registrado.");
+                System.out.println("El correo ya está registrado.");
+                return;
             }
 
+            // Validar que los campos no estén vacíos
             if (txtEmail.getText().isBlank() || txtPassword.getText().isBlank() || txtNombre.getText().isBlank() || txtUbicacion.getValue() == null) {
                 lblError.setText("Los campos no pueden estar vacíos.");
                 lblError.setVisible(true);
                 return;
             }
 
-            // Crear y agregar nuevo usuario
-            Usuario nuevoUsuario = new Usuario(
-                    txtNombre.getText(),
-                    "Ciudadano",
-                    txtEmail.getText(),
-                    txtPassword.getText(),
-                    txtUbicacion.getValue().toString()
-            );
-            usuarios.add(nuevoUsuario);
+            // Obtener el ID de la zona seleccionada
+            String nombreZona = txtUbicacion.getValue().toString();
+            int idZona = ZonaDAO.obtenerIdZonaPorNombre(nombreZona);
 
-            // Guardar la lista actualizada
-            GSONController.escribirArchivo("usuarios.json", usuarios);
+            if (idZona == -1) {
+                lblError.setText("Zona no válida.");
+                System.err.println("Zona no válida.");
+                return;
+            }
+
+            // Crear nuevo usuario sin la zona, ya que la zona se manejará por separado
+            Usuario nuevoUsuario = new Usuario(
+                    0,  // ID auto-generado
+                    txtNombre.getText(),
+                    "Ciudadano",  // Rol por defecto
+                    txtEmail.getText(),
+                    txtPassword.getText()
+            );
+
+            // Guardar el usuario en la base de datos
+            UsuarioDAO.insertarUsuario(nuevoUsuario, idZona);
 
             System.out.println("Usuario registrado con éxito.");
+
+            // Redirigir al inicio de sesión
             PantallasController pc = new PantallasController();
             Stage stage = (Stage) txtEmail.getScene().getWindow();
             pc.navegar("/Mockups/IniciarSesion.fxml", stage);
@@ -132,6 +143,7 @@ public class RegisterController {
             System.err.println("Error al guardar el usuario: " + e.getMessage());
         }
     }
+
 
     @FXML
     public void regresar() {
