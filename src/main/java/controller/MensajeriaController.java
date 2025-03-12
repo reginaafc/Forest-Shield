@@ -14,6 +14,7 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import model.Usuario;
 
+
 import java.io.IOException;
 import java.util.List;
 
@@ -58,31 +59,36 @@ public class MensajeriaController {
 
         // Cargar la lista de usuarios desde la base de datos
         List<Usuario> usuarios = UsuarioDAO.obtenerUsuarios();
+        System.out.println("Usuarios obtenidos: " + usuarios.size()); // Depuración
 
-        // Agregar sólo si tienen pantalla de Mensajería (Admin y guardia) y no es el usuario logueado
+        // Agregar sólo los usuarios que cumplen con los requisitos
         for (Usuario usuario : usuarios) {
+            // Excluir al usuario logueado
+            if (usuario.getEmail().equals(usuarioLogueado.getEmail())) continue;
+
+            // Obtener la zona del usuario
             int idZonaUsuario = usuario.getIdZona();
             String ubicacionUsuario = ZonaDAO.obtenerNombreZonaPorId(idZonaUsuario);
+            //System.out.println("Ubi" + ubicacionUsuario); // Depuración
 
-            boolean esAdminPremium = usuario.getNombre().equals("1"); // Es el admin general, tiene acceso a todo
-            boolean mismaProvincia = ubicacionUsuario.equals(ubicacionLogueado);
-            boolean esAdminOGuardia = usuario.getRol().equals("Guardia Forestal") || usuario.getRol().equals("Administrador");
-            boolean esDiferenteUsuario = !usuario.getEmail().equals(usuarioLogueado.getEmail());
+            // Verificar si el usuario cumple con los criterios
+            boolean esAdminPremium = usuarioLogueado.getNombre().equals("1"); // Es el admin general, tiene acceso a todo
+            boolean mismaProvincia = ubicacionUsuario.equals(ubicacionLogueado); // Comparar con la zona del usuario logueado
+            boolean esAdminOGuardia = usuario.getRol().equals("GUARDIA") || usuario.getRol().equals("ADMIN");
 
-            // Determinar si se debe agregar el usuario
-            if ((esAdminPremium || mismaProvincia) && esAdminOGuardia && esDiferenteUsuario) {
+            // Si el usuario es válido, añadirlo a la lista
+            if ((esAdminPremium || mismaProvincia) && esAdminOGuardia) {
                 // Crear un botón para cada usuario
                 Button btnUsuario = new Button(usuario.getNombre() + " (" + usuario.getRol() + ")");
+                //System.out.println("Añadiendo botón para usuario: " + usuario.getNombre()); // Depuración
 
                 // Formato de botones
                 btnUsuario.setPrefWidth(600);
                 btnUsuario.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
                 btnUsuario.setStyle("-fx-background-color: #ffffff; -fx-text-fill: #000000; -fx-effect: null;");
 
-                // Cargar chat al elegir usuario
-                btnUsuario.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
-                    cargarConversacion(usuario.getNombre());
-                });
+                // Cargar chat al hacer clic en el botón
+                btnUsuario.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> cargarConversacion(usuario.getNombre()));
 
                 // Asignar el icono de usuario al botón
                 ImageView icono = new ImageView(new Image(getClass().getResourceAsStream("/Images/user.png")));
@@ -92,12 +98,12 @@ public class MensajeriaController {
                 // Establecer el icono y el texto en el botón
                 btnUsuario.setGraphic(icono);
 
-                // Agregar el botón al VBox (que está dentro del ScrollPane)
+                // Agregar el botón al VBox
                 vBox.getChildren().add(btnUsuario);
             }
         }
 
-        // Ajuste inicial
+        // Ajuste dinámico de la interfaz
         Platform.runLater(() -> adjustLayout(rootPane.getWidth(), rootPane.getHeight()));
         rootPane.widthProperty().addListener((obs, oldVal, newVal) -> adjustLayout(newVal.doubleValue(), rootPane.getHeight()));
         rootPane.heightProperty().addListener((obs, oldVal, newVal) -> adjustLayout(rootPane.getWidth(), newVal.doubleValue()));
@@ -121,7 +127,6 @@ public class MensajeriaController {
             logoImage.setLayoutX(width - logoImage.getFitWidth() - 10); // 10px de margen
             logoImage.setLayoutY(height - logoImage.getFitHeight() - 10); // 10px de margen
         }
-
 
         // Asegurar que boxIzq y boxDcha se distribuyan equitativamente
         boxIzq.setPrefWidth(width / 2 - 30); // Espacio para margen

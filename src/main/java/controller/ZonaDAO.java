@@ -96,21 +96,6 @@ public class ZonaDAO {
     }
 
     public static int obtenerIdZonaPorUsuario(int idUsuario) {
-        String query = "SELECT ID_zona FROM Pertenece WHERE ID_usuario = ? LIMIT 1";
-
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
-             PreparedStatement stmt = conn.prepareStatement(query)) {
-
-            stmt.setInt(1, idUsuario);
-            ResultSet rs = stmt.executeQuery();
-
-            if (rs.next()) {
-                return rs.getInt("ID_zona");
-            }
-
-        } catch (SQLException e) {
-            System.err.println("Error obteniendo ID de zona del usuario: " + e.getMessage());
-        }
 
         return -1; // Si no se encuentra la zona, devolver -1
     }
