@@ -1,73 +1,234 @@
 package controller;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.StackedBarChart;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.image.ImageView;
+import javafx.scene.image.*;
+import javafx.scene.image.Image;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import java.awt.*;
 import java.io.IOException;
+import java.util.Random;
+
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.scene.chart.CategoryAxis;
-import javafx.scene.chart.NumberAxis;
-import javafx.scene.chart.XYChart;
+import javafx.scene.chart.*;
+
 
 public class DasboardGuardiaController {
+
+    // Declaración de elementos FXML
     @FXML
-    private BarChart<String, Number> barChartTemperatura;
+    private BarChart<String, Number> barChartTemperatura;  // Gráfico de temperatura
     @FXML
-    private StackedBarChart<String, Number> stackedBarChart;  // Referencia al gráfico
+    private StackedBarChart<String, Number> stackedBarChart;  // Gráfico apilado
     @FXML
-    private CategoryAxis xAxis;  // Eje X
-    @FXML
-    private NumberAxis yAxis;    // Eje Y
-    @FXML
-    private Label lblUltimaTemperatura;
-    @FXML
-    private ImageView imvwDatosUsuario;
-    @FXML
-    private Label lblCondicionesActuales;
+    private ImageView imvwDatosUsuario, logoIcon, alertlabel;  // Imágenes en la UI
 
     @FXML
-    private Label lblRiesgoIncendio;
+    private Label lblDatosUsuario, lblUltimaHumedad, lblUltimaTemperatura;  // Etiquetas de texto
 
     @FXML
-    private Label lblAlertasActivas;
+    private AnchorPane root;  // Pane principal
 
     @FXML
-    private Label lblDatosUsuario;
+    private GridPane panelDcha;  // Panel derecho
 
     @FXML
-    private Label lblUltimaHumedad;
+    private javafx.scene.shape.Rectangle square1, square2, square3;  // Rectángulos para indicadores
 
 
     /**
      * Inicializa el controlador.
      */
     public void initialize() {
-        lblDatosUsuario.setText(SesionController.getUsuarioLogueado().getNombre()); // Cambiar por el nombre del usuario logueado
+        // Actualiza los indicadores y muestra la información inicial
+        actualizarIndicadores();
+        lblDatosUsuario.setText(SesionController.getUsuarioLogueado().getRol() + ": " + SesionController.getUsuarioLogueado().getNombre());
 
-        // Obtener instancia de DatosManager
+        // Instancia el controlador de datos de sensores
         DatosSensoresController datosManager = DatosSensoresController.getInstance();
-        // Imprimir las temperaturas
-        System.out.println("Temperaturas:");
-        for (int temperatura : datosManager.getTemperaturas()) {
-            System.out.println(temperatura);
-        }
 
-        // Imprimir las humedades
-        System.out.println("Humedades:");
-        for (int humedad : datosManager.getHumedades()) {
-            System.out.println(humedad);
-        }
+        // Muestra las últimas lecturas de temperatura y humedad
         mostrarUltimaTemperatura();
         mostrarUltimaHumedad();
         mostrarGraficoDeHumedades();
         mostrarGraficoDeTemperaturas();
+
+        // Ajuste dinámico de la UI en función del tamaño de la ventana
+        Platform.runLater(() -> adjustLayout(root.getWidth(), root.getHeight()));
+        root.widthProperty().addListener((obs, oldVal, newVal) -> adjustLayout(newVal.doubleValue(), root.getHeight()));
+        root.heightProperty().addListener((obs, oldVal, newVal) -> adjustLayout(root.getWidth(), newVal.doubleValue()));
+
+        // Ajuste inicial de la interfaz
+        adjustLayout(root.getWidth(), root.getHeight());
     }
 
+
+    /**
+     * Actualiza la opacidad de los rectángulos según las condiciones del sensor.
+     */
+    public void actualizarIndicadores() {
+        System.out.println("Aca estaran los limites establecidos por el guardia: ");
+
+        // Obtener datos del controlador de sensores
+        DatosSensoresController datosController = DatosSensoresController.getInstance();
+
+        // Obtener límites y lecturas de los sensores
+        Integer temperaturaLimite = datosController.obtenerUltimaTemperaturalimite();
+        Integer humedadLimite = datosController.obtenerUltimaHumedadlimite();
+        Integer ultimaTemperatura = datosController.obtenerUltimaTemperatura();
+        Integer ultimaHumedad = datosController.obtenerUltimaHumedad();
+
+        // Validar que los datos no sean nulos
+        if (temperaturaLimite == null || humedadLimite == null || ultimaTemperatura == null || ultimaHumedad == null) {
+            System.err.println("Faltan datos para calcular los indicadores.");
+            return;
+        }
+
+        // Simular un valor de sensor de gas (true o false)
+        boolean sensorGas = new Random().nextBoolean();
+
+        // Actualizar la interfaz en el hilo de la UI
+        Platform.runLater(() -> {
+            // Si hay gas y la humedad es baja, se activa el indicador rojo
+            if (sensorGas && ultimaHumedad < humedadLimite) {
+                square1.setFill(Color.rgb(255, 0, 0, 0.8)); // Luz roja translúcida
+                modoAlerta();  // Activar modo alerta
+            } else if ((ultimaHumedad >= humedadLimite) && (ultimaTemperatura < temperaturaLimite)) {
+                // Si la humedad es buena y la temperatura es adecuada, luz verde
+                square3.setFill(Color.rgb(76, 227, 38, 0.8)); // Luz verde translúcida
+            } else {
+                // Si las condiciones no son óptimas, luz amarilla
+                square2.setFill(Color.rgb(252, 255, 96, 0.8));  // Luz ámbar translúcida
+            }
+        });
+    }
+
+    /**
+     * Activa el modo de alerta visual.
+     */
+    private void modoAlerta() {
+        alertlabel.setOpacity(1.0); // Mostrar imagen de alerta
+
+        // Crear pop-up de alerta
+        StackPane popUpPane = new StackPane();
+        popUpPane.setPrefSize(400, 300);
+
+        // Fondo del Pop-Up
+        javafx.scene.shape.Rectangle fondoRectangulo = new javafx.scene.shape.Rectangle(400.0, 300.0);
+        fondoRectangulo.setFill(Color.WHITE);
+        fondoRectangulo.setArcWidth(20.0);
+        fondoRectangulo.setArcHeight(20.0);
+        fondoRectangulo.setEffect(new javafx.scene.effect.DropShadow(20, Color.BLACK));
+
+        // Barra superior (roja opaca)
+        javafx.scene.shape.Rectangle barraSuperior = new javafx.scene.shape.Rectangle(400.0, 50.0);
+        barraSuperior.setFill(Color.web("#a81313")); // Rojo opaco
+        barraSuperior.setTranslateY(-125.0); // Posición de la barra
+
+        // Imagen de alerta
+        ImageView imagenAlerta = new ImageView(new Image(getClass().getResourceAsStream("/Images/alertaAmarilla.png")));
+        imagenAlerta.setFitWidth(50.0);
+        imagenAlerta.setFitHeight(50.0);
+
+        // Texto de alerta
+        Text textoAlerta = new Text("¡Peligro!");
+        textoAlerta.setFill(Color.web("#a91111"));
+        textoAlerta.setStyle("-fx-font-size: 30; -fx-font-weight: bold;");
+
+        // Descripción de la alerta
+        Text descripcionAlerta = new Text("Incendio en tu zona, tomar precauciones.");
+        descripcionAlerta.setStyle("-fx-font-size: 16; -fx-text-fill: #333;");
+
+        // Botón de cierre
+        Label cerrarLabel = new Label("Enterad@");
+        cerrarLabel.setPadding(new javafx.geometry.Insets(10, 20, 10, 20));
+        cerrarLabel.setStyle("-fx-background-color: #A91111; -fx-border-radius: 30; -fx-background-radius: 30;");
+        cerrarLabel.setTextFill(Color.WHITE);
+        cerrarLabel.setOnMouseClicked(event -> cerrarPopUp(event, popUpPane));
+
+        // Layout interno del pop-up
+        VBox contenidoPopUp = new VBox(20, imagenAlerta, textoAlerta, descripcionAlerta, cerrarLabel);
+        contenidoPopUp.setAlignment(Pos.CENTER);
+        contenidoPopUp.setPrefSize(400, 300);
+        contenidoPopUp.setPadding(new javafx.geometry.Insets(60, 10, 10, 10)); // Espaciado adicional
+
+        // Añadir elementos al StackPane
+        popUpPane.getChildren().addAll(fondoRectangulo, contenidoPopUp, barraSuperior);
+
+        // Añadir el pop-up al contenedor raíz
+        root.getChildren().add(popUpPane);
+
+        // Centrado dinámico del pop-up
+        root.widthProperty().addListener((observable, oldValue, newValue) -> {
+            popUpPane.setLayoutX((root.getWidth() - popUpPane.getPrefWidth()) / 2);
+        });
+        root.heightProperty().addListener((observable, oldValue, newValue) -> {
+            popUpPane.setLayoutY((root.getHeight() - popUpPane.getPrefHeight()) / 2);
+        });
+
+        // Centrado inicial
+        Platform.runLater(() -> {
+            popUpPane.setLayoutX((root.getWidth() - popUpPane.getPrefWidth()) / 2);
+            popUpPane.setLayoutY((root.getHeight() - popUpPane.getPrefHeight()) / 2);
+        });
+    }
+
+    // Método para cerrar el Pop-Up
+    private void cerrarPopUp(MouseEvent event, Pane popUpPane) {
+        // Eliminar el pop-up del contenedor principal
+        root.getChildren().remove(popUpPane);
+    }
+
+    private void adjustLayout(double width, double height) {
+        // Ajusta la imagen de fondo para cubrir toda la ventana
+        ImageView backgroundImage = (ImageView) root.lookup("#backgroundImage");
+        if (backgroundImage != null) {
+            backgroundImage.setFitWidth(width);
+            backgroundImage.setFitHeight(height);
+        }
+
+        // Ajustar dinámicamente el tamaño del logo
+        logoIcon.fitWidthProperty().bind(root.widthProperty().multiply(0.08)); // 8% del ancho de la ventana
+        logoIcon.fitHeightProperty().bind(logoIcon.fitWidthProperty()); // Mantener proporción
+
+        // Pinnear elementos en anchorpane
+
+        AnchorPane.setLeftAnchor(panelDcha, (width/2) + 15);
+        panelDcha.setPrefWidth((width/2) - 20);
+
+        // Alinieación de los elementos en el panel izquierdo
+        GridPane panelIzq = (GridPane) root.lookup("#panelIzq");
+
+        // Ajustar elementos del panel izquierdo
+        if (panelIzq != null) {
+            double panelIzqWidth = (width / 2) - 40;
+            panelIzq.setPrefWidth(panelIzqWidth);
+
+            // Ajustar el ancho de los gráficos
+            if (barChartTemperatura != null) {
+                barChartTemperatura.setPrefWidth(panelIzqWidth - 30); // 20px padding
+            }
+
+            if (stackedBarChart != null) {
+                stackedBarChart.setPrefWidth(panelIzqWidth - 30); // 20px padding
+            }
+        }
+
+        panelDcha.setAlignment(Pos.CENTER);
+        panelIzq.setAlignment(Pos.CENTER);
+
+
+    }
 
 
     // Método para mostrar la última temperatura en el Label
@@ -115,9 +276,9 @@ public class DasboardGuardiaController {
         humedadSeries.setName("Humedad");
 
         // Cargar los datos de humedad en la serie
-        for (int i = 0; i < datosManager.getHumedades().size(); i++) {
+        for (int i = 0; i < datosManager.getListaHumedades().size(); i++) {
             String fecha = "Día " + (i + 1);  // Puede cambiarse según el formato que desees
-            int humedad = datosManager.getHumedades().get(i);
+            int humedad = datosManager.getListaHumedades().get(i);
 
             humedadSeries.getData().add(new XYChart.Data<>(fecha, humedad));
         }
@@ -128,7 +289,6 @@ public class DasboardGuardiaController {
         // Asignar las series al gráfico
         stackedBarChart.setData(seriesList);
     }
-
 
 
     private void mostrarGraficoDeTemperaturas() {
@@ -143,9 +303,9 @@ public class DasboardGuardiaController {
         temperaturaSeries.setName("Temperatura");
 
         // Cargar los datos de temperatura en la serie
-        for (int i = 0; i < datosManager.getTemperaturas().size(); i++) {
+        for (int i = 0; i < datosManager.getListaTemperaturas().size(); i++) {
             String fecha = "Día " + (i + 1);  // Etiqueta para el eje X
-            int temperatura = datosManager.getTemperaturas().get(i);
+            int temperatura = datosManager.getListaTemperaturas().get(i);
 
             temperaturaSeries.getData().add(new XYChart.Data<>(fecha, temperatura));
         }
