@@ -52,23 +52,19 @@
             </HBox>
          </StackPane>
 
-         <!-- Área principal del chat que se expande verticalmente -->
-         <Rectangle fx:id="recBackDm" arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="250.0" opacity="0.7" stroke="WHITE" strokeType="INSIDE" width="250.0" VBox.vgrow="ALWAYS"/>
+         <!-- Área principal del chat con ScrollPane -->
+         <ScrollPane prefHeight="300">
+            <content>
+               <VBox fx:id="vBoxMensajes" spacing="5" />
+            </content>
+         </ScrollPane>
 
          <!-- Barra inferior para escribir mensajes -->
          <HBox spacing="10" alignment="CENTER">
             <!-- Campo de entrada para mensajes -->
-            <Label fx:id="labelMensaje" prefHeight="25.0" HBox.hgrow="ALWAYS" prefWidth="289.0" style="-fx-background-color: #ffffff; -fx-background-radius: 30;" textFill="#e1e1e1">
-               <effect>
-                  <InnerShadow>
-                     <color>
-                        <Color opacity="0.1606118530035019" />
-                     </color>
-                  </InnerShadow>
-               </effect>
-            </Label>
+            <TextArea fx:id="textAreaMensaje" promptText="Escribe un mensaje..." prefRowCount="2" wrapText="true" HBox.hgrow="ALWAYS" style="-fx-border-color: #4CAF50; -fx-border-radius: 10px; -fx-background-radius: 10px; -fx-padding: 5px; -fx-margin: 10px;" />
             <!-- Botón de enviar -->
-            <ImageView fx:id="imvwEnviar" fitHeight="16.0" fitWidth="15.0" pickOnBounds="true">
+            <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="14.0" layoutY="14.0" onMouseClicked="#handleEnviarMensaje" pickOnBounds="true">
                <image>
                   <Image url="@../Images/enviar.png" />
                </image>

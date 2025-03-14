@@ -3,25 +3,34 @@ package controller;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.control.TextArea;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import model.Mensaje;
 import model.Usuario;
 
 
 import java.io.IOException;
+import java.time.LocalDateTime;
 import java.util.List;
 
 public class MensajeriaController {
 
+
     @FXML
-    private Button btnEnviarMensaje;
+    private Label labelMensaje;
+
+    @FXML
+    private VBox vBoxMensajes;  // Contenedor de mensajes en la UI
 
     @FXML
     private ImageView imvwBack;
@@ -45,13 +54,21 @@ public class MensajeriaController {
     private VBox boxIzq;
 
     @FXML
+    private TextArea textAreaMensaje;
+
+    @FXML
     private Rectangle recTopRecents, recTopDm, recBackDm;
+
+    private Usuario usuarioLogueado;
+    private Usuario usuarioSeleccionado;
+
 
 
     @FXML
     public void initialize() throws IOException {
         // Obtener el usuario logueado
-        Usuario usuarioLogueado = SesionController.getUsuarioLogueado();
+        usuarioLogueado = SesionController.getUsuarioLogueado();
+
 
         // Obtener el idZona del usuario logueado
         int idZonaLogueado = usuarioLogueado.getIdZona();
@@ -88,7 +105,7 @@ public class MensajeriaController {
                 btnUsuario.setStyle("-fx-background-color: #ffffff; -fx-text-fill: #000000; -fx-effect: null;");
 
                 // Cargar chat al hacer clic en el botón
-                btnUsuario.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> cargarConversacion(usuario.getNombre()));
+                btnUsuario.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> cargarConversacion(usuario));
 
                 // Asignar el icono de usuario al botón
                 ImageView icono = new ImageView(new Image(getClass().getResourceAsStream("/Images/user.png")));
@@ -97,6 +114,7 @@ public class MensajeriaController {
 
                 // Establecer el icono y el texto en el botón
                 btnUsuario.setGraphic(icono);
+                btnUsuario.setOnMouseClicked(event -> cargarConversacion(usuario));
 
                 // Agregar el botón al VBox
                 vBox.getChildren().add(btnUsuario);
@@ -110,6 +128,8 @@ public class MensajeriaController {
 
         // Ajuste inicial basado en el tamaño de la ventana
         adjustLayout(rootPane.getWidth(), rootPane.getHeight());
+
+        usuarioLogueado = SesionController.getUsuarioLogueado();
     }
 
 
@@ -150,23 +170,46 @@ public class MensajeriaController {
         // Ajustar la posición de recTopRecents y recTopDm
         recTopRecents.setWidth(boxIzq.getPrefWidth());
         recTopDm.setWidth(boxDcha.getPrefWidth());
-        recBackDm.setWidth(boxDcha.getPrefWidth());
-        recBackDm.setHeight(boxDcha.getPrefHeight() - 70);
-    }
-
-    @FXML
-    private void handleEnviarMensaje() {
-        // Método a implementar
-    }
-
-    private void cargarConversacion(String nombre) {
-        // Cambiar el nombre del botón
-        nombreChat.setText(nombre);
+        //recBackDm.setWidth(boxDcha.getPrefWidth());
+        //recBackDm.setHeight(boxDcha.getPrefHeight() - 70);
     }
 
     public void navegar(MouseEvent event) {
         PantallasController pc = new PantallasController();
         Stage stage = (Stage)this.imvwBack.getScene().getWindow();
         pc.regresar(stage);
+    }
+
+
+
+
+    public void cargarConversacion(Usuario usuario) {
+        this.usuarioSeleccionado = usuario;
+        nombreChat.setText(usuario.getNombre());
+        vBoxMensajes.getChildren().clear();
+        List<Mensaje> mensajes = MensajeDAO.getHistorialMensajes(usuarioLogueado.getId(), usuario.getId());
+
+        for (Mensaje mensaje : mensajes) {
+            agregarMensajeUI(mensaje);
+        }
+    }
+
+    private void agregarMensajeUI(Mensaje mensaje) {
+        HBox contenedorMensaje = new HBox();
+        Text mensajeTexto = new Text((mensaje.getRemitente() == usuarioLogueado.getId() ? "Tú: " : usuarioSeleccionado.getNombre() + ": ") + mensaje.getContenido());
+        contenedorMensaje.getChildren().add(mensajeTexto);
+        contenedorMensaje.setStyle("-fx-background-color: " + (mensaje.getRemitente() == usuarioLogueado.getId() ? "#DFF0D8" : "#F2F2F2") + "; padding: 5px; margin: 5px; border-radius: 8px;");
+        vBoxMensajes.getChildren().add(contenedorMensaje);
+    }
+
+    @FXML
+    private void handleEnviarMensaje() {
+        if (usuarioSeleccionado != null && !textAreaMensaje.getText().trim().isEmpty()) {
+            String contenido = textAreaMensaje.getText().trim();
+            Mensaje mensaje = new Mensaje(0, usuarioLogueado.getId(), usuarioSeleccionado.getId(), contenido, LocalDateTime.now());
+            MensajeDAO.insertMensaje(mensaje);
+            agregarMensajeUI(mensaje);
+            textAreaMensaje.clear();
+        }
     }
 }
