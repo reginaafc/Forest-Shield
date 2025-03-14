@@ -99,6 +99,7 @@ public class RegisterController {
 
             if (usuarioExistente != null) {
                 lblError.setText("El correo ya está registrado.");
+                lblError.setVisible(true);
                 System.out.println("El correo ya está registrado.");
                 return;
             }
@@ -116,6 +117,7 @@ public class RegisterController {
 
             if (idZona == -1) {
                 lblError.setText("Zona no válida.");
+                lblError.setVisible(true);
                 System.err.println("Zona no válida.");
                 return;
             }
@@ -141,6 +143,7 @@ public class RegisterController {
         } catch (IOException e) {
             lblError.setText("Error al guardar el usuario: " + e.getMessage());
             System.err.println("Error al guardar el usuario: " + e.getMessage());
+            lblError.setVisible(true);
         }
     }
 

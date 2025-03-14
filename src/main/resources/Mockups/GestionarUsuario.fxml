@@ -102,9 +102,9 @@
             <MenuButton fx:id="menuTipoUsuario" text="Tipo de usuario" style="-fx-background-color: white;"
                         prefWidth="200">
                <items>
-                  <MenuItem mnemonicParsing="false" onAction="#seleccionarRol" text="Ciudadano" />
-                  <MenuItem mnemonicParsing="false" onAction="#seleccionarRol" text="Guardia Forestal" />
-                  <MenuItem mnemonicParsing="false" onAction="#seleccionarRol" text="Administrador" />
+                  <MenuItem mnemonicParsing="false" onAction="#seleccionarRol" text="CIUDADANO" />
+                  <MenuItem mnemonicParsing="false" onAction="#seleccionarRol" text="GUARIA" />
+                  <MenuItem mnemonicParsing="false" onAction="#seleccionarRol" text="ADMIN" />
                </items>
             </MenuButton>
             <!-- Lista desplegable para provincias -->
