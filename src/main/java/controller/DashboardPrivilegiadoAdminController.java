@@ -38,7 +38,7 @@ public class DashboardPrivilegiadoAdminController {
     private Label lblDatosUsuario;
 
     @FXML
-    private VBox topBar,rightResponsiveArea, sideBar;
+    private VBox topBar, rightResponsiveArea, sideBar;
 
     @FXML
     private VBox vboxHistorialCambios;
@@ -49,10 +49,14 @@ public class DashboardPrivilegiadoAdminController {
      * Inicializa el controlador.
      */
     public void initialize() {
-        lblDatosUsuario.setText(SesionController.getUsuarioLogueado().getRol() + ": " + SesionController.getUsuarioLogueado().getNombre()); // Cambiar por el nombre del usuario logueado
+        // Configurar datos del usuario logueado
+        Usuario usuarioLogueado = SesionController.getUsuarioLogueado();
+        lblDatosUsuario.setText(usuarioLogueado.getRol() + ": " + usuarioLogueado.getNombre());
+
+        // Cargar historial de cambios desde la base de datos
         cargarHistorialDeCambios();
 
-        // Ajuste inicial
+        // Ajuste inicial del layout
         Platform.runLater(() -> adjustLayout(root.getWidth(), root.getHeight()));
         Platform.runLater(() -> updateResponsiveLayoutright());
         root.widthProperty().addListener((obs, oldVal, newVal) -> adjustLayout(newVal.doubleValue(), root.getHeight()));
@@ -69,23 +73,21 @@ public class DashboardPrivilegiadoAdminController {
         });
 
         // Ajusta dinámicamente el ancho y la altura de la barra lateral
-        sideBar.prefWidthProperty().bind(root.widthProperty().multiply(0.07)); // 20% del ancho
-        sideBar.prefHeightProperty().bind(root.heightProperty()); // 100% de la altura
-        // Ajusta dinámicamente la altura y el ancho de la barra top-barra
-        topBar.prefHeightProperty().bind(root.heightProperty().multiply(0.1)); // 10% de la altura
-        topBar.prefWidthProperty().bind(root.widthProperty()); // 100% del ancho
+        sideBar.prefWidthProperty().bind(root.widthProperty().multiply(0.07));
+        sideBar.prefHeightProperty().bind(root.heightProperty());
+        // Ajusta dinámicamente la altura y el ancho de la barra superior
+        topBar.prefHeightProperty().bind(root.heightProperty().multiply(0.1));
+        topBar.prefWidthProperty().bind(root.widthProperty());
 
         Platform.runLater(() -> logoIcon.getParent().requestFocus());
     }
 
     private void updateResponsiveLayout() {
-        // Los ajustes de dimensiones
+        // Escuchar cambios en dimensiones
         root.widthProperty().addListener((obs, oldVal, newVal) -> updateResponsiveLayoutright());
         root.heightProperty().addListener((obs, oldVal, newVal) -> updateResponsiveLayoutright());
-
         // Configurar layout inicial
         updateResponsiveLayoutright();
-
     }
 
     private void updateResponsiveLayoutright() {
@@ -93,75 +95,71 @@ public class DashboardPrivilegiadoAdminController {
         double height = root.getHeight();
 
         // Ajustar el tamaño del rightResponsiveArea
-        rightResponsiveArea.setPrefWidth(width * 0.40); // 35% del ancho
-        rightResponsiveArea.setPrefHeight(height); // 60% de la altura
-
-        // Configurar los anclajes dinámicamente
-        AnchorPane.setLeftAnchor(rightResponsiveArea, width * 0.55); // 65% desde la izquierda
-        AnchorPane.setTopAnchor(rightResponsiveArea, height * 0.10); // 20% desde arriba
-        AnchorPane.setRightAnchor(rightResponsiveArea, null); // Clear right anchor
-        AnchorPane.setBottomAnchor(rightResponsiveArea, height * 0.10); // Clear bottom anchor
+        rightResponsiveArea.setPrefWidth(width * 0.40);
+        rightResponsiveArea.setPrefHeight(height);
+        // Configurar anclajes dinámicos
+        AnchorPane.setLeftAnchor(rightResponsiveArea, width * 0.55);
+        AnchorPane.setTopAnchor(rightResponsiveArea, height * 0.10);
+        AnchorPane.setRightAnchor(rightResponsiveArea, null);
+        AnchorPane.setBottomAnchor(rightResponsiveArea, height * 0.10);
     }
 
     private void adjustLayout(double width, double height) {
-        // Adjust the background image to cover the entire window
+        // Ajustar imagen de fondo para cubrir toda la ventana
         ImageView backgroundImage = (ImageView) root.lookup("#backgroundImage");
         if (backgroundImage != null) {
             backgroundImage.setFitWidth(width);
             backgroundImage.setFitHeight(height);
         }
 
-        // Dynamically adjust the size of the logo
-        logoIcon.fitWidthProperty().bind(root.widthProperty().multiply(0.08)); // 8% of the window width
-        logoIcon.fitHeightProperty().bind(logoIcon.fitWidthProperty()); // Maintain proportion
+        // Ajustar el tamaño del logo dinámicamente
+        logoIcon.fitWidthProperty().bind(root.widthProperty().multiply(0.08));
+        logoIcon.fitHeightProperty().bind(logoIcon.fitWidthProperty());
 
-        // Align elements in the left panel
+        // Ajustar elementos del panel izquierdo
         GridPane panelIzq = (GridPane) root.lookup("#panelIzq");
-
-        // Adjust elements in the left panel
         if (panelIzq != null) {
             double panelIzqWidth = (width / 2) - 50;
             panelIzq.setPrefWidth(panelIzqWidth);
-
-            // Adjust the VBox elements within panelIzq
             for (Node node : panelIzq.getChildren()) {
                 if (node instanceof VBox) {
                     VBox vbox = (VBox) node;
-                    vbox.setPrefWidth(panelIzqWidth - 40); // Adjust the width of the VBox
-                    vbox.setPrefHeight(height * 0.3); // Adjust the height of the VBox
-                    vbox.setMaxWidth(Double.MAX_VALUE); // Allow the VBox to expand
-                    vbox.setMaxHeight(Double.MAX_VALUE); // Allow the VBox to expand
-                    vbox.setAlignment(Pos.CENTER); // Center the content of the VBox
+                    vbox.setPrefWidth(panelIzqWidth - 40);
+                    vbox.setPrefHeight(height * 0.3);
+                    vbox.setMaxWidth(Double.MAX_VALUE);
+                    vbox.setMaxHeight(Double.MAX_VALUE);
+                    vbox.setAlignment(Pos.CENTER);
                 }
             }
         }
+        if(panelIzq != null){
+            panelIzq.setAlignment(Pos.CENTER);
+        }
 
-        panelIzq.setAlignment(Pos.CENTER);
-
-        // Adjust the ScrollPane for the latest data
+        // Ajustar el ScrollPane para los últimos datos
         ScrollPane scrollPaneUltimosDatos = (ScrollPane) root.lookup("#scrollPaneUltimosDatos");
         if (scrollPaneUltimosDatos != null) {
-            scrollPaneUltimosDatos.setPrefHeight(height * 0.5); // Make the ScrollPane larger
+            scrollPaneUltimosDatos.setPrefHeight(height * 0.5);
         }
     }
 
     /**
-     * Método para cargar el historial de cambios en el panel de cambios.
+     * Método para cargar el historial de cambios desde la base de datos.
      */
     private void cargarHistorialDeCambios() {
-        // Limpiar VBox antes de agregar nuevos datos
+        // Limpiar el VBox antes de agregar nuevos datos
         vboxHistorialCambios.getChildren().clear();
 
-        // Obtener el usuario logueado y su zona
+        // Obtener el usuario logueado y su zona (usando el idZona que ya tiene el objeto Usuario)
         Usuario usuarioLogueado = SesionController.getUsuarioLogueado();
-        int idZonaUsuario = ZonaDAO.obtenerIdZonaPorUsuario(usuarioLogueado.getId());
+        int idZonaUsuario = usuarioLogueado.getIdZona();
 
-        // Obtener historial de cambios desde la base de datos
+        // Obtener historial de cambios desde la base de datos para esa zona
         List<HistorialSensor> cambiosArray = HistorialSensorDAO.obtenerHistorialPorZona(idZonaUsuario);
 
         for (HistorialSensor cambio : cambiosArray) {
-            String nombreUsuario = usuarioLogueado.getNombre();  // No está en la BD, pero podríamos unirlo en una consulta avanzada
-            double temperatura = cambio.getDato();  // Puede ser temperatura o humedad, depende del tipo
+            String nombreUsuario = usuarioLogueado.getNombre();  // Se asume que el usuario es el que realizó el cambio
+            double temperatura = cambio.getDato();
             String tipo = cambio.getTipo();
             LocalDateTime fechaHora = cambio.getFecha();
 
@@ -179,7 +177,6 @@ public class DashboardPrivilegiadoAdminController {
             vboxHistorialCambios.getChildren().add(cambioLabel);
         }
     }
-
 
     /**
      * Método de navegación entre pantallas.
