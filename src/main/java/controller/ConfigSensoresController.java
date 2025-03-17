@@ -1,37 +1,187 @@
 package controller;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
+import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
+import javafx.stage.Stage;
+import javafx.scene.layout.*;
+import model.Usuario;
+
+import java.io.*;
+import java.time.LocalDateTime;
 
 public class ConfigSensoresController {
-
+    // Elementos de la interfaz de usuario
     @FXML
-    private Label lblTemperatura;
-
+    private VBox mainVBox; // VBox para configurar el tamaño y posición
     @FXML
-    private Label lblHumedad;
-
+    private AnchorPane root, rootPane; // Contenedores para el diseño
     @FXML
-    private Button btnAceptar;
+    private TextField txtTemperatura, txtHumedad; // Campos de texto para ingresar valores
+    @FXML
+    private Label lblMensajeConfirmacion; // Etiqueta para mostrar confirmaciones
+    @FXML
+    private ImageView imvwRegresar; // Imagen para regresar a la pantalla anterior
+
+    // Archivo donde se almacenarán los límites configurados
+    private static final String CONFIG_FILE = "limites.json";
 
     /**
-     * Inicializa el controlador.
+     * Método de inicialización que se ejecuta al cargar el controlador.
      */
-    public void initialize() {
-        // Método a implementar
+    public void initialize() throws IOException {
+        // Ajustar el diseño de acuerdo al tamaño de la ventana
+        Platform.runLater(() -> adjustLayout(rootPane.getWidth(), rootPane.getHeight()));
+        rootPane.widthProperty().addListener((obs, oldVal, newVal) -> adjustLayout(newVal.doubleValue(), rootPane.getHeight()));
+        rootPane.heightProperty().addListener((obs, oldVal, newVal) -> adjustLayout(rootPane.getWidth(), newVal.doubleValue()));
+
+        // Ajustar el tamaño dinámicamente del VBox
+        root.widthProperty().addListener((observable, oldValue, newValue) -> adjustVBoxSize());
+        root.heightProperty().addListener((observable, oldValue, newValue) -> adjustVBoxSize());
+
+        // Configuración inicial de la interfaz
+        adjustVBoxSize();
+        updateTexto();
+
+        // Solicitar el foco en el campo de humedad
+        Platform.runLater(() -> txtHumedad.getParent().requestFocus());
     }
 
     /**
-     * Método para manejar la acción del botón "Aceptar".
+     * Ajusta el tamaño y el fondo según las dimensiones de la ventana.
+     */
+    private void adjustLayout(double width, double height) {
+        // Ajustar el fondo de la interfaz
+        ImageView backgroundImage = (ImageView) rootPane.lookup("#backgroundImage");
+        if (backgroundImage != null) {
+            backgroundImage.setFitWidth(width);
+            backgroundImage.setFitHeight(height);
+        }
+
+        // Ajustar el tamaño del logo
+        ImageView logoImage = (ImageView) rootPane.lookup("#logoImage");
+        logoImage.fitWidthProperty().bind(rootPane.widthProperty().multiply(0.08)); // 8% del ancho
+        logoImage.fitHeightProperty().bind(logoImage.fitWidthProperty()); // Mantener la proporción
+    }
+
+    /**
+     * Actualiza los textos de los campos con los valores actuales de los límites.
+     */
+    private void updateTexto() throws IOException {
+        // Leer los límites desde el archivo JSON
+        DatosSensoresController datosController = DatosSensoresController.getInstance();
+
+        // Últimos valores del guardia
+        Integer temperaturaLimite = datosController.obtenerUltimaTemperaturalimite();
+        Integer humedadLimite = datosController.obtenerUltimaHumedadlimite();
+
+        // Establecer los valores como texto de sugerencia en los campos
+        txtTemperatura.setPromptText(temperaturaLimite + " °C");
+        txtHumedad.setPromptText(humedadLimite + " %");
+    }
+
+    /**
+     * Maneja la acción de hacer clic en el botón "Aceptar".
      */
     @FXML
     private void handleAceptar() {
-        // Método a implementar
+        try {
+            // Validar y obtener los valores ingresados
+            double limiteTemperatura = validarYObtenerValor(txtTemperatura.getText(), "Temperatura");
+            double limiteHumedad = validarYObtenerValor(txtHumedad.getText(), "Humedad");
+
+            // Obtener el nombre del usuario logueado
+            Usuario usuarioLogueado = SesionController.getUsuarioLogueado();
+            String nombreUsuario = usuarioLogueado.getNombre();
+
+            // Obtener la zona desde el ID
+            int idZona = usuarioLogueado.getIdZona();
+            String nombreZona = ZonaDAO.obtenerNombreZonaPorId(idZona);
+
+            if (nombreZona.equals("Sin Zona")) {
+                System.err.println("Error: El usuario no tiene una zona asignada.");
+                return;
+            }
+
+            // Guardar los límites en la base de datos
+            guardarLimites(nombreUsuario, limiteTemperatura, limiteHumedad, nombreZona);
+
+            // Mostrar un mensaje de confirmación
+            lblMensajeConfirmacion.setText("Umbrales guardados correctamente");
+            lblMensajeConfirmacion.setTextFill(javafx.scene.paint.Color.GREEN);
+            lblMensajeConfirmacion.setVisible(true);
+
+            System.out.println("✅ Límites guardados: Temperatura = " + limiteTemperatura + ", Humedad = " + limiteHumedad);
+
+        } catch (IllegalArgumentException e) {
+            System.err.println(e.getMessage());
+        }
     }
 
-    private void guardarUmbrales() {
-        // Lógica para almacenar los nuevos valores de umbrales.
+
+    /**
+     * Valida y convierte el texto ingresado a un número (double).
+     */
+    private double validarYObtenerValor(String valor, String campo) {
+        try {
+            return Double.parseDouble(valor);
+        } catch (NumberFormatException e) {
+            // Mostrar mensaje de error si el valor no es válido
+            lblMensajeConfirmacion.setText("Valores no válidos. Intenta de nuevo.");
+            lblMensajeConfirmacion.setTextFill(javafx.scene.paint.Color.RED);
+            lblMensajeConfirmacion.setVisible(true);
+
+            // Lanzar una excepción con el mensaje correspondiente
+            throw new IllegalArgumentException("Por favor, introduce un valor numérico válido para " + campo + ".");
+        }
     }
 
+    /**
+     * Guarda los límites configurados en un archivo JSON.
+     */
+    private void guardarLimites(String nombreUsuario, double temperatura, double humedad, String ubicacion) {
+        // Obtener el ID de la zona según la ubicación
+        int idZona = ZonaDAO.obtenerIdZonaPorNombre(ubicacion);
+
+        if (idZona == -1) {
+            System.err.println("Error: No se encontró la zona con nombre " + ubicacion);
+            return;
+        }
+
+        // Obtener la fecha y hora actual
+        LocalDateTime fechaHoraActual = LocalDateTime.now();
+
+        // Insertar los límites en la base de datos
+        HistorialSensorDAO.insertarHistorial(idZona, "Temperatura", temperatura, fechaHoraActual);
+        HistorialSensorDAO.insertarHistorial(idZona, "Humedad", humedad, fechaHoraActual);
+
+        System.out.println("Límites guardados correctamente en la BD.");
+    }
+
+
+    /**
+     * Ajusta el tamaño del VBox según el tamaño del contenedor principal.
+     */
+    private void adjustVBoxSize() {
+        // Obtener las dimensiones actuales del contenedor principal
+        double width = root.getWidth();
+        double height = root.getHeight();
+
+        // Establecer los márgenes dinámicos del VBox
+        AnchorPane.setLeftAnchor(mainVBox, width * 0.30); // 30% desde la izquierda
+        AnchorPane.setRightAnchor(mainVBox, width * 0.30); // 30% desde la derecha
+        AnchorPane.setTopAnchor(mainVBox, height * 0.50); // 50% desde arriba
+        AnchorPane.setBottomAnchor(mainVBox, height * 0.30); // 30% desde abajo
+    }
+
+    /**
+     * Maneja la acción de hacer clic en la imagen de regresar.
+     */
+    public void navegar(MouseEvent event) {
+        PantallasController pc = new PantallasController();
+        Stage stage = (Stage) this.imvwRegresar.getScene().getWindow();
+        pc.regresar(stage); // Regresar a la pantalla anterior
+    }
 }

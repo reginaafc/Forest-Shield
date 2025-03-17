@@ -1,27 +1,36 @@
 package model;
 
 public class Usuario {
-    private String id;
+    private int id;
     private String nombre;
     private String rol; // ADMIN, GUARDIA, CIUDADANO
     private String email;
     private String password;
+    private int idZona;
 
-    public Usuario(String id, String nombre, String rol, String email, String telefono, String password) {
+    // Constructor vacío
+    public Usuario() {}
+
+    public Usuario(int id, String nombre, String rol, String email, String password, int idZona) {
         this.id = id;
         this.nombre = nombre;
         this.rol = rol;
         this.email = email;
         this.password = password;
+        this.idZona = idZona;
+    }
+
+    // 🔹 Constructor sin idZona (cuando aún no se ha asignado una zona)
+    public Usuario(int id, String nombre, String rol, String email, String password) {
+        this.id = id;
+        this.nombre = nombre;
+        this.rol = rol;
+        this.email = email;
+        this.password = password;
+        this.idZona = -1;  // Valor por defecto indicando que no tiene zona asignada
     }
 
     // Getters y Setters
-    public String getId() {
-        return id;
-    }
-    public void setId(String id) {
-        this.id = id;
-    }
     public String getNombre() {
         return nombre;
     }
@@ -46,5 +55,8 @@ public class Usuario {
     public void setPassword(String password) {
         this.password = password;
     }
-
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
+    public int getIdZona() { return idZona; }
+    public void setIdZona(int idZona) { this.idZona = idZona; }
 }
