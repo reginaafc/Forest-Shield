@@ -181,8 +181,6 @@ public class MensajeriaController {
     }
 
 
-
-
     public void cargarConversacion(Usuario usuario) {
         this.usuarioSeleccionado = usuario;
         nombreChat.setText(usuario.getNombre());

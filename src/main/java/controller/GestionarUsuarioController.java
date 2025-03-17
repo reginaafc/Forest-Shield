@@ -4,6 +4,9 @@ import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -32,6 +35,13 @@ public class GestionarUsuarioController {
     private Label lblDatosUsuario, lblCrearUsuario;
     @FXML
     private VBox vboxUsuarios;
+    @FXML
+    private VBox vboxEditarUsuario; // Rectángulo de "Editar usuario"
+    @FXML
+    private Button btnBack; // Botón de retroceso
+    @FXML
+    private Button btnGuardarUsuario;
+
     @FXML
     private ScrollPane scrollPaneUsuarios;
     @FXML
@@ -170,6 +180,8 @@ public class GestionarUsuarioController {
         btnCrearUsuario.setOnAction(event -> {
             guardarCambiosUsuario(usuario);
         });
+        // MUESTRA el botón "Back" porque ahora estamos en modo edición
+        btnBack.setVisible(true);
     }
 
 
@@ -199,6 +211,27 @@ public class GestionarUsuarioController {
     private void eliminarUsuario(Usuario usuario) {
         UsuarioDAO.eliminarUsuario(usuario.getId());
         cargarUsuarios();
+    }
+
+    @FXML
+    private void volver(MouseEvent event) {
+        // 🔥 Asegurar que el botón Back se oculte al volver al estado inicial
+        btnBack.setVisible(false);
+
+        // Cambia el título a "Crear nuevo usuario"
+        lblCrearUsuario.setText("Crear nuevo usuario");
+
+        // Limpia los campos del formulario
+        txtNombreUsuario.clear();
+        txtEmailUsuario.clear();
+        txtPasswordUsuario.clear();
+        menuTipoUsuario.setText("Tipo de usuario");
+        txtUbicacion.getSelectionModel().clearSelection();
+        txtUbicacion.setPromptText("Provincia");
+
+        // Cambia el botón de "Guardar" a "Crear"
+        btnGuardarUsuario.setText("Crear");
+        btnGuardarUsuario.setOnAction(evento -> handleCrearUsuario()); // Restablece la función original
     }
 
     private boolean validarCampos() {
@@ -255,6 +288,9 @@ public class GestionarUsuarioController {
         MenuItem item = (MenuItem) actionEvent.getSource();
         menuTipoUsuario.setText(item.getText());
     }
+    @FXML
+    private ImageView imvwBack;
+
 
     public void navegar(MouseEvent event) {
         ImageView selectedImageView = (ImageView) event.getSource();

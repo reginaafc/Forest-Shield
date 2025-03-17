@@ -1,75 +1,55 @@
 package controller;
 
 import model.HistorialSensor;
-
 import java.util.ArrayList;
-import java.util.List;
 
 public class DatosSensoresController {
     private static DatosSensoresController instancia;
-    private ArrayList<Integer> temperaturas;
-    private ArrayList<Integer> humedades;
+    private ArrayList<Integer> listaTemperaturas;
+    private ArrayList<Integer> listaHumedades;
     private ArrayList<Integer> temperaturaslimites;
     private ArrayList<Integer> humedadeslimites;
     private int idZonaActual;
 
     // Constructor privado
     private DatosSensoresController() {
-        temperaturas = new ArrayList<>();
-        humedades = new ArrayList<>();
+        listaTemperaturas = new ArrayList<>();
+        listaHumedades = new ArrayList<>();
+        //---------------------------------------
         temperaturaslimites = new ArrayList<>();
         humedadeslimites = new ArrayList<>();
 
         // Obtener la zona del usuario logueado
         idZonaActual = SesionController.obtenerIdZonaUsuario(SesionController.getUsuarioLogueado().getId());
-
-        // Cargar datos desde la base de datos
-        cargarDatosDesdeBD();
-        cargarDatosDesdeBDLimites();
+        cargarDatosDesdeBaseDeDatos(idZonaActual);
+        // Verificar que los datos se están cargando correctamente
+        System.out.println("Temperaturas cargadas: " + listaTemperaturas.size());
+        System.out.println("Humedades cargadas: " + listaHumedades.size());
     }
-
-    // Método para obtener la instancia única (Singleton)
+    // Método para obtener la instancia única
     public static DatosSensoresController getInstance() {
-        if (instancia == null) {  // Se corrige la creación única
+        if (instancia == null) {
             instancia = new DatosSensoresController();
         }
         return instancia;
     }
+    public void cargarDatosDesdeBaseDeDatos(int idZona) {
+        listaTemperaturas.clear();
+        listaHumedades.clear();
 
-    // Cargar datos de sensores desde la base de datos
-    private void cargarDatosDesdeBD() {
-        try {
-            List<HistorialSensor> datos = HistorialSensorDAO.obtenerHistorialPorZona(idZonaActual);
-            for (HistorialSensor dato : datos) {
-                temperaturas.add((int) Math.round(dato.getUmbral()));
-                humedades.add((int) Math.round(dato.getDato()));
-            }
-        } catch (Exception e) {
-            System.err.println("Error cargando datos de sensores: " + e.getMessage());
+        // Cargar temperaturas
+        ArrayList<HistorialSensor> temperaturas = new ArrayList<>(HistorialSensorDAO.obtenerTemperaturasPorZona(idZona));
+        for (HistorialSensor sensor : temperaturas) {
+            listaTemperaturas.add((int)sensor.getDato());
+        }
+
+        // Cargar humedades
+        ArrayList<HistorialSensor> humedades = new ArrayList<>(HistorialSensorDAO.obtenerHumedadesPorZona(idZona));
+        for (HistorialSensor sensor : humedades) {
+            listaHumedades.add((int)sensor.getDato());
         }
     }
 
-    // Cargar datos límites desde la base de datos
-    private void cargarDatosDesdeBDLimites() {
-        try {
-            List<HistorialSensor> datoslimite = HistorialSensorDAO.obtenerHistorialLimitePorZona(idZonaActual);
-            for (HistorialSensor datolimite : datoslimite) {
-                temperaturaslimites.add((int) Math.round(datolimite.getUmbral()));
-                humedadeslimites.add((int) Math.round(datolimite.getDato()));
-            }
-        } catch (Exception e) {
-            System.err.println("Error cargando datos límite: " + e.getMessage());
-        }
-    }
-
-    // Métodos para obtener la última temperatura y humedad
-    public Integer obtenerUltimaTemperatura() {
-        return temperaturas.isEmpty() ? null : temperaturas.get(temperaturas.size() - 1);
-    }
-
-    public Integer obtenerUltimaHumedad() {
-        return humedades.isEmpty() ? null : humedades.get(humedades.size() - 1);
-    }
 
     public Integer obtenerUltimaTemperaturalimite() {
         return temperaturaslimites.isEmpty() ? null : temperaturaslimites.get(temperaturaslimites.size() - 1);
@@ -78,21 +58,30 @@ public class DatosSensoresController {
     public Integer obtenerUltimaHumedadlimite() {
         return humedadeslimites.isEmpty() ? null : humedadeslimites.get(humedadeslimites.size() - 1);
     }
-
-    // Getters para acceder a las listas
-    public ArrayList<Integer> getTemperaturas() {
-        return temperaturas;
+    public ArrayList<Integer> getListaTemperaturas() {
+        return listaTemperaturas;
     }
 
-    public ArrayList<Integer> getHumedades() {
-        return humedades;
+    public ArrayList<Integer> getListaHumedades() {
+        return listaHumedades;
     }
 
-    public ArrayList<Integer> getTemperaturaslimites() {
-        return temperaturaslimites;
+    // Método para obtener la última temperatura
+    public Integer obtenerUltimaTemperatura() {
+        if (!listaTemperaturas.isEmpty()) {
+            return listaTemperaturas.get(listaTemperaturas.size() - 1); // Última temperatura
+        }
+        return null; // Si no hay temperaturas en la lista
     }
 
-    public ArrayList<Integer> getHumedadeslimites() {
-        return humedadeslimites;
+    // Método para obtener la última humedad
+    public Integer obtenerUltimaHumedad() {
+        if (!listaHumedades.isEmpty()) {
+            return listaHumedades.get(listaHumedades.size() - 1); // Última humedad
+        }
+        return null; // Si no hay humedades en la lista
     }
+
+
+
 }
