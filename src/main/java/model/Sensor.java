@@ -65,3 +65,4 @@ public class Sensor {
         this.ubicacion = ubicacion;
     }
 }
+

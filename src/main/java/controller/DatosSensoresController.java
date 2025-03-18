@@ -21,6 +21,7 @@ public class DatosSensoresController {
 
         // Obtener la zona del usuario logueado
         idZonaActual = SesionController.obtenerIdZonaUsuario(SesionController.getUsuarioLogueado().getId());
+
         cargarDatosDesdeBaseDeDatos(idZonaActual);
         // Verificar que los datos se están cargando correctamente
         System.out.println("Temperaturas cargadas: " + listaTemperaturas.size());
@@ -81,7 +82,5 @@ public class DatosSensoresController {
         }
         return null; // Si no hay humedades en la lista
     }
-
-
-
 }
+

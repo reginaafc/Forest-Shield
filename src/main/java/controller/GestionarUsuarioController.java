@@ -43,6 +43,12 @@ public class GestionarUsuarioController {
     private Button btnGuardarUsuario;
 
     @FXML
+    private Button btnCrearUsuario;
+    @FXML
+    private Label lblDatosUsuario, lblCrearUsuario;
+    @FXML
+    private VBox vboxUsuarios;
+    @FXML
     private ScrollPane scrollPaneUsuarios;
     @FXML
     private VBox topBar, sideBar;
@@ -234,6 +240,105 @@ public class GestionarUsuarioController {
         btnGuardarUsuario.setOnAction(evento -> handleCrearUsuario()); // Restablece la función original
     }
 
+
+    private void cargarUsuarios() {
+        List<Usuario> usuarios = UsuarioDAO.obtenerUsuarios();
+
+        // Obtener la zona del usuario logueado
+        Usuario usuarioLogueado = SesionController.getUsuarioLogueado();
+        int idZonaUsuarioLogueado = usuarioLogueado.getIdZona();
+
+        // Filtrar usuarios por la misma zona
+        if (!usuarioLogueado.getNombre().equals("1")) {
+            usuarios.removeIf(usuario -> usuario.getIdZona() != idZonaUsuarioLogueado);
+        }
+
+        // Limpiar la vista antes de cargar los usuarios
+        vboxUsuarios.getChildren().clear();
+
+        for (Usuario usuario : usuarios) {
+            HBox hbox = crearUsuarioHBox(usuario);
+            vboxUsuarios.getChildren().add(hbox);
+        }
+    }
+
+
+    // Método para cargar las zonas en el ComboBox
+    private void cargarZonas() {
+        List<String> zonas = ZonaDAO.obtenerNombresDeZonas();
+        txtUbicacion.getItems().clear();
+        txtUbicacion.getItems().addAll(zonas);
+    }
+
+    private HBox crearUsuarioHBox(Usuario usuario) {
+        TextField usuarioTextField = new TextField(usuario.getNombre());
+        usuarioTextField.setPromptText(usuario.getNombre());
+        usuarioTextField.setStyle("-fx-background-radius: 30; -fx-background-color: #FFFDFD66;");
+        usuarioTextField.setEditable(false);
+
+        HBox hbox = new HBox(10);
+        if (usuario.getNombre().equals("1")) {
+            hbox.getChildren().addAll(usuarioTextField);
+        } else {
+            ImageView editarImageView = crearImageView("/Images/editar.png", event -> editarUsuario(usuario));
+            ImageView eliminarImageView = crearImageView("/Images/eliminar.png", event -> {
+                eliminarUsuario(usuario);
+            });
+            hbox.getChildren().addAll(usuarioTextField, editarImageView, eliminarImageView);
+        }
+
+        return hbox;
+    }
+
+    private ImageView crearImageView(String imagePath, EventHandler<MouseEvent> eventHandler) {
+        ImageView imageView = new ImageView(new Image(getClass().getResourceAsStream(imagePath)));
+        imageView.setFitHeight(27);
+        imageView.setFitWidth(24);
+        imageView.setPickOnBounds(true);
+        imageView.setOnMouseClicked(eventHandler);
+        return imageView;
+    }
+
+    private void editarUsuario(Usuario usuario) {
+        txtNombreUsuario.setText(usuario.getNombre());
+        txtEmailUsuario.setText(usuario.getEmail());
+        txtPasswordUsuario.setText(usuario.getPassword());
+        menuTipoUsuario.setText(usuario.getRol());
+
+        // Obtener el nombre de la zona a partir del ID
+        String nombreZona = ZonaDAO.obtenerNombreZonaPorId(usuario.getIdZona());
+        txtUbicacion.setValue(nombreZona);
+
+        btnCrearUsuario.setText("Guardar");
+        lblCrearUsuario.setText("Editar usuario");
+        btnCrearUsuario.setOnAction(event -> {
+            guardarCambiosUsuario(usuario);
+        });
+    }
+
+
+
+    private void guardarCambiosUsuario(Usuario usuario) {
+        if (!validarCampos()) {
+            return;
+        }
+
+        // Obtener la nueva zona seleccionada
+        int idZona = obtenerIdZonaDesdeUI(txtUbicacion.getValue());
+
+        // Actualizar usuario en la BD
+        usuario.setNombre(txtNombreUsuario.getText());
+        usuario.setEmail(txtEmailUsuario.getText());
+        usuario.setPassword(txtPasswordUsuario.getText());
+        usuario.setRol(menuTipoUsuario.getText());
+
+        UsuarioDAO.actualizarUsuario(usuario, idZona);
+
+        // Limpiar y recargar
+        cargarUsuarios();
+        limpiarCampos();
+    }
+
     private boolean validarCampos() {
         if (txtNombreUsuario.getText().trim().isEmpty()) {
             mostrarAlerta("Error: El campo Nombre está vacío.");
@@ -290,6 +395,67 @@ public class GestionarUsuarioController {
     }
     @FXML
     private ImageView imvwBack;
+
+
+    private void eliminarUsuario(Usuario usuario) {
+        UsuarioDAO.eliminarUsuario(usuario.getId());
+        cargarUsuarios();
+    }
+
+    private boolean validarCampos() {
+        if (txtNombreUsuario.getText().trim().isEmpty()) {
+            mostrarAlerta("Error: El campo Nombre está vacío.");
+            txtNombreUsuario.requestFocus();
+            return false;
+        }
+        if (txtPasswordUsuario.getText().trim().isEmpty()) {
+            mostrarAlerta("Error: El campo Contraseña está vacío.");
+            txtPasswordUsuario.requestFocus();
+            return false;
+        }
+        if (menuTipoUsuario.getText().equals("Tipo de usuario")) {
+            mostrarAlerta("Error: Seleccione un tipo de usuario.");
+            menuTipoUsuario.requestFocus();
+            return false;
+        }
+        if (txtEmailUsuario.getText().trim().isEmpty()) {
+            mostrarAlerta("Error: El campo Email está vacío.");
+            txtEmailUsuario.requestFocus();
+            return false;
+        }
+
+        return true;
+    }
+
+    private void limpiarCampos() {
+        txtNombreUsuario.clear();
+        txtEmailUsuario.clear();
+        txtPasswordUsuario.clear();
+        menuTipoUsuario.setText("Tipo de usuario");
+        txtUbicacion.getSelectionModel().clearSelection();
+        txtUbicacion.setValue("Provincia");
+        resetButtonToCreate();
+    }
+
+    private void resetButtonToCreate() {
+        btnCrearUsuario.setText("Crear");
+        btnCrearUsuario.setOnAction(event -> {
+            handleCrearUsuario();
+        });
+    }
+
+    private void mostrarAlerta(String mensaje) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Error");
+        alert.setHeaderText(null);
+        alert.setContentText(mensaje);
+        alert.showAndWait();
+    }
+
+    public void seleccionarRol(ActionEvent actionEvent) {
+        MenuItem item = (MenuItem) actionEvent.getSource();
+        menuTipoUsuario.setText(item.getText());
+    }
 
 
     public void navegar(MouseEvent event) {

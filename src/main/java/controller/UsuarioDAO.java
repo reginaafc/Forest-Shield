@@ -10,6 +10,7 @@ public class UsuarioDAO {
     private static final String USER = "root";
     private static final String PASSWORD = "";
 
+
     // Insertar un usuario y asignarlo a una zona (ahora directamente en la tabla Usuario)
     public static void insertarUsuario(Usuario usuario, int idZona) {
         String queryUsuario = "INSERT INTO Usuario (nombre, rol, email, password, idZona) VALUES (?, ?, ?, ?, ?)";

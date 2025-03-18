@@ -62,6 +62,7 @@ public class MensajeriaController {
     private Usuario usuarioLogueado;
     private Usuario usuarioSeleccionado;
 
+    private Rectangle recTopRecents, recTopDm, recBackDm;
 
 
     @FXML
@@ -69,6 +70,13 @@ public class MensajeriaController {
         // Obtener el usuario logueado
         usuarioLogueado = SesionController.getUsuarioLogueado();
 
+        // Obtener el idZona del usuario logueado
+        int idZonaLogueado = usuarioLogueado.getIdZona();
+        String ubicacionLogueado = ZonaDAO.obtenerNombreZonaPorId(idZonaLogueado);
+
+
+        // Cargar la lista de usuarios desde la base de datos
+        List<Usuario> usuarios = UsuarioDAO.obtenerUsuarios();
 
         // Obtener el idZona del usuario logueado
         int idZonaLogueado = usuarioLogueado.getIdZona();
@@ -80,6 +88,7 @@ public class MensajeriaController {
 
         // Agregar sólo los usuarios que cumplen con los requisitos
         for (Usuario usuario : usuarios) {
+
             // Excluir al usuario logueado
             if (usuario.getEmail().equals(usuarioLogueado.getEmail())) continue;
 
@@ -99,6 +108,20 @@ public class MensajeriaController {
                 Button btnUsuario = new Button(usuario.getNombre() + " (" + usuario.getRol() + ")");
                 //System.out.println("Añadiendo botón para usuario: " + usuario.getNombre()); // Depuración
 
+            int idZonaUsuario = usuario.getIdZona();
+            String ubicacionUsuario = ZonaDAO.obtenerNombreZonaPorId(idZonaUsuario);
+
+            boolean esAdminPremium = usuario.getNombre().equals("1"); // Es el admin general, tiene acceso a todo
+            boolean mismaProvincia = ubicacionUsuario.equals(ubicacionLogueado);
+            boolean esAdminOGuardia = usuario.getRol().equals("Guardia Forestal") || usuario.getRol().equals("Administrador");
+            boolean esDiferenteUsuario = !usuario.getEmail().equals(usuarioLogueado.getEmail());
+
+            // Determinar si se debe agregar el usuario
+            if ((esAdminPremium || mismaProvincia) && esAdminOGuardia && esDiferenteUsuario) {
+                // Crear un botón para cada usuario
+                Button btnUsuario = new Button(usuario.getNombre() + " (" + usuario.getRol() + ")");
+
+
                 // Formato de botones
                 btnUsuario.setPrefWidth(600);
                 btnUsuario.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
@@ -106,6 +129,7 @@ public class MensajeriaController {
 
                 // Cargar chat al hacer clic en el botón
                 btnUsuario.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> cargarConversacion(usuario));
+
 
                 // Asignar el icono de usuario al botón
                 ImageView icono = new ImageView(new Image(getClass().getResourceAsStream("/Images/user.png")));
@@ -121,7 +145,6 @@ public class MensajeriaController {
             }
         }
 
-        // Ajuste dinámico de la interfaz
         Platform.runLater(() -> adjustLayout(rootPane.getWidth(), rootPane.getHeight()));
         rootPane.widthProperty().addListener((obs, oldVal, newVal) -> adjustLayout(newVal.doubleValue(), rootPane.getHeight()));
         rootPane.heightProperty().addListener((obs, oldVal, newVal) -> adjustLayout(rootPane.getWidth(), newVal.doubleValue()));
@@ -129,7 +152,49 @@ public class MensajeriaController {
         // Ajuste inicial basado en el tamaño de la ventana
         adjustLayout(rootPane.getWidth(), rootPane.getHeight());
 
-        usuarioLogueado = SesionController.getUsuarioLogueado();
+    }
+
+
+    private void adjustLayout(double width, double height) {
+        // Ajusta la imagen de fondo para cubrir toda la ventana
+        ImageView backgroundImage = (ImageView) rootPane.lookup("#backgroundImage");
+        if (backgroundImage != null) {
+            backgroundImage.setFitWidth(width);
+            backgroundImage.setFitHeight(height);
+        }
+
+        // Ajusta el logo en la esquina inferior derecha
+        ImageView logoImage = (ImageView) rootPane.lookup("#logoImage");
+        if (logoImage != null) {
+            logoImage.setLayoutX(width - logoImage.getFitWidth() - 10); // 10px de margen
+            logoImage.setLayoutY(height - logoImage.getFitHeight() - 10); // 10px de margen
+        }
+
+
+        // Asegurar que boxIzq y boxDcha se distribuyan equitativamente
+        boxIzq.setPrefWidth(width / 2 - 30); // Espacio para margen
+        boxDcha.setPrefWidth(width / 2 - 30);
+
+        double vBoxHeight = height - 70;
+        boxIzq.setPrefHeight(vBoxHeight); // Ajusta altura dinámica
+        boxDcha.setPrefHeight(vBoxHeight);
+
+        // Centrar dinámicamente
+        AnchorPane.setLeftAnchor(boxIzq, 20.0);
+        AnchorPane.setRightAnchor(boxDcha, 20.0);
+
+        // Ajustar dinámicamente las posiciones
+        AnchorPane.setTopAnchor(boxIzq, 50.0);
+        AnchorPane.setBottomAnchor(boxIzq, 20.0);
+
+        AnchorPane.setTopAnchor(boxDcha, 50.0);
+        AnchorPane.setBottomAnchor(boxDcha, 20.0);
+
+        // Ajustar la posición de recTopRecents y recTopDm
+        recTopRecents.setWidth(boxIzq.getPrefWidth());
+        recTopDm.setWidth(boxDcha.getPrefWidth());
+        recBackDm.setWidth(boxDcha.getPrefWidth());
+        recBackDm.setHeight(boxDcha.getPrefHeight() - 70);
     }
 
 

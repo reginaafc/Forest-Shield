@@ -227,7 +227,5 @@ public class HistorialSensorDAO {
         return lista;
     }
 
-
-
-
 }
+
