@@ -20,7 +20,6 @@ public class Usuario {
         this.idZona = idZona;
     }
 
-    // 🔹 Constructor sin idZona (cuando aún no se ha asignado una zona)
     public Usuario(int id, String nombre, String rol, String email, String password) {
         this.id = id;
         this.nombre = nombre;

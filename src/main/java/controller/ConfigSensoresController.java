@@ -184,4 +184,8 @@ public class ConfigSensoresController {
         Stage stage = (Stage) this.imvwRegresar.getScene().getWindow();
         pc.regresar(stage); // Regresar a la pantalla anterior
     }
+
 }
+
+
+

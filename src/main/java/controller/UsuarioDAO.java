@@ -10,11 +10,12 @@ public class UsuarioDAO {
     private static final String USER = "root";
     private static final String PASSWORD = "123456";
 
+
     // Insertar un usuario y asignarlo a una zona (ahora directamente en la tabla Usuario)
     public static void insertarUsuario(Usuario usuario, int idZona) {
         String queryUsuario = "INSERT INTO Usuario (nombre, rol, email, password, idZona) VALUES (?, ?, ?, ?, ?)";
 
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection conn = DatabaseConection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(queryUsuario, Statement.RETURN_GENERATED_KEYS)) {
 
             // Insertar usuario
@@ -41,24 +42,21 @@ public class UsuarioDAO {
     // Obtener todos los usuarios con su zona
     public static List<Usuario> obtenerUsuarios() {
         List<Usuario> usuarios = new ArrayList<>();
-        String query = "SELECT Usuario.ID, Usuario.nombre, Usuario.rol, Usuario.email, Usuario.password, Usuario.idZona " +
-                "FROM Usuario";
+        String query = "SELECT ID, nombre, rol, email, password, idZona FROM Usuario";
 
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection conn = DatabaseConection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(query);
              ResultSet rs = stmt.executeQuery()) {
 
             while (rs.next()) {
-                // Crear un objeto Usuario con el idZona directamente
-                Usuario usuario = new Usuario(
+                usuarios.add(new Usuario(
                         rs.getInt("ID"),
                         rs.getString("nombre"),
                         rs.getString("rol"),
                         rs.getString("email"),
                         rs.getString("password"),
-                        rs.getInt("idZona") // Ahora obtenemos el ID de la zona directamente
-                );
-                usuarios.add(usuario);
+                        rs.getInt("idZona")
+                ));
             }
 
         } catch (SQLException e) {
@@ -67,11 +65,12 @@ public class UsuarioDAO {
         return usuarios;
     }
 
+
     // Eliminar usuario
     public static void eliminarUsuario(int id) {
         String queryUsuario = "DELETE FROM Usuario WHERE ID = ?";
 
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection conn = DatabaseConection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(queryUsuario)) {
 
             // Eliminar usuario
@@ -88,7 +87,7 @@ public class UsuarioDAO {
     public static void actualizarUsuario(Usuario usuario, int idZona) {
         String queryUsuario = "UPDATE Usuario SET nombre = ?, rol = ?, email = ?, password = ?, idZona = ? WHERE ID = ?";
 
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection conn = DatabaseConection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(queryUsuario)) {
 
             // Actualizar los datos del usuario
@@ -111,7 +110,7 @@ public class UsuarioDAO {
     public static Usuario obtenerUsuarioPorCredenciales(String email, String password) {
         String query = "SELECT * FROM Usuario WHERE email = ? AND password = ?";
 
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection conn = DatabaseConection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(query)) {
 
             stmt.setString(1, email);
@@ -139,7 +138,7 @@ public class UsuarioDAO {
     public static Usuario obtenerUsuarioPorEmail(String email) {
         String query = "SELECT * FROM Usuario WHERE email = ?";
 
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection conn = DatabaseConection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(query)) {
 
             stmt.setString(1, email);
@@ -161,4 +160,22 @@ public class UsuarioDAO {
 
         return null;  // Si no se encuentra, se devuelve null
     }
+
+    // Obtener el ID de la zona de un usuario dado su ID de usuario
+    public static int obtenerIdZonaPorUsuario(int idUsuario) {
+        String query = "SELECT idZona FROM Usuario WHERE ID = ?";
+        try (Connection conn = DatabaseConection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(query)) {
+            stmt.setInt(1, idUsuario);
+            ResultSet rs = stmt.executeQuery();
+
+            if (rs.next()) {
+                return rs.getInt("idZona");
+            }
+        } catch (SQLException e) {
+            System.err.println("Error obteniendo ID de zona del usuario: " + e.getMessage());
+        }
+        return -1; // Retorna -1 si no se encuentra el usuario o la zona
+    }
+
 }

@@ -6,126 +6,206 @@
 <?import javafx.scene.shape.*?>
 <?import javafx.scene.text.*?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.GestionarUsuarioController">
+<!-- Pantalla principal para Gestionar usuario -->
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+<AnchorPane fx:id="rootPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.GestionarUsuarioController">
    <children>
-      <ImageView fitHeight="451.0" fitWidth="600.0">
+      <!-- Imagen de fondo -->
+      <ImageView fx:id="backgroundImage" layoutX="0" layoutY="0" pickOnBounds="true" preserveRatio="false">
          <image>
             <Image url="@../Images/fondo.png" />
          </image>
       </ImageView>
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#596b4e99" height="407.0" layoutX="-2.0" layoutY="-3.0" stroke="TRANSPARENT" strokeType="INSIDE" width="44.0" />
-      <Pane layoutY="190.0" prefHeight="212.0" prefWidth="38.0">
-         <children>
-            <ImageView fx:id="imvwDashboard" fitHeight="35.0" fitWidth="32.0" layoutX="3.0" layoutY="163.0" onMouseClicked="#navegar">
-               <image>
-                  <Image url="@../Images/home.png" />
-               </image>
-            </ImageView>
-            <ImageView fx:id="imvwMensajeria" fitHeight="36.0" fitWidth="32.0" layoutX="3.0" layoutY="115.0" onMouseClicked="#navegar">
-               <image>
-                  <Image url="@../Images/mensaje.png" />
-               </image>
-            </ImageView>
-            <ImageView fx:id="imvwDashboardPrivilegiado" fitHeight="35.0" fitWidth="32.0" layoutX="3.0" layoutY="71.0" onMouseClicked="#navegar">
-               <image>
-                  <Image url="@../Images/stats.png" />
-               </image>
-            </ImageView>
-            <ImageView fx:id="imvwGestionarUsuario" fitHeight="35.0" fitWidth="32.0" layoutX="5.0" layoutY="25.0" onMouseClicked="#navegar">
-               <image>
-                  <Image url="@../Images/add.png" />
-               </image>
-            </ImageView>
-         </children>
-      </Pane>
-      <ImageView fitHeight="69.0" fitWidth="76.0" layoutX="526.0" layoutY="329.0" opacity="0.62" pickOnBounds="true" preserveRatio="true">
+
+      <!-- Barra lateral -->
+      <VBox fx:id="sideBar" styleClass="barra-lateral"
+            AnchorPane.topAnchor="0.0"
+            AnchorPane.bottomAnchor="0.0"
+            AnchorPane.leftAnchor="0.0" spacing="20" alignment="CENTER" >
+
+         <!-- Espaciador para empujar los elementos al centro -->
+         <Pane VBox.vgrow="always" />
+         <!-- Icono de mensajería -->
+         <ImageView styleClass="side-bar-image" pickOnBounds="true" fx:id="imvwMensajeria" fitHeight="36.0" fitWidth="32.0" layoutX="6.0" layoutY="319.0" onMouseClicked="#navegar">
+            <image>
+               <Image url="@../Images/mensaje.png" />
+            </image>
+         </ImageView>
+         <!-- Icono de dashboard privilegiado -->
+         <ImageView styleClass="side-bar-image" fx:id="imvwDashboardPrivilegiado" fitHeight="35.0" fitWidth="32.0" pickOnBounds="true" onMouseClicked="#navegar">
+            <image>
+               <Image url="@../Images/stats.png" />
+            </image>
+         </ImageView>
+         <!-- Icono de gestión de usuarios -->
+         <ImageView styleClass="side-bar-image" pickOnBounds="false" fx:id="imvwGestionarUsuario" fitHeight="35.0" fitWidth="32.0" layoutX="6.0" layoutY="237.0" style="-fx-background-color: rgba(128, 128, 128, 0.5); -fx-opacity: 0.5;">
+            <image>
+               <Image url="@../Images/add.png" />
+            </image>
+         </ImageView>
+         <!-- Icono de gestión de sensores -->
+         <ImageView styleClass="side-bar-image" pickOnBounds="true" fx:id="imvwGestionarSensores" fitHeight="35.0" fitWidth="32.0" layoutX="6.0" layoutY="237.0" onMouseClicked="#navegar">
+            <image>
+               <Image url="@../Images/sensor.png" />
+            </image>
+         </ImageView>
+         <!-- Icono de inicio -->
+         <ImageView fx:id="imvwDashboard" fitHeight="35.0" fitWidth="32.0" pickOnBounds="true" styleClass="side-bar-image" onMouseClicked="#navegar">
+            <image>
+               <Image url="@../Images/home.png" />
+            </image>
+         </ImageView>
+      </VBox>
+
+      <!-- Logo -->
+      <ImageView fx:id="logoImage" fitHeight="69.0" fitWidth="76.0" layoutX="526.0" layoutY="329.0" opacity="0.62" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../Images/logo.png" />
          </image>
       </ImageView>
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#596b4e" height="44.0" layoutX="-3.0" stroke="TRANSPARENT" strokeType="INSIDE" width="606.0" />
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#c3cfbca9" height="280.0" layoutX="102.0" layoutY="80.0" stroke="TRANSPARENT" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeType="OUTSIDE" width="201.0" />
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#c3cfbca9" height="280.0" layoutX="350.0" layoutY="80.0" stroke="TRANSPARENT" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeType="OUTSIDE" width="201.0" />
-      <Button layoutX="416.0" layoutY="296.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="70.0" style="-fx-background-color: #596b4e; -fx-background-radius: 30;" text="Crear">
-         <font>
-            <Font name="Tw Cen MT Condensed" size="12.0" />
-         </font>
-      </Button>
-      <TextField layoutX="370.0" layoutY="187.0" opacity="0.4" prefHeight="26.0" prefWidth="161.0" style="-fx-background-radius: 30; -fx-background-color: #D9D9D9;" text="Nombre">
-         <font>
-            <Font name="Tw Cen MT Condensed Extra Bold" size="12.0" />
-         </font>
-      </TextField>
-      <MenuButton layoutX="370.0" layoutY="256.0" mnemonicParsing="false" opacity="0.6" prefHeight="27.0" prefWidth="161.0" style="-fx-background-color: white;" text="Tipo de usuario">
-        <items>
-          <MenuItem mnemonicParsing="false" text="Action 1" />
-          <MenuItem mnemonicParsing="false" text="Action 2" />
-        </items>
-         <font>
-            <Font name="Tw Cen MT Condensed Extra Bold" size="12.0" />
-         </font>
-      </MenuButton>
-      <TextField layoutX="124.0" layoutY="154.0" promptText="Usuario 1" style="-fx-background-radius: 30; -fx-background-color: #FFFDFD66;" />
-      <ImageView fitHeight="27.0" fitWidth="24.0" layoutX="222.0" layoutY="154.0">
-         <image>
-            <Image url="@../Images/editar.png" />
-         </image>
-      </ImageView>
-      <ImageView fitHeight="27.0" fitWidth="24.0" layoutX="250.0" layoutY="154.0">
-         <image>
-            <Image url="@../Images/eliminar.png" />
-         </image>
-      </ImageView>
-      <TextField layoutX="127.0" layoutY="188.0" prefHeight="26.0" prefWidth="152.0" promptText="Usuario 2" style="-fx-background-radius: 30; -fx-background-color: #FFFDFD66;" />
-      <ImageView fitHeight="27.0" fitWidth="24.0" layoutX="222.0" layoutY="187.0">
-         <image>
-            <Image url="@../Images/editar.png" />
-         </image>
-      </ImageView>
-      <ImageView fitHeight="27.0" fitWidth="24.0" layoutX="250.0" layoutY="187.0">
-         <image>
-            <Image url="@../Images/eliminar.png" />
-         </image>
-      </ImageView>
-      <TextField layoutX="370.0" layoutY="223.0" opacity="0.39" prefHeight="26.0" prefWidth="161.0" style="-fx-background-radius: 30; -fx-background-color: #D9D9D9;" text="Apellido">
-         <font>
-            <Font name="Tw Cen MT Condensed Extra Bold" size="12.0" />
-         </font>
-      </TextField>
-      <ImageView fx:id="imvwDatosUsuario" fitHeight="27.0" fitWidth="44.0" layoutX="547.0" layoutY="10.0" onMouseClicked="#navegar">
-         <image>
-            <Image url="@../Images/user.png" />
-         </image>
-      </ImageView>
-      <Label layoutX="26.0" layoutY="6.0" text="FOREST SHIELD">
-         <font>
-            <Font name="Academy Engraved LET Plain:1.0" size="27.0" />
-         </font>
-      </Label>
-      <Label fx:id="lblDatosUsuario" alignment="CENTER_RIGHT" layoutX="428.0" layoutY="15.0" prefHeight="18.0" prefWidth="117.0" style="-fx-font-weight: bold;" text="Administrador 1 ">
-         <font>
-            <Font size="15.0" />
-         </font>
-      </Label>
-      <ImageView fitHeight="27.0" fitWidth="44.0" layoutX="433.0" layoutY="109.0">
-         <image>
-            <Image url="@../Images/user.png" />
-         </image>
-      </ImageView>
-      <Label layoutX="393.0" layoutY="145.0" prefHeight="18.0" prefWidth="124.0" style="-fx-font-weight: bold;" text="Crear nuevo usuario">
-         <font>
-            <Font size="15.0" />
-         </font>
-      </Label>
-      <ImageView fitHeight="27.0" fitWidth="44.0" layoutX="178.0" layoutY="96.0">
-         <image>
-            <Image url="@../Images/user.png" />
-         </image>
-      </ImageView>
-      <Label layoutX="147.0" layoutY="127.0" prefHeight="18.0" prefWidth="111.0" style="-fx-font-weight: bold;" text="Usuarios Actuales">
-         <font>
-            <Font size="15.0" />
-         </font>
-      </Label>
+
+      <!-- Contenedor principal -->
+      <HBox spacing="20" alignment="CENTER"
+            AnchorPane.topAnchor="90.0"
+            AnchorPane.leftAnchor="70.0"
+            AnchorPane.rightAnchor="60.0"
+            AnchorPane.bottomAnchor="30.0">
+
+         <!-- Contenedor de "Usuarios actuales" -->
+         <VBox spacing="10" alignment="CENTER" prefWidth="300"
+               style="-fx-background-color: #c3cfbca9; -fx-background-radius: 10; -fx-padding: 20;">
+            <!-- Ícono de usuario -->
+            <ImageView fitHeight="40" fitWidth="40" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../Images/user.png" />
+               </image>
+            </ImageView>
+            <Label text="Usuarios Actuales" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
+            <ScrollPane fx:id="scrollPaneUsuarios" fitToWidth="true" fitToHeight="true" style="-fx-background-color: transparent; -fx-border-color: transparent;">
+               <content>
+                  <VBox fx:id="vboxUsuarios" spacing="10.0" alignment="TOP_LEFT" />
+               </content>
+            </ScrollPane>
+         </VBox>
+
+         <!-- Formulario -->
+         <VBox spacing="10" alignment="CENTER" prefWidth="300"
+               style="-fx-background-color: #c3cfbca9; -fx-background-radius: 10; -fx-padding: 20;">
+            <Button fx:id="btnBack" layoutX="10" layoutY="10"
+                    style="-fx-background-color: transparent; -fx-border-color: transparent;"
+                    onMouseClicked="#volver" visible="false">
+               <graphic>
+                  <ImageView fitHeight="35.0" fitWidth="32.0">
+                     <image>
+                        <Image url="@../Images/back.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               </Button>
+            <Label fx:id="lblCrearUsuario" text="Crear nuevo usuario" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
+            <TextField fx:id="txtNombreUsuario" promptText="Nombre"
+                       style="-fx-background-radius: 30; -fx-background-color: #D9D9D9;" />
+            <TextField fx:id="txtEmailUsuario" promptText="Mail"
+                       style="-fx-background-radius: 30; -fx-background-color: #D9D9D9;" />
+            <TextField fx:id="txtPasswordUsuario" promptText="Contraseña"
+                       style="-fx-background-radius: 30; -fx-background-color: #D9D9D9;" />
+            <MenuButton fx:id="menuTipoUsuario" text="Tipo de usuario" style="-fx-background-color: white;"
+                        prefWidth="200">
+               <items>
+                  <MenuItem mnemonicParsing="false" onAction="#seleccionarRol" text="CIUDADANO" />
+                  <MenuItem mnemonicParsing="false" onAction="#seleccionarRol" text="GUARIA" />
+                  <MenuItem mnemonicParsing="false" onAction="#seleccionarRol" text="ADMIN" />
+               </items>
+            </MenuButton>
+            <!-- Lista desplegable para provincias -->
+            <ComboBox fx:id="txtUbicacion" prefHeight="31.0" prefWidth="164.0" promptText="Provincia" style="-fx-background-color: D9D9D9; -fx-background-radius: 30; -fx-font-size: 13;">
+               <items>
+                  <FXCollections fx:factory="observableArrayList">
+                     <String fx:value="Álava" />
+                     <String fx:value="Albacete" />
+                     <String fx:value="Alicante" />
+                     <String fx:value="Almería" />
+                     <String fx:value="Asturias" />
+                     <String fx:value="Ávila" />
+                     <String fx:value="Badajoz" />
+                     <String fx:value="Barcelona" />
+                     <String fx:value="Burgos" />
+                     <String fx:value="Cáceres" />
+                     <String fx:value="Cádiz" />
+                     <String fx:value="Cantabria" />
+                     <String fx:value="Castellón" />
+                     <String fx:value="Ceuta" />
+                     <String fx:value="Ciudad Real" />
+                     <String fx:value="Córdoba" />
+                     <String fx:value="Cuenca" />
+                     <String fx:value="Girona" />
+                     <String fx:value="Granada" />
+                     <String fx:value="Guadalajara" />
+                     <String fx:value="Guipúzcoa" />
+                     <String fx:value="Huelva" />
+                     <String fx:value="Huesca" />
+                     <String fx:value="Islas Baleares" />
+                     <String fx:value="Jaén" />
+                     <String fx:value="La Coruña" />
+                     <String fx:value="La Rioja" />
+                     <String fx:value="Las Palmas" />
+                     <String fx:value="León" />
+                     <String fx:value="Lleida" />
+                     <String fx:value="Lugo" />
+                     <String fx:value="Madrid" />
+                     <String fx:value="Málaga" />
+                     <String fx:value="Melilla" />
+                     <String fx:value="Murcia" />
+                     <String fx:value="Navarra" />
+                     <String fx:value="Ourense" />
+                     <String fx:value="Palencia" />
+                     <String fx:value="Pontevedra" />
+                     <String fx:value="Salamanca" />
+                     <String fx:value="Santa Cruz de Tenerife" />
+                     <String fx:value="Segovia" />
+                     <String fx:value="Sevilla" />
+                     <String fx:value="Soria" />
+                     <String fx:value="Tarragona" />
+                     <String fx:value="Teruel" />
+                     <String fx:value="Toledo" />
+                     <String fx:value="Valencia" />
+                     <String fx:value="Valladolid" />
+                     <String fx:value="Vizcaya" />
+                     <String fx:value="Zamora" />
+                     <String fx:value="Zaragoza" />
+                  </FXCollections>
+               </items>
+            </ComboBox>
+
+            <Button fx:id="btnCrearUsuario" onAction="#handleCrearUsuario" text="Crear"
+                    style="-fx-background-color: #596b4e; -fx-background-radius: 30;" />
+         </VBox>
+      </HBox>
+
+      <!-- Barra superior -->
+      <VBox fx:id="topBar" styleClass="barra-superior" prefHeight="44.0"
+            AnchorPane.topAnchor="0.0"
+            AnchorPane.leftAnchor="0.0"
+            AnchorPane.rightAnchor="0.0">
+         <HBox spacing="10" alignment="CENTER" styleClass="top-bar-content">
+            <Label styleClass="top-bar-text" text="FOREST SHIELD">
+               <font>
+                  <Font name="Academy Engraved LET Plain:1.0" size="30.0" />
+               </font>
+            </Label>
+            <Pane HBox.hgrow="ALWAYS" />
+            <Label styleClass="top-bar-dat" fx:id="lblDatosUsuario" alignment="CENTER_RIGHT" text="Admin" textAlignment="RIGHT">
+               <font>
+                  <Font size="15.0" />
+               </font>
+            </Label>
+            <ImageView styleClass="top-bar-icon" fx:id="imvwDatosUsuario" fitHeight="27.0" fitWidth="44.0" pickOnBounds="true" onMouseClicked="#navegar">
+               <image>
+                  <Image url="@../Images/user.png" />
+               </image>
+            </ImageView>
+         </HBox>
+      </VBox>
    </children>
-</Pane>
+</AnchorPane>

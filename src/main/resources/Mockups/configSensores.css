@@ -1,0 +1,64 @@
+
+/* Fondo principal */
+.card-container {
+    -fx-background-color: rgba(255, 255, 255, 0.9); /* Fondo blanco con transparencia */
+    -fx-background-radius: 15; /* Bordes redondeados */
+    -fx-border-radius: 15;
+    -fx-padding: 0;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 10, 0, 0, 4); /* Sombra */
+}
+
+/* Contenedor superior (bordes superiores redondeados, inferiores lisos) */
+.top-container {
+    -fx-background-color: rgba(89, 107, 78, 0.8); /* Verde oscuro con 80% de opacidad */
+    -fx-background-radius: 15 15 0 0; /* Bordes superiores redondeados */
+    -fx-border-radius: 30 30 0 0; /* Bordes superiores redondeados */
+    -fx-padding: 10;
+}
+
+/* Estilo del texto en el encabezado */
+.header-label {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.title-label {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+/* Campos de entrada */
+.input-field {
+    -fx-pref-width: 200px;
+    -fx-padding: 5px;
+    -fx-border-color: #c1c1c1;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-background-color: #f9f9f9;
+}
+
+/* Botón */
+.accept-button {
+    -fx-background-color: #596b4e; /* Verde oscuro */
+    -fx-text-fill: white; /* Texto blanco */
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20;
+    -fx-border-radius: 30;
+    -fx-background-radius: 30;
+}
+
+.accept-button:hover {
+    -fx-background-color: #4e5d41; /* Verde más oscuro */
+}
+.label-style {
+    -fx-font-family: 'Inter'; /* Fuente */
+    -fx-font-size: 18px; /* Tamaño de la fuente */
+    -fx-font-weight: bold; /* Peso de la fuente */
+    -fx-text-fill: #474747; /* Color del texto */
+    -fx-opacity: 0.8; /* Opacidad del texto */
+    -fx-letter-spacing: 0.02em; /* Espaciado entre letras */
+    -fx-line-height: 38.73px; /* Altura de línea */
+}

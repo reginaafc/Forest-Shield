@@ -4,6 +4,9 @@ import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -33,6 +36,12 @@ public class GestionarUsuarioController {
     @FXML
     private VBox vboxUsuarios;
     @FXML
+    private VBox vboxEditarUsuario; // Rectángulo de "Editar usuario"
+    @FXML
+    private Button btnBack; // Botón de retroceso
+    @FXML
+    private Button btnGuardarUsuario;
+    @FXML
     private ScrollPane scrollPaneUsuarios;
     @FXML
     private VBox topBar, sideBar;
@@ -41,6 +50,7 @@ public class GestionarUsuarioController {
 
 
     public void initialize() throws IOException {
+        cargarZonas();
         lblDatosUsuario.setText(SesionController.getUsuarioLogueado().getRol() + ": " + SesionController.getUsuarioLogueado().getNombre()); // Cambiar por el nombre del usuario logueado
         Platform.runLater(() -> adjustLayout(rootPane.getWidth(), rootPane.getHeight()));
         rootPane.widthProperty().addListener((obs, oldVal, newVal) -> adjustLayout(newVal.doubleValue(), rootPane.getHeight()));
@@ -64,16 +74,21 @@ public class GestionarUsuarioController {
             return;
         }
 
-        // Obtener el ID de la zona seleccionada
+        // Verificar que se haya seleccionado una zona
         String nombreZona = txtUbicacion.getValue();
-        int idZona = ZonaDAO.obtenerIdZonaPorNombre(nombreZona);
+        if (nombreZona == null || nombreZona.trim().isEmpty()) {
+            mostrarAlerta("Error: Debe seleccionar una zona.");
+            return;
+        }
 
+        // Obtener el ID de la zona seleccionada
+        int idZona = ZonaDAO.obtenerIdZonaPorNombre(nombreZona);
         if (idZona == -1) {
             System.err.println("Error: No se encontró la zona seleccionada.");
             return;
         }
 
-        // Crear usuario sin ID (se auto-generará en la BD)
+        // Crear usuario
         Usuario nuevoUsuario = new Usuario(
                 0, // ID auto-generado
                 txtNombreUsuario.getText(),
@@ -82,40 +97,19 @@ public class GestionarUsuarioController {
                 txtPasswordUsuario.getText()
         );
 
-        // Guardar en la base de datos y asignar zona
+        // Guardar usuario y asignar zona
         UsuarioDAO.insertarUsuario(nuevoUsuario, idZona);
 
-        // Limpiar campos y recargar la lista de usuarios
+        // Limpiar y recargar usuarios
         limpiarCampos();
         cargarUsuarios();
     }
 
 
+
     // Obtener ID de zona desde la UI
     private int obtenerIdZonaDesdeUI(String nombreZona) {
         return ZonaDAO.obtenerIdZonaPorNombre(nombreZona);
-    }
-
-
-    private void cargarUsuarios() {
-        List<Usuario> usuarios = UsuarioDAO.obtenerUsuarios();
-
-        // Obtener la zona del usuario logueado
-        Usuario usuarioLogueado = SesionController.getUsuarioLogueado();
-        int idZonaUsuarioLogueado = usuarioLogueado.getIdZona();
-
-        // Filtrar usuarios por la misma zona
-        if (!usuarioLogueado.getNombre().equals("1")) {
-            usuarios.removeIf(usuario -> usuario.getIdZona() != idZonaUsuarioLogueado);
-        }
-
-        // Limpiar la vista antes de cargar los usuarios
-        vboxUsuarios.getChildren().clear();
-
-        for (Usuario usuario : usuarios) {
-            HBox hbox = crearUsuarioHBox(usuario);
-            vboxUsuarios.getChildren().add(hbox);
-        }
     }
 
 
@@ -170,7 +164,59 @@ public class GestionarUsuarioController {
         btnCrearUsuario.setOnAction(event -> {
             guardarCambiosUsuario(usuario);
         });
+        // MUESTRA el botón "Back" porque ahora estamos en modo edición
+        btnBack.setVisible(true);
     }
+
+    private void eliminarUsuario(Usuario usuario) {
+        UsuarioDAO.eliminarUsuario(usuario.getId());
+        cargarUsuarios();
+        limpiarCampos();
+    }
+
+    @FXML
+    private void volver(MouseEvent event) {
+        // 🔥 Asegurar que el botón Back se oculte al volver al estado inicial
+        btnBack.setVisible(false);
+
+        // Cambia el título a "Crear nuevo usuario"
+        lblCrearUsuario.setText("Crear nuevo usuario");
+
+        // Limpia los campos del formulario
+        txtNombreUsuario.clear();
+        txtEmailUsuario.clear();
+        txtPasswordUsuario.clear();
+        menuTipoUsuario.setText("Tipo de usuario");
+        txtUbicacion.getSelectionModel().clearSelection();
+        txtUbicacion.setPromptText("Provincia");
+
+        // Cambia el botón de "Guardar" a "Crear"
+        btnGuardarUsuario.setText("Crear");
+        btnGuardarUsuario.setOnAction(evento -> handleCrearUsuario()); // Restablece la función original
+    }
+
+
+    private void cargarUsuarios() {
+        List<Usuario> usuarios = UsuarioDAO.obtenerUsuarios();
+
+        // Obtener la zona del usuario logueado
+        Usuario usuarioLogueado = SesionController.getUsuarioLogueado();
+        int idZonaUsuarioLogueado = usuarioLogueado.getIdZona();
+
+        // Filtrar usuarios por la misma zona
+        if (!usuarioLogueado.getNombre().equals("1")) {
+            usuarios.removeIf(usuario -> usuario.getIdZona() != idZonaUsuarioLogueado);
+        }
+
+        // Limpiar la vista antes de cargar los usuarios
+        vboxUsuarios.getChildren().clear();
+
+        for (Usuario usuario : usuarios) {
+            HBox hbox = crearUsuarioHBox(usuario);
+            vboxUsuarios.getChildren().add(hbox);
+        }
+    }
+
 
 
 
@@ -193,37 +239,6 @@ public class GestionarUsuarioController {
         // Limpiar y recargar
         cargarUsuarios();
         limpiarCampos();
-    }
-
-
-    private void eliminarUsuario(Usuario usuario) {
-        UsuarioDAO.eliminarUsuario(usuario.getId());
-        cargarUsuarios();
-    }
-
-    private boolean validarCampos() {
-        if (txtNombreUsuario.getText().trim().isEmpty()) {
-            mostrarAlerta("Error: El campo Nombre está vacío.");
-            txtNombreUsuario.requestFocus();
-            return false;
-        }
-        if (txtPasswordUsuario.getText().trim().isEmpty()) {
-            mostrarAlerta("Error: El campo Contraseña está vacío.");
-            txtPasswordUsuario.requestFocus();
-            return false;
-        }
-        if (menuTipoUsuario.getText().equals("Tipo de usuario")) {
-            mostrarAlerta("Error: Seleccione un tipo de usuario.");
-            menuTipoUsuario.requestFocus();
-            return false;
-        }
-        if (txtEmailUsuario.getText().trim().isEmpty()) {
-            mostrarAlerta("Error: El campo Email está vacío.");
-            txtEmailUsuario.requestFocus();
-            return false;
-        }
-
-        return true;
     }
 
     private void limpiarCampos() {
@@ -254,6 +269,34 @@ public class GestionarUsuarioController {
     public void seleccionarRol(ActionEvent actionEvent) {
         MenuItem item = (MenuItem) actionEvent.getSource();
         menuTipoUsuario.setText(item.getText());
+    }
+    @FXML
+    private ImageView imvwBack;
+
+
+    private boolean validarCampos() {
+        if (txtNombreUsuario.getText().trim().isEmpty()) {
+            mostrarAlerta("Error: El campo Nombre está vacío.");
+            txtNombreUsuario.requestFocus();
+            return false;
+        }
+        if (txtPasswordUsuario.getText().trim().isEmpty()) {
+            mostrarAlerta("Error: El campo Contraseña está vacío.");
+            txtPasswordUsuario.requestFocus();
+            return false;
+        }
+        if (menuTipoUsuario.getText().equals("Tipo de usuario")) {
+            mostrarAlerta("Error: Seleccione un tipo de usuario.");
+            menuTipoUsuario.requestFocus();
+            return false;
+        }
+        if (txtEmailUsuario.getText().trim().isEmpty()) {
+            mostrarAlerta("Error: El campo Email está vacío.");
+            txtEmailUsuario.requestFocus();
+            return false;
+        }
+
+        return true;
     }
 
     public void navegar(MouseEvent event) {
