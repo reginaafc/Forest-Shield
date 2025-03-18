@@ -44,8 +44,6 @@ public class DashboardPrivilegiadoAdminController {
     @FXML
     private VBox vboxHistorialCambios;
 
-    private static final String CONFIG_FILE = "limites.json"; // Archivo JSON de umbrales
-
     /**
      * Inicializa el controlador.
      */
@@ -55,7 +53,11 @@ public class DashboardPrivilegiadoAdminController {
         lblDatosUsuario.setText(usuarioLogueado.getRol() + ": " + usuarioLogueado.getNombre());
 
         // Cargar historial de cambios desde la base de datos
-        cargarHistorialDeCambios();
+        // Carga de historial en segundo plano
+        new Thread(() -> {
+            List<HistorialSensor> historial = HistorialSensorDAO.obtenerHistorialPorZona(usuarioLogueado.getIdZona());
+            Platform.runLater(() -> mostrarHistorial(historial));
+        }).start();
 
         // Ajuste inicial del layout
         Platform.runLater(() -> adjustLayout(root.getWidth(), root.getHeight()));
@@ -82,6 +84,20 @@ public class DashboardPrivilegiadoAdminController {
 
         Platform.runLater(() -> logoIcon.getParent().requestFocus());
     }
+
+    private void mostrarHistorial(List<HistorialSensor> cambiosArray) {
+        vboxHistorialCambios.getChildren().clear();
+        for (HistorialSensor cambio : cambiosArray) {
+            Label cambioLabel = new Label(
+                    "Cambio en " + cambio.getTipo() + ": " + cambio.getDato() + " el " +
+                            cambio.getFecha().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"))
+            );
+            cambioLabel.setStyle("-fx-background-color: #FFFDFD66; -fx-padding: 10px;");
+            cambioLabel.setWrapText(true);
+            vboxHistorialCambios.getChildren().add(cambioLabel);
+        }
+    }
+
 
     private void updateResponsiveLayout() {
         // Escuchar cambios en dimensiones
@@ -132,73 +148,6 @@ public class DashboardPrivilegiadoAdminController {
         Platform.runLater(() -> logoIcon.getParent().requestFocus());
     }
 
-    private void updateResponsiveLayout() {
-        // Los ajustes de dimensiones
-        root.widthProperty().addListener((obs, oldVal, newVal) -> updateResponsiveLayoutright());
-        root.heightProperty().addListener((obs, oldVal, newVal) -> updateResponsiveLayoutright());
-
-        // Configurar layout inicial
-        updateResponsiveLayoutright();
-
-    }
-
-    private void updateResponsiveLayoutright() {
-        double width = root.getWidth();
-        double height = root.getHeight();
-
-        // Ajustar el tamaño del rightResponsiveArea
-        rightResponsiveArea.setPrefWidth(width * 0.40); // 35% del ancho
-        rightResponsiveArea.setPrefHeight(height); // 60% de la altura
-
-        // Configurar los anclajes dinámicamente
-        AnchorPane.setLeftAnchor(rightResponsiveArea, width * 0.55); // 65% desde la izquierda
-        AnchorPane.setTopAnchor(rightResponsiveArea, height * 0.10); // 20% desde arriba
-        AnchorPane.setRightAnchor(rightResponsiveArea, null); // Clear right anchor
-        AnchorPane.setBottomAnchor(rightResponsiveArea, height * 0.10); // Clear bottom anchor
-    }
-
-    private void adjustLayout(double width, double height) {
-        // Adjust the background image to cover the entire window
-        ImageView backgroundImage = (ImageView) root.lookup("#backgroundImage");
-        if (backgroundImage != null) {
-            backgroundImage.setFitWidth(width);
-            backgroundImage.setFitHeight(height);
-        }
-
-        // Dynamically adjust the size of the logo
-        logoIcon.fitWidthProperty().bind(root.widthProperty().multiply(0.08)); // 8% of the window width
-        logoIcon.fitHeightProperty().bind(logoIcon.fitWidthProperty()); // Maintain proportion
-
-        // Align elements in the left panel
-        GridPane panelIzq = (GridPane) root.lookup("#panelIzq");
-
-        // Adjust elements in the left panel
-        if (panelIzq != null) {
-            double panelIzqWidth = (width / 2) - 50;
-            panelIzq.setPrefWidth(panelIzqWidth);
-
-            // Adjust the VBox elements within panelIzq
-            for (Node node : panelIzq.getChildren()) {
-                if (node instanceof VBox) {
-                    VBox vbox = (VBox) node;
-                    vbox.setPrefWidth(panelIzqWidth - 40); // Adjust the width of the VBox
-                    vbox.setPrefHeight(height * 0.3); // Adjust the height of the VBox
-                    vbox.setMaxWidth(Double.MAX_VALUE); // Allow the VBox to expand
-                    vbox.setMaxHeight(Double.MAX_VALUE); // Allow the VBox to expand
-                    vbox.setAlignment(Pos.CENTER); // Center the content of the VBox
-                }
-            }
-        }
-
-        panelIzq.setAlignment(Pos.CENTER);
-
-        // Adjust the ScrollPane for the latest data
-        ScrollPane scrollPaneUltimosDatos = (ScrollPane) root.lookup("#scrollPaneUltimosDatos");
-        if (scrollPaneUltimosDatos != null) {
-            scrollPaneUltimosDatos.setPrefHeight(height * 0.5); // Make the ScrollPane larger
-        }
-    }
-
     /**
      * Método para cargar el historial de cambios en el panel de cambios.
      */
@@ -208,7 +157,7 @@ public class DashboardPrivilegiadoAdminController {
 
         // Obtener el usuario logueado y su zona
         Usuario usuarioLogueado = SesionController.getUsuarioLogueado();
-        int idZonaUsuario = ZonaDAO.obtenerIdZonaPorUsuario(usuarioLogueado.getId());
+        int idZonaUsuario = usuarioLogueado.getIdZona();
 
         // Obtener historial de cambios desde la base de datos
         List<HistorialSensor> cambiosArray = HistorialSensorDAO.obtenerHistorialPorZona(idZonaUsuario);
@@ -273,40 +222,7 @@ public class DashboardPrivilegiadoAdminController {
         }
     }
 
-    /**
-     * Método para cargar el historial de cambios desde la base de datos.
-     */
-    private void cargarHistorialDeCambios() {
-        // Limpiar el VBox antes de agregar nuevos datos
-        vboxHistorialCambios.getChildren().clear();
 
-        // Obtener el usuario logueado y su zona (usando el idZona que ya tiene el objeto Usuario)
-        Usuario usuarioLogueado = SesionController.getUsuarioLogueado();
-        int idZonaUsuario = usuarioLogueado.getIdZona();
-
-        // Obtener historial de cambios desde la base de datos para esa zona
-        List<HistorialSensor> cambiosArray = HistorialSensorDAO.obtenerHistorialPorZona(idZonaUsuario);
-
-        for (HistorialSensor cambio : cambiosArray) {
-            String nombreUsuario = usuarioLogueado.getNombre();  // Se asume que el usuario es el que realizó el cambio
-            double temperatura = cambio.getDato();
-            String tipo = cambio.getTipo();
-            LocalDateTime fechaHora = cambio.getFecha();
-
-            // Formatear fecha y hora
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
-            String fechaFormateada = fechaHora.format(formatter);
-
-            // Crear un Label para cada cambio y agregarlo al VBox
-            Label cambioLabel = new Label(
-                    nombreUsuario + " ha cambiado los umbrales de " + tipo + " a " + temperatura + " el " + fechaFormateada
-            );
-            cambioLabel.setStyle("-fx-background-color: #FFFDFD66; -fx-padding: 10px; -fx-border-color: #878686b6; -fx-border-radius: 5px; -fx-background-radius: 5px;");
-            cambioLabel.setWrapText(true);
-
-            vboxHistorialCambios.getChildren().add(cambioLabel);
-        }
-    }
 
     /**
      * Método de navegación entre pantallas.

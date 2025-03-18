@@ -1,6 +1,8 @@
 package controller;
 
 import model.HistorialSensor;
+import model.Usuario;
+
 import java.util.ArrayList;
 
 public class DatosSensoresController {
@@ -20,8 +22,7 @@ public class DatosSensoresController {
         humedadeslimites = new ArrayList<>();
 
         // Obtener la zona del usuario logueado
-        idZonaActual = SesionController.obtenerIdZonaUsuario(SesionController.getUsuarioLogueado().getId());
-
+        idZonaActual = UsuarioDAO.obtenerIdZonaPorUsuario(SesionController.getUsuarioLogueado().getId());
         cargarDatosDesdeBaseDeDatos(idZonaActual);
         // Verificar que los datos se están cargando correctamente
         System.out.println("Temperaturas cargadas: " + listaTemperaturas.size());

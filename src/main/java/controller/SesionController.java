@@ -24,9 +24,4 @@ public class SesionController {
         usuarioLogueado = null;
     }
 
-    public static int obtenerIdZonaUsuario(int userId) {
-
-        return -1; // Si no se encuentra, devuelve -1
-    }
-
 }

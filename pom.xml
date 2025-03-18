@@ -32,11 +32,23 @@
             <version>2.10.1</version>
         </dependency>
 
+        <dependency>
+            <groupId>com.zaxxer</groupId>
+            <artifactId>HikariCP</artifactId>
+            <version>5.0.1</version>
+        </dependency>
+
+
         <!-- MariaDB Java Client (para usar URL jdbc:mariadb://) -->
         <dependency>
             <groupId>org.mariadb.jdbc</groupId>
             <artifactId>mariadb-java-client</artifactId>
             <version>3.0.7</version>
+        </dependency>
+        <dependency>
+            <groupId>com.example</groupId>
+            <artifactId>forestshield</artifactId>
+            <version>1.0</version>
         </dependency>
     </dependencies>
 

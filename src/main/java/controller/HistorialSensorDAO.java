@@ -10,20 +10,20 @@ import java.util.List;
 public class HistorialSensorDAO {
     private static final String URL = "jdbc:mariadb://localhost:3306/forest_shield";
     private static final String USER = "root";
-    private static final String PASSWORD = "123456";
+    private static final String PASSWORD = "";
 
     // Obtener todos los registros de sensores por zona
     public static List<HistorialSensor> obtenerHistorialPorZona(int idZona) {
         List<HistorialSensor> lista = new ArrayList<>();
         String query = "SELECT * FROM HistorialSensor WHERE idZona = ?";
 
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection conn = DatabaseConection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(query)) {
 
             stmt.setInt(1, idZona);
             try (ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {
-                    HistorialSensor sensor = new HistorialSensor(
+                    lista.add(new HistorialSensor(
                             rs.getInt("IDhistorial"),
                             rs.getInt("idZona"),
                             rs.getString("nombreSensor"),
@@ -31,23 +31,22 @@ public class HistorialSensorDAO {
                             rs.getString("tipo"),
                             rs.getDouble("dato"),
                             rs.getTimestamp("fecha").toLocalDateTime()
-                    );
-                    lista.add(sensor);
+                    ));
                 }
             }
-
         } catch (SQLException e) {
             System.err.println("Error obteniendo historial de sensores: " + e.getMessage());
         }
         return lista;
     }
 
+
     // Obtener valores límite de sensores por zona
     public static List<HistorialSensor> obtenerHistorialLimitePorZona(int idZona) {
         List<HistorialSensor> lista = new ArrayList<>();
         String query = "SELECT * FROM HistorialSensor WHERE idZona = ? AND umbral > 0";
 
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection conn = DatabaseConection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(query)) {
 
             stmt.setInt(1, idZona);
@@ -75,7 +74,7 @@ public class HistorialSensorDAO {
     public static void insertarHistorial(int idZona, String tipo, double dato, LocalDateTime fechaHora) {
         String query = "INSERT INTO HistorialSensor (idZona, nombreSensor, umbral, tipo, dato, fecha) VALUES (?, ?, ?, ?, ?, ?)";
 
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection conn = DatabaseConection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(query)) {
 
             stmt.setInt(1, idZona);
@@ -95,7 +94,7 @@ public class HistorialSensorDAO {
     public static HistorialSensor obtenerUltimaTemperaturaPorZona(int idZona) {
         String query = "SELECT * FROM HistorialSensor WHERE tipo = 'temperatura' AND idZona = ? ORDER BY fecha DESC LIMIT 1";
 
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection conn = DatabaseConection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(query)) {
 
             stmt.setInt(1, idZona);
@@ -120,7 +119,7 @@ public class HistorialSensorDAO {
     public static HistorialSensor obtenerMayorTemperaturaPorZona(int idZona) {
         String query = "SELECT * FROM HistorialSensor WHERE tipo = 'temperatura' AND idZona = ? ORDER BY dato DESC LIMIT 1";
 
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection conn = DatabaseConection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(query)) {
 
             stmt.setInt(1, idZona);
@@ -145,7 +144,7 @@ public class HistorialSensorDAO {
     public static HistorialSensor obtenerUltimaHumedadPorZona(int idZona) {
         String query = "SELECT * FROM HistorialSensor WHERE tipo = 'humedad' AND idZona = ? ORDER BY fecha DESC LIMIT 1";
 
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection conn = DatabaseConection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(query)) {
 
             stmt.setInt(1, idZona);
@@ -172,7 +171,7 @@ public class HistorialSensorDAO {
         List<HistorialSensor> lista = new ArrayList<>();
         String query = "SELECT * FROM HistorialSensor WHERE tipo = 'temperatura' AND idZona = ?";
 
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection conn = DatabaseConection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(query)) {
 
             stmt.setInt(1, idZona);
@@ -202,7 +201,7 @@ public class HistorialSensorDAO {
         List<HistorialSensor> lista = new ArrayList<>();
         String query = "SELECT * FROM HistorialSensor WHERE tipo = 'humedad' AND idZona = ?";
 
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection conn = DatabaseConection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(query)) {
 
             stmt.setInt(1, idZona);

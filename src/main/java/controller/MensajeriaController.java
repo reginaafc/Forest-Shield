@@ -21,6 +21,7 @@ import model.Usuario;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 public class MensajeriaController {
@@ -61,8 +62,7 @@ public class MensajeriaController {
 
     private Usuario usuarioLogueado;
     private Usuario usuarioSeleccionado;
-
-    private Rectangle recTopRecents, recTopDm, recBackDm;
+    private List<Usuario> cacheUsuarios = new ArrayList<>();
 
 
     @FXML
@@ -75,75 +75,19 @@ public class MensajeriaController {
         String ubicacionLogueado = ZonaDAO.obtenerNombreZonaPorId(idZonaLogueado);
 
 
-        // Cargar la lista de usuarios desde la base de datos
-        List<Usuario> usuarios = UsuarioDAO.obtenerUsuarios();
+        // Carga de usuarios en segundo plano
+        new Thread(() -> {
+            cacheUsuarios = UsuarioDAO.obtenerUsuarios(); // Cargar en caché
 
-        // Obtener el idZona del usuario logueado
-        int idZonaLogueado = usuarioLogueado.getIdZona();
-        String ubicacionLogueado = ZonaDAO.obtenerNombreZonaPorId(idZonaLogueado);
+            List<Usuario> usuariosFiltrados = cacheUsuarios.stream()
+                    .filter(usuario -> !usuario.getEmail().equals(usuarioLogueado.getEmail())) // No incluir al logueado
+                    .filter(usuario -> usuario.getRol().equals("GUARDIA") || usuario.getRol().equals("ADMIN"))
+                    .filter(usuario -> usuario.getNombre().equals("1") ||
+                            ZonaDAO.obtenerNombreZonaPorId(usuario.getIdZona()).equals(ubicacionLogueado))
+                    .toList();
 
-        // Cargar la lista de usuarios desde la base de datos
-        List<Usuario> usuarios = UsuarioDAO.obtenerUsuarios();
-        System.out.println("Usuarios obtenidos: " + usuarios.size()); // Depuración
-
-        // Agregar sólo los usuarios que cumplen con los requisitos
-        for (Usuario usuario : usuarios) {
-
-            // Excluir al usuario logueado
-            if (usuario.getEmail().equals(usuarioLogueado.getEmail())) continue;
-
-            // Obtener la zona del usuario
-            int idZonaUsuario = usuario.getIdZona();
-            String ubicacionUsuario = ZonaDAO.obtenerNombreZonaPorId(idZonaUsuario);
-            //System.out.println("Ubi" + ubicacionUsuario); // Depuración
-
-            // Verificar si el usuario cumple con los criterios
-            boolean esAdminPremium = usuarioLogueado.getNombre().equals("1"); // Es el admin general, tiene acceso a todo
-            boolean mismaProvincia = ubicacionUsuario.equals(ubicacionLogueado); // Comparar con la zona del usuario logueado
-            boolean esAdminOGuardia = usuario.getRol().equals("GUARDIA") || usuario.getRol().equals("ADMIN");
-
-            // Si el usuario es válido, añadirlo a la lista
-            if ((esAdminPremium || mismaProvincia) && esAdminOGuardia) {
-                // Crear un botón para cada usuario
-                Button btnUsuario = new Button(usuario.getNombre() + " (" + usuario.getRol() + ")");
-                //System.out.println("Añadiendo botón para usuario: " + usuario.getNombre()); // Depuración
-
-            int idZonaUsuario = usuario.getIdZona();
-            String ubicacionUsuario = ZonaDAO.obtenerNombreZonaPorId(idZonaUsuario);
-
-            boolean esAdminPremium = usuario.getNombre().equals("1"); // Es el admin general, tiene acceso a todo
-            boolean mismaProvincia = ubicacionUsuario.equals(ubicacionLogueado);
-            boolean esAdminOGuardia = usuario.getRol().equals("Guardia Forestal") || usuario.getRol().equals("Administrador");
-            boolean esDiferenteUsuario = !usuario.getEmail().equals(usuarioLogueado.getEmail());
-
-            // Determinar si se debe agregar el usuario
-            if ((esAdminPremium || mismaProvincia) && esAdminOGuardia && esDiferenteUsuario) {
-                // Crear un botón para cada usuario
-                Button btnUsuario = new Button(usuario.getNombre() + " (" + usuario.getRol() + ")");
-
-
-                // Formato de botones
-                btnUsuario.setPrefWidth(600);
-                btnUsuario.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
-                btnUsuario.setStyle("-fx-background-color: #ffffff; -fx-text-fill: #000000; -fx-effect: null;");
-
-                // Cargar chat al hacer clic en el botón
-                btnUsuario.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> cargarConversacion(usuario));
-
-
-                // Asignar el icono de usuario al botón
-                ImageView icono = new ImageView(new Image(getClass().getResourceAsStream("/Images/user.png")));
-                icono.setFitHeight(25);
-                icono.setFitWidth(37);
-
-                // Establecer el icono y el texto en el botón
-                btnUsuario.setGraphic(icono);
-                btnUsuario.setOnMouseClicked(event -> cargarConversacion(usuario));
-
-                // Agregar el botón al VBox
-                vBox.getChildren().add(btnUsuario);
-            }
-        }
+            Platform.runLater(() -> mostrarUsuarios(usuariosFiltrados));
+        }).start();
 
         Platform.runLater(() -> adjustLayout(rootPane.getWidth(), rootPane.getHeight()));
         rootPane.widthProperty().addListener((obs, oldVal, newVal) -> adjustLayout(newVal.doubleValue(), rootPane.getHeight()));
@@ -154,47 +98,22 @@ public class MensajeriaController {
 
     }
 
+    private void mostrarUsuarios(List<Usuario> usuarios) {
+        vBox.getChildren().clear();
+        for (Usuario usuario : usuarios) {
+            Button btnUsuario = new Button(usuario.getNombre() + " (" + usuario.getRol() + ")");
+            btnUsuario.setPrefWidth(600);
+            btnUsuario.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
+            btnUsuario.setStyle("-fx-background-color: #ffffff; -fx-text-fill: #000000;");
 
-    private void adjustLayout(double width, double height) {
-        // Ajusta la imagen de fondo para cubrir toda la ventana
-        ImageView backgroundImage = (ImageView) rootPane.lookup("#backgroundImage");
-        if (backgroundImage != null) {
-            backgroundImage.setFitWidth(width);
-            backgroundImage.setFitHeight(height);
+            ImageView icono = new ImageView(new Image(getClass().getResourceAsStream("/Images/user.png")));
+            icono.setFitHeight(25);
+            icono.setFitWidth(37);
+            btnUsuario.setGraphic(icono);
+            btnUsuario.setOnMouseClicked(event -> cargarConversacion(usuario));
+
+            vBox.getChildren().add(btnUsuario);
         }
-
-        // Ajusta el logo en la esquina inferior derecha
-        ImageView logoImage = (ImageView) rootPane.lookup("#logoImage");
-        if (logoImage != null) {
-            logoImage.setLayoutX(width - logoImage.getFitWidth() - 10); // 10px de margen
-            logoImage.setLayoutY(height - logoImage.getFitHeight() - 10); // 10px de margen
-        }
-
-
-        // Asegurar que boxIzq y boxDcha se distribuyan equitativamente
-        boxIzq.setPrefWidth(width / 2 - 30); // Espacio para margen
-        boxDcha.setPrefWidth(width / 2 - 30);
-
-        double vBoxHeight = height - 70;
-        boxIzq.setPrefHeight(vBoxHeight); // Ajusta altura dinámica
-        boxDcha.setPrefHeight(vBoxHeight);
-
-        // Centrar dinámicamente
-        AnchorPane.setLeftAnchor(boxIzq, 20.0);
-        AnchorPane.setRightAnchor(boxDcha, 20.0);
-
-        // Ajustar dinámicamente las posiciones
-        AnchorPane.setTopAnchor(boxIzq, 50.0);
-        AnchorPane.setBottomAnchor(boxIzq, 20.0);
-
-        AnchorPane.setTopAnchor(boxDcha, 50.0);
-        AnchorPane.setBottomAnchor(boxDcha, 20.0);
-
-        // Ajustar la posición de recTopRecents y recTopDm
-        recTopRecents.setWidth(boxIzq.getPrefWidth());
-        recTopDm.setWidth(boxDcha.getPrefWidth());
-        recBackDm.setWidth(boxDcha.getPrefWidth());
-        recBackDm.setHeight(boxDcha.getPrefHeight() - 70);
     }
 
 
@@ -250,10 +169,35 @@ public class MensajeriaController {
         this.usuarioSeleccionado = usuario;
         nombreChat.setText(usuario.getNombre());
         vBoxMensajes.getChildren().clear();
-        List<Mensaje> mensajes = MensajeDAO.getHistorialMensajes(usuarioLogueado.getId(), usuario.getId());
 
+        // Carga de mensajes en segundo plano para no bloquear la UI
+        new Thread(() -> {
+            List<Mensaje> mensajes = MensajeDAO.getHistorialMensajes(usuarioLogueado.getId(), usuario.getId());
+            Platform.runLater(() -> {
+                for (Mensaje mensaje : mensajes) {
+                    agregarMensajeUI(mensaje);
+                }
+            });
+        }).start();
+    }
+
+
+
+    public void cargarMensajesEnSegundoPlano(int idUsuario1, int idUsuario2) {
+        new Thread(() -> {
+            List<Mensaje> mensajes = MensajeDAO.getHistorialMensajes(idUsuario1, idUsuario2);
+            Platform.runLater(() -> mostrarMensajes(mensajes));
+        }).start();
+    }
+
+
+    private void mostrarMensajes(List<Mensaje> mensajes) {
+        vBoxMensajes.getChildren().clear();
         for (Mensaje mensaje : mensajes) {
-            agregarMensajeUI(mensaje);
+            Label mensajeLabel = new Label(mensaje.getContenido());
+            mensajeLabel.setStyle("-fx-background-color: #FFFDFD66; -fx-padding: 5px;");
+            mensajeLabel.setWrapText(true);
+            vBoxMensajes.getChildren().add(mensajeLabel);
         }
     }
 
@@ -269,10 +213,15 @@ public class MensajeriaController {
     private void handleEnviarMensaje() {
         if (usuarioSeleccionado != null && !textAreaMensaje.getText().trim().isEmpty()) {
             String contenido = textAreaMensaje.getText().trim();
+            textAreaMensaje.clear(); // Limpiar de inmediato para mejorar la experiencia de usuario
+
             Mensaje mensaje = new Mensaje(0, usuarioLogueado.getId(), usuarioSeleccionado.getId(), contenido, LocalDateTime.now());
-            MensajeDAO.insertMensaje(mensaje);
-            agregarMensajeUI(mensaje);
-            textAreaMensaje.clear();
+            agregarMensajeUI(mensaje); // Agregar el mensaje de inmediato a la UI
+
+            // Guardar mensaje en la BD en un hilo separado
+            new Thread(() -> MensajeDAO.insertMensaje(mensaje)).start();
         }
     }
+
+
 }
