@@ -16,8 +16,10 @@ public class ZonaDAO {
         String query = "SELECT ID FROM Zona WHERE nombre = ?";
 
         try (Connection conn = DatabaseConection.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(query);
-             ResultSet rs = stmt.executeQuery()) { // Asegurar que el ResultSet también se cierre
+             PreparedStatement stmt = conn.prepareStatement(query)) {
+
+            stmt.setString(1, nombreZona); // Establecer el parámetro correctamente
+            ResultSet rs = stmt.executeQuery(); // Ejecutar consulta
 
             if (rs.next()) {
                 return rs.getInt("ID");
@@ -28,6 +30,7 @@ public class ZonaDAO {
         }
         return -1; // Si no se encuentra, devolver -1
     }
+
 
 
     public static List<String> obtenerNombresDeZonas() {
@@ -96,6 +99,8 @@ public class ZonaDAO {
 
         return "Sin Zona";  // Si no se encuentra la zona, mostrar "Sin Zona"
     }
+
+
 
 
 }

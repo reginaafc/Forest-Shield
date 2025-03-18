@@ -50,6 +50,7 @@ public class GestionarUsuarioController {
 
 
     public void initialize() throws IOException {
+        cargarZonas();
         lblDatosUsuario.setText(SesionController.getUsuarioLogueado().getRol() + ": " + SesionController.getUsuarioLogueado().getNombre()); // Cambiar por el nombre del usuario logueado
         Platform.runLater(() -> adjustLayout(rootPane.getWidth(), rootPane.getHeight()));
         rootPane.widthProperty().addListener((obs, oldVal, newVal) -> adjustLayout(newVal.doubleValue(), rootPane.getHeight()));
@@ -73,16 +74,21 @@ public class GestionarUsuarioController {
             return;
         }
 
-        // Obtener el ID de la zona seleccionada
+        // Verificar que se haya seleccionado una zona
         String nombreZona = txtUbicacion.getValue();
-        int idZona = ZonaDAO.obtenerIdZonaPorNombre(nombreZona);
+        if (nombreZona == null || nombreZona.trim().isEmpty()) {
+            mostrarAlerta("Error: Debe seleccionar una zona.");
+            return;
+        }
 
+        // Obtener el ID de la zona seleccionada
+        int idZona = ZonaDAO.obtenerIdZonaPorNombre(nombreZona);
         if (idZona == -1) {
             System.err.println("Error: No se encontró la zona seleccionada.");
             return;
         }
 
-        // Crear usuario sin ID (se auto-generará en la BD)
+        // Crear usuario
         Usuario nuevoUsuario = new Usuario(
                 0, // ID auto-generado
                 txtNombreUsuario.getText(),
@@ -91,13 +97,14 @@ public class GestionarUsuarioController {
                 txtPasswordUsuario.getText()
         );
 
-        // Guardar en la base de datos y asignar zona
+        // Guardar usuario y asignar zona
         UsuarioDAO.insertarUsuario(nuevoUsuario, idZona);
 
-        // Limpiar campos y recargar la lista de usuarios
+        // Limpiar y recargar usuarios
         limpiarCampos();
         cargarUsuarios();
     }
+
 
 
     // Obtener ID de zona desde la UI
@@ -164,6 +171,7 @@ public class GestionarUsuarioController {
     private void eliminarUsuario(Usuario usuario) {
         UsuarioDAO.eliminarUsuario(usuario.getId());
         cargarUsuarios();
+        limpiarCampos();
     }
 
     @FXML
