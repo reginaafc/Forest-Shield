@@ -100,6 +100,7 @@ public class RegisterController {
             if (usuarioExistente != null) {
                 lblError.setText("El correo ya está registrado.");
                 lblError.setVisible(true);
+
                 System.out.println("El correo ya está registrado.");
                 return;
             }

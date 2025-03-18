@@ -276,9 +276,9 @@ public class DasboardGuardiaController {
         humedadSeries.setName("Humedad");
 
         // Cargar los datos de humedad en la serie
-        for (int i = 0; i < datosManager.getHumedades().size(); i++) {
+        for (int i = 0; i < datosManager.getListaHumedades().size(); i++) {
             String fecha = "Día " + (i + 1);  // Puede cambiarse según el formato que desees
-            int humedad = datosManager.getHumedades().get(i);
+            int humedad = datosManager.getListaHumedades().get(i);
 
             humedadSeries.getData().add(new XYChart.Data<>(fecha, humedad));
         }
@@ -303,9 +303,9 @@ public class DasboardGuardiaController {
         temperaturaSeries.setName("Temperatura");
 
         // Cargar los datos de temperatura en la serie
-        for (int i = 0; i < datosManager.getTemperaturas().size(); i++) {
+        for (int i = 0; i < datosManager.getListaTemperaturas().size(); i++) {
             String fecha = "Día " + (i + 1);  // Etiqueta para el eje X
-            int temperatura = datosManager.getTemperaturas().get(i);
+            int temperatura = datosManager.getListaTemperaturas().get(i);
 
             temperaturaSeries.getData().add(new XYChart.Data<>(fecha, temperatura));
         }

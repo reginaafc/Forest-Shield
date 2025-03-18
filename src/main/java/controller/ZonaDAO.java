@@ -11,12 +11,15 @@ public class ZonaDAO {
     private static final String USER = "root";
     private static final String PASSWORD = "";
 
+
     public static int obtenerIdZonaPorNombre(String nombreZona) {
         String query = "SELECT ID FROM Zona WHERE nombre = ?";
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
+
+        try (Connection conn = DatabaseConection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(query)) {
-            stmt.setString(1, nombreZona);
-            ResultSet rs = stmt.executeQuery();
+
+            stmt.setString(1, nombreZona); // Establecer el parámetro correctamente
+            ResultSet rs = stmt.executeQuery(); // Ejecutar consulta
 
             if (rs.next()) {
                 return rs.getInt("ID");
@@ -28,11 +31,13 @@ public class ZonaDAO {
         return -1; // Si no se encuentra, devolver -1
     }
 
+
+
     public static List<String> obtenerNombresDeZonas() {
         List<String> zonas = new ArrayList<>();
         String query = "SELECT nombre FROM Zona";
 
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection conn = DatabaseConection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(query);
              ResultSet rs = stmt.executeQuery()) {
 
@@ -50,7 +55,7 @@ public class ZonaDAO {
         List<HistorialSensor> historial = new ArrayList<>();
         String query = "SELECT * FROM HistorialSensor WHERE idZona = ? ORDER BY fecha DESC";
 
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection conn = DatabaseConection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(query)) {
 
             stmt.setInt(1, idZona);
@@ -78,7 +83,7 @@ public class ZonaDAO {
     public static String obtenerNombreZonaPorId(int idZona) {
         String query = "SELECT nombre FROM Zona WHERE ID = ?";
 
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection conn = DatabaseConection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(query)) {
 
             stmt.setInt(1, idZona);
@@ -95,9 +100,7 @@ public class ZonaDAO {
         return "Sin Zona";  // Si no se encuentra la zona, mostrar "Sin Zona"
     }
 
-    public static int obtenerIdZonaPorUsuario(int idUsuario) {
 
-        return -1; // Si no se encuentra la zona, devolver -1
-    }
+
 
 }

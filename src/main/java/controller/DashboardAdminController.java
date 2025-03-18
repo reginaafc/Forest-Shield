@@ -80,7 +80,7 @@ public class DashboardAdminController {
      * Actualiza la opacidad de los rectángulos en función de las condiciones.
      */
     public void actualizarIndicadores() {
-        DatosSensoresController datosController = DatosSensoresController.getInstance();
+        DatosSensoresController datosController = DatosSensoresController.getInstance(); // Utiliza el método getInstance
 
         // Últimos valores del guardia
         Integer temperaturaLimite = datosController.obtenerUltimaTemperaturalimite();
@@ -113,6 +113,7 @@ public class DashboardAdminController {
             }
         });
     }
+
 
     /**
      * Activa el modo de alerta.
