@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
+
+<!-- Pantalla principal del Dashboard para el Administrador Privilegiado -->
+<AnchorPane fx:id="root" maxHeight="-Infinity" stylesheets="@styles.css" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DashboardPrivilegiadoAdminController">
+   <children>
+
+      <!-- Imagen de fondo -->
+      <ImageView fx:id="backgroundImage" layoutX="0" layoutY="0" pickOnBounds="true" preserveRatio="false">
+         <image>
+            <Image url="@../Images/fondo.png" />
+         </image>
+         <!-- Anclajes para expandir la imagen al fondo -->
+         <AnchorPane.topAnchor>0.0</AnchorPane.topAnchor>
+         <AnchorPane.bottomAnchor>0.0</AnchorPane.bottomAnchor>
+         <AnchorPane.leftAnchor>0.0</AnchorPane.leftAnchor>
+         <AnchorPane.rightAnchor>0.0</AnchorPane.rightAnchor>
+      </ImageView>
+
+      <!-- Logotipo en la esquina inferior derecha -->
+      <ImageView fx:id="logoIcon" styleClass="logo-icon"
+                 AnchorPane.rightAnchor="20.0"
+                 AnchorPane.bottomAnchor="20.0">
+         <image>
+            <Image url="@../Images/logo.png" />
+         </image>
+      </ImageView>
+
+      <!-- Barra lateral -->
+      <VBox fx:id="sideBar" styleClass="barra-lateral"
+            AnchorPane.topAnchor="0.0"
+            AnchorPane.bottomAnchor="0.0"
+            AnchorPane.leftAnchor="0.0" spacing="20" alignment="CENTER" >
+
+         <!-- Espaciador para empujar los elementos al centro -->
+         <Pane VBox.vgrow="always" />
+         <!-- Icono de mensajería -->
+         <ImageView styleClass="side-bar-image" pickOnBounds="true" fx:id="imvwMensajeria" fitHeight="36.0" fitWidth="32.0" layoutX="6.0" layoutY="319.0" onMouseClicked="#navegar">
+            <image>
+               <Image url="@../Images/mensaje.png" />
+            </image>
+         </ImageView>
+         <!-- Icono de dashboard privilegiado -->
+         <ImageView styleClass="side-bar-image" fx:id="imvwDashboardPrivilegiado" fitHeight="35.0" fitWidth="32.0" pickOnBounds="false" style="-fx-background-color: rgba(128, 128, 128, 0.5); -fx-opacity: 0.5;">
+            <image>
+               <Image url="@../Images/stats.png" />
+            </image>
+         </ImageView>
+         <!-- Icono de gestión de usuarios -->
+         <ImageView styleClass="side-bar-image" pickOnBounds="true" fx:id="imvwGestionarUsuario" fitHeight="35.0" fitWidth="32.0" layoutX="6.0" layoutY="237.0" onMouseClicked="#navegar">
+            <image>
+               <Image url="@../Images/add.png" />
+            </image>
+         </ImageView>
+         <!-- Icono de gestión de sensores -->
+         <ImageView styleClass="side-bar-image" pickOnBounds="true" fx:id="imvwGestionarSensores" fitHeight="35.0" fitWidth="32.0" layoutX="6.0" layoutY="237.0" onMouseClicked="#navegar">
+            <image>
+               <Image url="@../Images/sensor.png" />
+            </image>
+         </ImageView>
+         <!-- Icono de inicio -->
+         <ImageView fx:id="imvwDashboard" fitHeight="35.0" fitWidth="32.0" pickOnBounds="true" styleClass="side-bar-image" onMouseClicked="#navegar">
+            <image>
+               <Image url="@../Images/home.png" />
+            </image>
+         </ImageView>
+      </VBox>
+
+      <!-- Barra superior -->
+      <VBox fx:id="topBar" styleClass="barra-superior" prefHeight="44.0"
+            AnchorPane.topAnchor="0.0"
+            AnchorPane.leftAnchor="0.0"
+            AnchorPane.rightAnchor="0.0">
+         <!-- Contenido opcional de la barra -->
+         <HBox spacing="10" alignment="CENTER" styleClass="top-bar-content">
+            <!-- Titulo a la izquierda -->
+            <Label styleClass="top-bar-text" text="FOREST SHIELD">
+               <font>
+                  <Font name="Academy Engraved LET Plain:1.0" size="30.0" />
+               </font>
+            </Label>
+            <!-- Espaciador para empujar el ícono a la derecha -->
+            <Pane HBox.hgrow="ALWAYS" />
+            <!-- Información del usuario -->
+            <Label styleClass="top-bar-dat" fx:id="lblDatosUsuario" alignment="CENTER_RIGHT" text="Admin" textAlignment="RIGHT">
+               <font>
+                  <Font size="15.0" />
+               </font>
+            </Label>
+            <!-- Ícono de usuario a la derecha -->
+            <ImageView styleClass="top-bar-icon" fx:id="imvwDatosUsuario" fitHeight="27.0" fitWidth="44.0" layoutX="552.0" layoutY="9.0" pickOnBounds="true" onMouseClicked="#navegar">
+               <image>
+                  <Image url="@../Images/user.png" />
+               </image>
+            </ImageView>
+         </HBox>
+      </VBox>
+
+      <!-- Área de contenido a la izquierda -->
+      <GridPane fx:id="panelIzq" layoutX="73.0" layoutY="80.0" prefHeight="300.0" prefWidth="250.0"
+                AnchorPane.leftAnchor="90.0" AnchorPane.topAnchor="64.0" AnchorPane.bottomAnchor="0"
+                hgap="10" vgap="0">
+         <children>
+            <!-- Primer VBox con Información de Sensores -->
+            <VBox styleClass="responsive-rectangle" GridPane.rowIndex="0" alignment="CENTER">
+               <!-- Título -->
+               <VBox alignment="CENTER" spacing="20"
+                     style="-fx-background-color: rgba(226, 223, 215, 0.8); -fx-padding: 15px; -fx-background-radius: 10px 10px 0 0;">
+                  <Label style="-fx-font-family: 'Inter'; -fx-font-weight: bold; -fx-font-size: 18px;
+                            -fx-letter-spacing: 2%; -fx-text-fill: #000000;"
+                         text="Sensores:" />
+               </VBox>
+
+               <!-- Contenedor principal de sensores -->
+               <VBox alignment="CENTER" prefHeight="100.0" prefWidth="250.0" spacing="20"
+                     style="-fx-background-color: rgba(211, 207, 196, 0.8); -fx-padding: 5px; -fx-background-radius: 0 0 10px 10px;">
+                  <VBox alignment="CENTER" spacing="10" style="-fx-padding: 25px;">
+                     <children>
+                        <GridPane layoutY="150.0">
+                           <columnConstraints>
+                              <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
+                           </columnConstraints>
+                        </GridPane>
+                        <!-- Lista de Sensores Inactivos -->
+                        <SplitMenuButton layoutY="1.0" mnemonicParsing="false" popupSide="LEFT" prefHeight="27.0" prefWidth="235.0" style="-fx-background-color: white; -fx-background-radius: 10px;" text="Sensores inactivos">
+                           <items>
+                              <MenuItem mnemonicParsing="false" text="Action 1" />
+                              <MenuItem mnemonicParsing="false" text="Action 2" />
+                           </items>
+                           <font>
+                              <Font name="Yu Gothic UI Semibold" size="12.0" />
+                           </font>
+                        </SplitMenuButton>
+                        <!-- Lista de Sensores Disponibles -->
+                        <SplitMenuButton layoutY="37.0" mnemonicParsing="false" popupSide="LEFT" prefHeight="27.0" prefWidth="235.0" style="-fx-background-color: white; -fx-background-radius: 10px;" text="Sensores disponibles">
+                           <items>
+                              <MenuItem mnemonicParsing="false" text="Action 1" />
+                              <MenuItem mnemonicParsing="false" text="Action 2" />
+                           </items>
+                           <font>
+                              <Font name="Yu Gothic UI Semibold" size="12.0" />
+                           </font>
+                        </SplitMenuButton>
+                     </children>
+                  </VBox>
+               </VBox>
+            </VBox>
+
+            <!-- Segundo VBox con ultimos datos recibidos -->
+            <VBox styleClass="responsive-rectangle" GridPane.rowIndex="1" alignment="CENTER">
+               <!-- Título -->
+               <VBox alignment="CENTER" spacing="20"
+                     style="-fx-background-color: rgba(226, 223, 215, 0.8); -fx-padding: 15px; -fx-background-radius: 10px 10px 0 0;">
+                  <Label style="-fx-font-family: 'Inter'; -fx-font-weight: bold; -fx-font-size: 18px;
+                            -fx-letter-spacing: 2%; -fx-text-fill: #000000;"
+                         text="Últimos datos recibidos:" />
+               </VBox>
+
+               <!-- Contenedor principal -->
+               <VBox alignment="CENTER" prefHeight="100.0" prefWidth="250.0" spacing="20"
+                     style="-fx-background-color: rgba(211, 207, 196, 0.8); -fx-padding: 5px; -fx-background-radius: 0 0 10px 10px;">
+                  <ScrollPane fx:id="scrollPaneUltimosDatos" layoutX="68.0" layoutY="240.0" prefHeight="130.0" prefWidth="249.0" fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="ALWAYS">
+                     <content>
+                        <VBox fx:id="vboxUltimosDatos" spacing="10.0" style="-fx-padding: 10;">
+                           <!-- Elementos de datos dinámicos -->
+                           <Pane opacity="0.94" prefHeight="49.0" prefWidth="221.0" style="-fx-background-color: #FFFDFD66; -fx-background-radius: 10px;">
+                              <children>
+                                 <ImageView fitHeight="36.0" fitWidth="38.0" layoutY="10.0">
+                                    <image>
+                                       <Image url="@../Images/alerta.png" />
+                                    </image>
+                                 </ImageView>
+                                 <Label layoutX="38.0" layoutY="8.0" prefHeight="36.0" prefWidth="167.0" text="Sensor 1 registró 11º a las 18:43hrs" />
+                              </children>
+                           </Pane>
+                           <Pane opacity="0.94" prefHeight="49.0" prefWidth="221.0" style="-fx-background-color: #FFFDFD66; -fx-background-radius: 10px;">
+                              <children>
+                                 <ImageView fitHeight="36.0" fitWidth="38.0" layoutY="10.0">
+                                    <image>
+                                       <Image url="@../Images/alerta.png" />
+                                    </image>
+                                 </ImageView>
+                                 <Label layoutX="38.0" layoutY="8.0" prefHeight="36.0" prefWidth="167.0" text="Sensor 2 registró 12º a las 18:43hrs" />
+                              </children>
+                           </Pane>
+                           <Pane opacity="0.94" prefHeight="49.0" prefWidth="221.0" style="-fx-background-color: #FFFDFD66; -fx-background-radius: 10px;">
+                              <children>
+                                 <ImageView fitHeight="36.0" fitWidth="38.0" layoutY="10.0">
+                                    <image>
+                                       <Image url="@../Images/alerta.png" />
+                                    </image>
+                                 </ImageView>
+                                 <Label layoutX="38.0" layoutY="8.0" prefHeight="36.0" prefWidth="167.0" text="Sensor 3 registró 13º a las 18:43hrs" />
+                              </children>
+                           </Pane>
+                        </VBox>
+                     </content>
+                  </ScrollPane>
+               </VBox>
+            </VBox>
+         </children>
+      </GridPane>
+
+      <!-- Área de contenido a la derecha -->
+      <VBox fx:id="rightResponsiveArea" alignment="CENTER" style=" -fx-background-radius: 20px; -fx-padding: 10px;" AnchorPane.leftAnchor="65.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="15.0">
+         <!-- Rectángulo de Riesgo de Incendio -->
+         <VBox styleClass="responsive-rectangle">
+            <VBox alignment="CENTER" spacing="20" style="-fx-background-color: rgba(209, 214, 206, 0.8); -fx-background-radius: 10px; -fx-padding: 15px;">
+               <Label style="-fx-font-family: 'Inter'; -fx-font-weight: bold; -fx-font-size: 18px; -fx-letter-spacing: 2%; -fx-text-fill: #1E1E1E;" text="Historial de cambios" />
+            </VBox>
+
+            <VBox alignment="CENTER" spacing="20" style="-fx-background-color: rgba(195, 207, 188, 0.8); -fx-background-radius: 10px; -fx-padding: 5px;">
+               <ScrollPane layoutX="334.0" layoutY="121.0" prefHeight="138.0" prefWidth="235.0" fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="ALWAYS">
+                  <content>
+                     <VBox fx:id="vboxHistorialCambios" spacing="10.0" style="-fx-padding: 10;">
+                        <!-- Los elementos del historial de cambios se agregarán dinámicamente aquí -->
+                     </VBox>
+                  </content>
+               </ScrollPane>
+            </VBox>
+         </VBox>
+      </VBox>
+   </children>
+</AnchorPane>

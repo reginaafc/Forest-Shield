@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.paint.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
+
+<!-- Pantalla de mensajería -->
+<AnchorPane fx:id="rootPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.MensajeriaController">
+   <children>
+      <!-- Imagen de fondo que cubre toda la pantalla -->
+      <ImageView fx:id="backgroundImage" layoutX="0" layoutY="0" pickOnBounds="true" preserveRatio="false">
+         <image>
+            <Image url="@../Images/fondo.png" />
+         </image>
+      </ImageView>
+      <!-- Logotipo -->
+      <ImageView fx:id="logoImage" fitHeight="69.0" fitWidth="76.0" layoutX="523.0" layoutY="323.0" opacity="0.62" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../Images/logo.png" />
+         </image>
+      </ImageView>
+      <!-- Botón para regresar (back) ubicado en la parte superior izquierda -->
+      <ImageView fx:id="imvwBack" fitHeight="30.0" fitWidth="30.0" layoutX="14.0" layoutY="14.0" onMouseClicked="#navegar" pickOnBounds="true">
+         <image>
+            <Image url="@../Images/back.png" />
+         </image>
+      </ImageView>
+      <!-- Panel derecho para el contenido del chat -->
+      <VBox fx:id="boxDcha" AnchorPane.topAnchor="50.0" AnchorPane.rightAnchor="20.0" AnchorPane.bottomAnchor="20.0">
+         <!-- Barra superior del chat con información del usuario -->
+         <StackPane>
+            <!-- Fondo de la barra superior -->
+            <Rectangle fx:id="recTopDm" arcHeight="5.0" arcWidth="5.0" fill="#596b4e91" height="45.0" stroke="WHITE" width="250.0" />
+            <!-- Contenido de la barra superior -->
+            <HBox alignment="CENTER_LEFT" spacing="10" layoutY="10.0">
+               <!-- Ícono de usuario -->
+               <ImageView fitHeight="25.0" fitWidth="39.0">
+                  <image>
+                     <Image url="@../Images/user.png" />
+                  </image>
+               </ImageView>
+               <!-- Nombre del chat o del usuario -->
+               <Text fx:id="nombreChat" strokeType="OUTSIDE" strokeWidth="0.0" text=" " wrappingWidth="211.99999451637268">
+                  <font>
+                     <Font name="American Typewriter" size="13.0" />
+                  </font>
+               </Text>
+            </HBox>
+         </StackPane>
+
+         <!-- Área principal del chat con ScrollPane -->
+         <ScrollPane prefHeight="300">
+            <content>
+               <VBox fx:id="vBoxMensajes" spacing="5" />
+            </content>
+         </ScrollPane>
+
+         <!-- Barra inferior para escribir mensajes -->
+         <HBox spacing="10" alignment="CENTER">
+            <!-- Campo de entrada para mensajes -->
+            <TextArea fx:id="textAreaMensaje" promptText="Escribe un mensaje..." prefRowCount="2" wrapText="true" HBox.hgrow="ALWAYS" style="-fx-border-color: #4CAF50; -fx-border-radius: 10px; -fx-background-radius: 10px; -fx-padding: 5px; -fx-margin: 10px;" />
+            <!-- Botón de enviar -->
+            <ImageView fitHeight="30.0" fitWidth="30.0" layoutX="14.0" layoutY="14.0" onMouseClicked="#handleEnviarMensaje" pickOnBounds="true">
+               <image>
+                  <Image url="@../Images/enviar.png" />
+               </image>
+            </ImageView>
+         </HBox>
+      </VBox>
+
+      <!-- Panel izquierdo para los chats recientes -->
+      <VBox fx:id="boxIzq" AnchorPane.topAnchor="50.0" AnchorPane.leftAnchor="20.0" AnchorPane.bottomAnchor="20.0" >
+         <!-- Barra superior del panel izquierdo -->
+         <Rectangle fx:id="recTopRecents" arcHeight="5.0" arcWidth="5.0" fill="#596b4e91" height="45.0" layoutX="32.0" layoutY="37.0" stroke="WHITE" strokeMiterLimit="0.0" strokeType="INSIDE" strokeWidth="0.0" width="212.0" />
+         <!-- Área de chats recientes con scroll -->
+         <ScrollPane fx:id="recBackRecents" hbarPolicy="NEVER" layoutX="32.0" layoutY="81.0" vbarPolicy="AS_NEEDED">
+            <content>
+               <!-- Contenedor para los elementos de chats recientes -->
+               <VBox fx:id="vBox" spacing="10" />
+            </content>
+         </ScrollPane>
+      </VBox>
+   </children>
+</AnchorPane>
