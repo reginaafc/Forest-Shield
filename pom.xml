@@ -3,6 +3,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
+    <!-- 🔥 Agrega esto -->
     <groupId>com.example</groupId>
     <artifactId>forestshield</artifactId>
     <version>1.0</version>
@@ -33,22 +34,22 @@
         </dependency>
 
         <dependency>
+            <groupId>org.mindrot</groupId>
+            <artifactId>jbcrypt</artifactId>
+            <version>0.4</version>
+        </dependency>
+
+        <dependency>
             <groupId>com.zaxxer</groupId>
             <artifactId>HikariCP</artifactId>
             <version>5.0.1</version>
         </dependency>
 
-
-        <!-- MariaDB Java Client (para usar URL jdbc:mariadb://) -->
+        <!-- MariaDB Java Client -->
         <dependency>
             <groupId>org.mariadb.jdbc</groupId>
             <artifactId>mariadb-java-client</artifactId>
             <version>3.0.7</version>
-        </dependency>
-        <dependency>
-            <groupId>com.example</groupId>
-            <artifactId>forestshield</artifactId>
-            <version>1.0</version>
         </dependency>
     </dependencies>
 

@@ -106,15 +106,15 @@ public class LoginController {
         }
 
         // Consultar en la base de datos si el usuario existe
-        Usuario usuario = UsuarioDAO.obtenerUsuarioPorCredenciales(emailIngresado, passwordIngresada);
+        Usuario usuario = UsuarioDAO.obtenerUsuarioPorEmail(emailIngresado);
 
-        if (usuario != null) {
+        if (usuario != null && usuario.verificarPassword(passwordIngresada)) {
             System.out.println("Inicio de sesión exitoso. Tipo de usuario: " + usuario.getRol());
 
             // Guardar sesión
             SesionController.setUsuarioLogueado(usuario);
 
-            // Determinar la pantalla a la que se debe redirigir según el rol del usuario
+            // Redirigir a la pantalla correspondiente
             String fxmlFile = determinarPantallaPorRol(usuario.getRol());
 
             if (!fxmlFile.isEmpty()) {
@@ -125,7 +125,6 @@ public class LoginController {
         } else {
             lblError.setText("Credenciales incorrectas. Verifica tu email y contraseña.");
             lblError.setVisible(true);
-            System.out.println("Credenciales incorrectas.");
         }
     }
 
