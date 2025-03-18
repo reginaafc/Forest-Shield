@@ -92,6 +92,17 @@
          <!-- Formulario -->
          <VBox spacing="10" alignment="CENTER" prefWidth="300"
                style="-fx-background-color: #c3cfbca9; -fx-background-radius: 10; -fx-padding: 20;">
+            <Button fx:id="btnBack" layoutX="10" layoutY="10"
+                    style="-fx-background-color: transparent; -fx-border-color: transparent;"
+                    onMouseClicked="#volver" visible="false">
+               <graphic>
+                  <ImageView fitHeight="35.0" fitWidth="32.0">
+                     <image>
+                        <Image url="@../Images/back.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               </Button>
             <Label fx:id="lblCrearUsuario" text="Crear nuevo usuario" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
             <TextField fx:id="txtNombreUsuario" promptText="Nombre"
                        style="-fx-background-radius: 30; -fx-background-color: #D9D9D9;" />
