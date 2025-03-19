@@ -92,41 +92,42 @@ public class LoginController {
 
     }
 
-
     public void iniciarSesion() throws IOException {
-        // Obtener el correo y la contraseña ingresados por el usuario
         String emailIngresado = txtEmail.getText().trim();
         String passwordIngresada = txtPassword.getText().trim();
 
-        // Validar que los campos no estén vacíos
+        lblError.setVisible(false); // 🔥 Ocultar el mensaje antes de validar
+
         if (emailIngresado.isEmpty() || passwordIngresada.isEmpty()) {
             lblError.setText("Por favor, completa todos los campos.");
             lblError.setVisible(true);
             return;
         }
 
-        // Consultar en la base de datos si el usuario existe
         Usuario usuario = UsuarioDAO.obtenerUsuarioPorEmail(emailIngresado);
 
-        if (usuario != null && usuario.verificarPassword(passwordIngresada)) {
-            System.out.println("Inicio de sesión exitoso. Tipo de usuario: " + usuario.getRol());
+        if (usuario != null) {
+            System.out.println("Contraseña almacenada (hasheada): " + usuario.getPassword());
 
-            // Guardar sesión
-            SesionController.setUsuarioLogueado(usuario);
+            if (usuario.verificarPassword(passwordIngresada)) {
+                System.out.println("Inicio de sesión exitoso. Tipo de usuario: " + usuario.getRol());
+                SesionController.setUsuarioLogueado(usuario);
+                String fxmlFile = determinarPantallaPorRol(usuario.getRol());
 
-            // Redirigir a la pantalla correspondiente
-            String fxmlFile = determinarPantallaPorRol(usuario.getRol());
-
-            if (!fxmlFile.isEmpty()) {
-                PantallasController pc = new PantallasController();
-                Stage stage = (Stage) txtEmail.getScene().getWindow();
-                pc.navegar(fxmlFile, stage);
+                if (!fxmlFile.isEmpty()) {
+                    PantallasController pc = new PantallasController();
+                    Stage stage = (Stage) txtEmail.getScene().getWindow();
+                    pc.navegar(fxmlFile, stage);
+                }
+                return; // 🔥 Si entra aquí, evitamos que muestre el mensaje de error
             }
-        } else {
-            lblError.setText("Credenciales incorrectas. Verifica tu email y contraseña.");
-            lblError.setVisible(true);
         }
+
+        // 🔥 Si llega aquí, significa que el usuario no existe o la contraseña es incorrecta
+        lblError.setText("Credenciales incorrectas. Verifica tu email y contraseña.");
+        lblError.setVisible(true);
     }
+
 
     // Método auxiliar para determinar la pantalla según el rol del usuario
     private String determinarPantallaPorRol(String rol) {

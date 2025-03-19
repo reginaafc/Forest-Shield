@@ -18,7 +18,7 @@ public class Usuario {
         this.nombre = nombre;
         this.rol = rol;
         this.email = email;
-        this.password = hashPassword(password);
+        this.password = password; // 🔥 Ya está hasheada en la BD, no la vuelvas a encriptar
         this.idZona = idZona;
     }
 
@@ -27,7 +27,7 @@ public class Usuario {
         this.nombre = nombre;
         this.rol = rol;
         this.email = email;
-        this.password = hashPassword(password);
+        this.password = password;
         this.idZona = -1;  // Valor por defecto indicando que no tiene zona asignada
     }
 
@@ -37,8 +37,20 @@ public class Usuario {
     }
 
     public boolean verificarPassword(String passwordIngresada) {
-        return BCrypt.checkpw(passwordIngresada, this.password);
+        if (this.password == null || this.password.isEmpty()) {
+            System.err.println("Error: La contraseña almacenada es nula o vacía.");
+            return false;
+        }
+
+        try {
+            return BCrypt.checkpw(passwordIngresada, this.password);
+        } catch (Exception e) {
+            System.err.println("Error en la verificación de contraseña: " + e.getMessage());
+            return false;
+        }
     }
+
+
 
     public String getPassword() { return password; } // ⚠️ No exponer contraseñas reales
     public void setPassword(String password) { this.password = hashPassword(password); } // Encriptar siempre

@@ -50,14 +50,17 @@ public class DashboardPrivilegiadoAdminController {
     public void initialize() {
         // Configurar datos del usuario logueado
         Usuario usuarioLogueado = SesionController.getUsuarioLogueado();
-        lblDatosUsuario.setText(usuarioLogueado.getRol() + ": " + usuarioLogueado.getNombre());
+        if (usuarioLogueado == null) {
+            System.err.println("⚠ Error: No hay usuario logueado en SesionController.");
+            lblDatosUsuario.setText("Usuario no identificado");
+        } else {
+            lblDatosUsuario.setText(usuarioLogueado.getRol() + ": " + usuarioLogueado.getNombre());
+        }
+
 
         // Cargar historial de cambios desde la base de datos
-        // Carga de historial en segundo plano
-        new Thread(() -> {
-            List<HistorialSensor> historial = HistorialSensorDAO.obtenerHistorialPorZona(usuarioLogueado.getIdZona());
-            Platform.runLater(() -> mostrarHistorial(historial));
-        }).start();
+        List<HistorialSensor> historial = HistorialSensorDAO.obtenerHistorialPorZona(usuarioLogueado.getIdZona());
+
 
         // Ajuste inicial del layout
         Platform.runLater(() -> adjustLayout(root.getWidth(), root.getHeight()));
@@ -119,7 +122,6 @@ public class DashboardPrivilegiadoAdminController {
         AnchorPane.setTopAnchor(rightResponsiveArea, height * 0.10);
         AnchorPane.setRightAnchor(rightResponsiveArea, null);
         AnchorPane.setBottomAnchor(rightResponsiveArea, height * 0.10);
-        lblDatosUsuario.setText(SesionController.getUsuarioLogueado().getRol() + ": " + SesionController.getUsuarioLogueado().getNombre()); // Cambiar por el nombre del usuario logueado
         cargarHistorialDeCambios();
 
         // Ajuste inicial

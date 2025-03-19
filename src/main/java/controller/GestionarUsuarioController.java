@@ -189,10 +189,6 @@ public class GestionarUsuarioController {
         menuTipoUsuario.setText("Tipo de usuario");
         txtUbicacion.getSelectionModel().clearSelection();
         txtUbicacion.setPromptText("Provincia");
-
-        // Cambia el botón de "Guardar" a "Crear"
-        btnGuardarUsuario.setText("Crear");
-        btnGuardarUsuario.setOnAction(evento -> handleCrearUsuario()); // Restablece la función original
     }
 
 
