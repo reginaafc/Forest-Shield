@@ -244,6 +244,62 @@ public class HistorialSensorDAO {
             System.err.println("❌ Error al actualizar umbral: " + e.getMessage());
         }
     }
+    //--------------Crear lista con las mayores temperaturas por dia ------
+    public static List<Double> obtenerTemperaturasPorDia(int idZona) {
+        String query = "SELECT DATE(fecha) AS fecha, MAX(dato) AS mayorTemperatura " +
+                "FROM HistorialSensor " +
+                "WHERE tipo = 'temperatura' AND idZona = ? " +
+                "GROUP BY DATE(fecha) " +
+                "ORDER BY DATE(fecha)";
+
+        List<Double> temperaturasPorDia = new ArrayList<>();
+
+        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
+             PreparedStatement stmt = conn.prepareStatement(query)) {
+
+            stmt.setInt(1, idZona); // Set the zona parameter
+
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                double mayorTemperatura = rs.getDouble("mayorTemperatura");
+                temperaturasPorDia.add(mayorTemperatura);
+            }
+
+        } catch (SQLException e) {
+            System.err.println("❌ Error al obtener temperaturas por día: " + e.getMessage());
+        }
+
+        return temperaturasPorDia;
+    }
+    public static List<Double> obtenerHumedadesPorDia(int idZona) {
+        String query = "SELECT DATE(fecha) AS fecha, MAX(dato) AS mayorHumedad " +
+                "FROM HistorialSensor " +
+                "WHERE tipo = 'humedad' AND idZona = ? " +
+                "GROUP BY DATE(fecha) " +
+                "ORDER BY DATE(fecha)";
+
+        List<Double> humedadesPorDia = new ArrayList<>();
+
+        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
+             PreparedStatement stmt = conn.prepareStatement(query)) {
+
+            stmt.setInt(1, idZona); // Set the zona parameter
+
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                double mayorHumedad = rs.getDouble("mayorHumedad");
+                humedadesPorDia.add(mayorHumedad);
+            }
+
+        } catch (SQLException e) {
+            System.err.println("❌ Error al obtener humedades por día: " + e.getMessage());
+        }
+
+        return humedadesPorDia;
+    }
+
 
 }
 

@@ -26,11 +26,11 @@
       <!-- panel izqiuierdo con graficos-->
       <GridPane fx:id="panelIzq" layoutX="53.0" layoutY="80.0" prefHeight="300.0" prefWidth="250.0" AnchorPane.leftAnchor="53.0" AnchorPane.topAnchor="64.0" AnchorPane.bottomAnchor="0" hgap="10" vgap="20">
          <children>
-            <!-- Contenedor humedad historica  -->
+            <!-- Contenedor temperatura historica  -->
             <VBox styleClass="responsive-rectangle" GridPane.rowIndex="0" alignment="CENTER" >
                <!-- Título del grafico-->
                <VBox alignment="CENTER" spacing="20" style="-fx-background-color: rgba(226, 223, 215, 0.8); -fx-padding: 15px; -fx-background-radius: 10px 10px 0 0;">
-                  <Label style="-fx-font-family: 'Inter'; -fx-font-weight: bold; -fx-font-size: 18px; -fx-letter-spacing: 2%; -fx-text-fill: #000000;" text="Humedad histórica:" />
+                  <Label style="-fx-font-family: 'Inter'; -fx-font-weight: bold; -fx-font-size: 18px; -fx-letter-spacing: 2%; -fx-text-fill: #000000;" text="Temperaturas histórica:" />
                </VBox>
                <!-- Contenedor del grafico -->
                <VBox alignment="CENTER" prefHeight="100.0" prefWidth="250.0" spacing="20" style="-fx-background-color: rgba(211, 207, 196, 0.8); -fx-padding: 5px; -fx-background-radius: 0 0 10px 10px;">
@@ -48,11 +48,11 @@
             <!-- Separación entre VBoxes -->
             <Pane GridPane.rowIndex="1" prefHeight="8.0" />
 
-            <!-- Contenedor de temperatura historica -->
+            <!-- Contenedor de humedades historica -->
             <VBox styleClass="responsive-rectangle" GridPane.rowIndex="2" alignment="CENTER">
                <!-- Título del grafico -->
                <VBox alignment="CENTER" spacing="20" style="-fx-background-color: rgba(226, 223, 215, 0.8); -fx-padding: 15px; -fx-background-radius: 10px 10px 0 0;">
-                  <Label style="-fx-font-family: 'Inter'; -fx-font-weight: bold; -fx-font-size: 18px; -fx-letter-spacing: 2%; -fx-text-fill: #000000;" text="Temperatura histórica:" />
+                  <Label style="-fx-font-family: 'Inter'; -fx-font-weight: bold; -fx-font-size: 18px; -fx-letter-spacing: 2%; -fx-text-fill: #000000;" text="Humedades histórica:" />
                </VBox>
 
                <!-- Contenedor principal del grafico -->

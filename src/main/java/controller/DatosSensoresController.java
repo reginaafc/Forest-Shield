@@ -11,6 +11,8 @@ public class DatosSensoresController {
     private ArrayList<Integer> listaHumedades;
     private ArrayList<Integer> temperaturaslimites;
     private ArrayList<Integer> humedadeslimites;
+    private ArrayList<Integer> mayoreshumedadespordia;
+    private ArrayList<Integer> mayorestemperaturapordia;
     private int idZonaActual;
 
     // Constructor privado
@@ -39,7 +41,7 @@ public class DatosSensoresController {
         listaTemperaturas.clear();
         listaHumedades.clear();
 
-        // Cargar temperaturas
+        // Cargar temperaturas y pasarlas a una arraylist
         ArrayList<HistorialSensor> temperaturas = new ArrayList<>(HistorialSensorDAO.obtenerTemperaturasPorZona(idZona));
         for (HistorialSensor sensor : temperaturas) {
             listaTemperaturas.add((int)sensor.getDato());
@@ -52,14 +54,6 @@ public class DatosSensoresController {
         }
     }
 
-
-    public Integer obtenerUltimaTemperaturalimite() {
-        return temperaturaslimites.isEmpty() ? null : temperaturaslimites.get(temperaturaslimites.size() - 1);
-    }
-
-    public Integer obtenerUltimaHumedadlimite() {
-        return humedadeslimites.isEmpty() ? null : humedadeslimites.get(humedadeslimites.size() - 1);
-    }
     public ArrayList<Integer> getListaTemperaturas() {
         return listaTemperaturas;
     }

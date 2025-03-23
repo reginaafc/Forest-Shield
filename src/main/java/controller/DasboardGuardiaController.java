@@ -16,8 +16,8 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import java.awt.*;
 import java.io.IOException;
+import java.util.List;
 import java.util.Random;
-
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.chart.*;
@@ -263,8 +263,9 @@ public class DasboardGuardiaController {
     }
 
     private void mostrarGraficoDeHumedades() {
-        // Obtener instancia de DatosSensoresController
-        DatosSensoresController datosManager = DatosSensoresController.getInstance();
+
+        List<Double> humedadesPorDia = HistorialSensorDAO.obtenerHumedadesPorDia(1);
+        int longitudhumedades= humedadesPorDia.size();
 
         // Crear una lista observable para las series del gráfico
         ObservableList<XYChart.Series<String, Number>> seriesList = FXCollections.observableArrayList();
@@ -273,10 +274,10 @@ public class DasboardGuardiaController {
         XYChart.Series<String, Number> humedadSeries = new XYChart.Series<>();
         humedadSeries.setName("Humedad");
 
-        // Cargar los datos de humedad en la serie
-        for (int i = 0; i < datosManager.getListaHumedades().size(); i++) {
+        // Cargar los datos de humedad en la serie hasta terminar la lista de humedades (despues posibilidad de limitarlo)
+        for (int i = 0; i < longitudhumedades; i++) {
             String fecha = "Día " + (i + 1);  // Puede cambiarse según el formato que desees
-            int humedad = datosManager.getListaHumedades().get(i);
+            double humedad = humedadesPorDia.get(i);
 
             humedadSeries.getData().add(new XYChart.Data<>(fecha, humedad));
         }
@@ -290,8 +291,8 @@ public class DasboardGuardiaController {
 
 
     private void mostrarGraficoDeTemperaturas() {
-        // Obtener instancia de DatosSensoresController
-        DatosSensoresController datosManager = DatosSensoresController.getInstance();
+        List<Double> TemperaturasPorDia = HistorialSensorDAO.obtenerTemperaturasPorDia(1);
+        int longitudTemperaturas= TemperaturasPorDia.size();
 
         // Crear una lista observable para las series del gráfico
         ObservableList<XYChart.Series<String, Number>> seriesList = FXCollections.observableArrayList();
@@ -301,9 +302,9 @@ public class DasboardGuardiaController {
         temperaturaSeries.setName("Temperatura");
 
         // Cargar los datos de temperatura en la serie
-        for (int i = 0; i < datosManager.getListaTemperaturas().size(); i++) {
+        for (int i = 0; i < longitudTemperaturas; i++) {
             String fecha = "Día " + (i + 1);  // Etiqueta para el eje X
-            int temperatura = datosManager.getListaTemperaturas().get(i);
+            double temperatura = TemperaturasPorDia.get(i);
 
             temperaturaSeries.getData().add(new XYChart.Data<>(fecha, temperatura));
         }
