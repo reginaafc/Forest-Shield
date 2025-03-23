@@ -81,14 +81,14 @@ public class DashboardAdminController {
      */
     public void actualizarIndicadores() {
         DatosSensoresController datosController = DatosSensoresController.getInstance(); // Utiliza el método getInstance
-
         // Últimos valores del guardia
-        Integer temperaturaLimite = datosController.obtenerUltimaTemperaturalimite();
-        Integer humedadLimite = datosController.obtenerUltimaHumedadlimite();
+        Double humedadLimite = HistorialSensorDAO.obtenerUltimaHumedadLimite();
+        Double temperaturaLimite = HistorialSensorDAO.obtenerUltimaTemperaturaLimite();
 
         // Últimas lecturas del sensor
         Integer ultimaTemperatura = datosController.obtenerUltimaTemperatura();
         Integer ultimaHumedad = datosController.obtenerUltimaHumedad();
+
 
         // Validar que no haya valores nulos
         if (temperaturaLimite == null || humedadLimite == null || ultimaTemperatura == null || ultimaHumedad == null) {
