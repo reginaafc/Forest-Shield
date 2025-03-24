@@ -8,9 +8,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class HistorialSensorDAO {
-    private static final String URL = "jdbc:mariadb://localhost:3306/forest_shield";
-    private static final String USER = "root";
-    private static final String PASSWORD = "";
 
     // Obtener todos los registros de sensores por zona
     public static List<HistorialSensor> obtenerHistorialPorZona(int idZona) {
@@ -75,7 +72,7 @@ public class HistorialSensorDAO {
     public static void insertarHistorial(int idZona, String nombreSensor,String tipo, double umbral, double dato, LocalDateTime fechaHora) {
         String query = "INSERT INTO HistorialSensor (idZona, nombreSensor, tipo, umbral, dato, fecha) VALUES (?, ?, ?, ?, ?, ?)";
 
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection conn = DatabaseConection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(query)) {
 
             stmt.setInt(1, idZona);
@@ -186,8 +183,8 @@ public class HistorialSensorDAO {
     private static Double obtenerUltimoUmbral(String tipoSensor) {
         String query = "SELECT umbral FROM HistorialSensor WHERE tipo = ? ORDER BY fecha DESC LIMIT 1";
 
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
-             PreparedStatement stmt = conn.prepareStatement(query)) {
+        try (Connection conn = DatabaseConection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(query)){
 
             stmt.setString(1, tipoSensor);
             ResultSet rs = stmt.executeQuery();
@@ -217,7 +214,7 @@ public class HistorialSensorDAO {
         String checkQuery = "SELECT COUNT(*) FROM HistorialSensor WHERE idZona = ? AND tipo = ?";
         String updateQuery = "UPDATE HistorialSensor SET umbral = ?, fecha = ? WHERE idZona = ? AND tipo = ?";
 
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
+        try (Connection conn = DatabaseConection.getConnection();
              PreparedStatement checkStmt = conn.prepareStatement(checkQuery)) {
 
             checkStmt.setInt(1, idZona);
@@ -254,8 +251,8 @@ public class HistorialSensorDAO {
 
         List<Double> temperaturasPorDia = new ArrayList<>();
 
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
-             PreparedStatement stmt = conn.prepareStatement(query)) {
+        try (Connection conn = DatabaseConection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(query)){
 
             stmt.setInt(1, idZona); // Set the zona parameter
 
@@ -281,8 +278,8 @@ public class HistorialSensorDAO {
 
         List<Double> humedadesPorDia = new ArrayList<>();
 
-        try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
-             PreparedStatement stmt = conn.prepareStatement(query)) {
+        try (Connection conn = DatabaseConection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(query)){
 
             stmt.setInt(1, idZona); // Set the zona parameter
 
