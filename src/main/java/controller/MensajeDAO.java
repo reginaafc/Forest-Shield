@@ -7,10 +7,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MensajeDAO {
-    private static final String URL = "jdbc:mariadb://localhost:3306/forest_shield";
-    private static final String USER = "root";
-    private static final String PASSWORD = "";
-
     public static void insertMensaje(Mensaje mensaje) {
         String query = "INSERT INTO Chatea (ID_emisor, ID_receptor, contenido, fechaEnvio) VALUES (?, ?, ?, NOW())";
 

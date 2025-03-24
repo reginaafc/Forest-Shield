@@ -7,11 +7,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ZonaDAO {
-    private static final String URL = "jdbc:mariadb://localhost:3306/forest_shield";
-    private static final String USER = "root";
-    private static final String PASSWORD = "";
-
-
     public static int obtenerIdZonaPorNombre(String nombreZona) {
         String query = "SELECT ID FROM Zona WHERE nombre = ?";
 

@@ -8,11 +8,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class UsuarioDAO {
-    private static final String URL = "jdbc:mariadb://localhost:3306/forest_shield";
-    private static final String USER = "root";
-    private static final String PASSWORD = "";
-
-
     // Insertar un usuario y asignarlo a una zona (ahora directamente en la tabla Usuario)
     public static void insertarUsuario(Usuario usuario, int idZona) {
         String queryUsuario = "INSERT INTO Usuario (nombre, rol, email, password, idZona) VALUES (?, ?, ?, ?, ?)";
@@ -165,5 +160,37 @@ public class UsuarioDAO {
         }
         return -1; // Retorna -1 si no se encuentra el usuario o la zona
     }
+
+  /*  public static void hashearUsuariosExistentes() {
+        String selectQuery = "SELECT ID, password FROM Usuario";
+        String updateQuery = "UPDATE Usuario SET password = ? WHERE ID = ?";
+
+        try (Connection conn = DatabaseConection.getConnection();
+             PreparedStatement selectStmt = conn.prepareStatement(selectQuery);
+             ResultSet rs = selectStmt.executeQuery()) {
+
+            while (rs.next()) {
+                int id = rs.getInt("ID");
+                String passwordActual = rs.getString("password");
+
+                // Si ya está hasheada (empieza con $2a o $2b), la saltamos
+                if (passwordActual.startsWith("$2a$") || passwordActual.startsWith("$2b$")) {
+                    continue;
+                }
+
+                String passwordHasheada = BCrypt.hashpw(passwordActual, BCrypt.gensalt());
+
+                try (PreparedStatement updateStmt = conn.prepareStatement(updateQuery)) {
+                    updateStmt.setString(1, passwordHasheada);
+                    updateStmt.setInt(2, id);
+                    updateStmt.executeUpdate();
+                    System.out.println("🔐 Usuario ID " + id + " actualizado con contraseña hasheada.");
+                }
+            }
+
+        } catch (SQLException e) {
+            System.err.println("❌ Error al hashear usuarios existentes: " + e.getMessage());
+        }
+    }*/
 
 }
