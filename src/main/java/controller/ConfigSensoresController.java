@@ -1,5 +1,6 @@
 package controller;
 
+
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -11,6 +12,7 @@ import model.Usuario;
 
 import java.io.*;
 import java.time.LocalDateTime;
+
 
 public class ConfigSensoresController {
     // Elementos de la interfaz de usuario
@@ -70,17 +72,18 @@ public class ConfigSensoresController {
      * Actualiza los textos de los campos con los valores actuales de los límites.
      */
     private void updateTexto() throws IOException {
-        // Leer los límites desde el archivo JSON
-        DatosSensoresController datosController = DatosSensoresController.getInstance();
-
-        // Últimos valores del guardia
-        Integer temperaturaLimite = datosController.obtenerUltimaTemperaturalimite();
-        Integer humedadLimite = datosController.obtenerUltimaHumedadlimite();
+        Double temperaturaLimite = HistorialSensorDAO.obtenerUltimaTemperaturaLimite();
+        Double humedadLimite = HistorialSensorDAO.obtenerUltimaHumedadLimite();
 
         // Establecer los valores como texto de sugerencia en los campos
-        txtTemperatura.setPromptText(temperaturaLimite + " °C");
-        txtHumedad.setPromptText(humedadLimite + " %");
+        if (temperaturaLimite != null) {
+            txtTemperatura.setPromptText(temperaturaLimite + " °C");
+        }
+        if (humedadLimite != null) {
+            txtHumedad.setPromptText(humedadLimite + " %");
+        }
     }
+
 
     /**
      * Maneja la acción de hacer clic en el botón "Aceptar".
@@ -94,28 +97,25 @@ public class ConfigSensoresController {
 
             // Obtener el nombre del usuario logueado
             Usuario usuarioLogueado = SesionController.getUsuarioLogueado();
-            String nombreUsuario = usuarioLogueado.getNombre();
-
-            // Obtener la zona desde el ID
             int idZona = usuarioLogueado.getIdZona();
-            String nombreZona = ZonaDAO.obtenerNombreZonaPorId(idZona);
 
-            if (nombreZona.equals("Sin Zona")) {
-                System.err.println("Error: El usuario no tiene una zona asignada.");
+            if (idZona == -1){
+                System.err.println("⚠️ El usuario no tiene una zona asignada.");
                 return;
             }
 
-            // Guardar los límites en la base de datos
-            guardarLimites(nombreUsuario, limiteTemperatura, limiteHumedad, nombreZona);
+            // Actualizar umbrales en la BD
+            HistorialSensorDAO.actualizarUmbral(idZona, "Temperatura", limiteTemperatura);
+            HistorialSensorDAO.actualizarUmbral(idZona, "Humedad", limiteHumedad);
 
-            // Mostrar un mensaje de confirmación
-            lblMensajeConfirmacion.setText("Umbrales guardados correctamente");
+            lblMensajeConfirmacion.setText("✅ Umbrales guardados correctamente");
             lblMensajeConfirmacion.setTextFill(javafx.scene.paint.Color.GREEN);
             lblMensajeConfirmacion.setVisible(true);
 
-            System.out.println("✅ Límites guardados: Temperatura = " + limiteTemperatura + ", Humedad = " + limiteHumedad);
-
         } catch (IllegalArgumentException e) {
+            lblMensajeConfirmacion.setText("⚠️ Valores inválidos.");
+            lblMensajeConfirmacion.setTextFill(javafx.scene.paint.Color.RED);
+            lblMensajeConfirmacion.setVisible(true);
             System.err.println(e.getMessage());
         }
     }
@@ -153,9 +153,11 @@ public class ConfigSensoresController {
         // Obtener la fecha y hora actual
         LocalDateTime fechaHoraActual = LocalDateTime.now();
 
+        double datoSimulado = 0.0;
+
         // Insertar los límites en la base de datos
-        HistorialSensorDAO.insertarHistorial(idZona, "Temperatura", temperatura, fechaHoraActual);
-        HistorialSensorDAO.insertarHistorial(idZona, "Humedad", humedad, fechaHoraActual);
+        HistorialSensorDAO.insertarHistorial(idZona, "Sensor-Temperatura", "temperatura",temperatura, datoSimulado, fechaHoraActual);
+        HistorialSensorDAO.insertarHistorial(idZona, "Sensor-Humedad", "humedad",humedad,datoSimulado, fechaHoraActual);
 
         System.out.println("Límites guardados correctamente en la BD.");
     }
@@ -184,8 +186,4 @@ public class ConfigSensoresController {
         Stage stage = (Stage) this.imvwRegresar.getScene().getWindow();
         pc.regresar(stage); // Regresar a la pantalla anterior
     }
-
 }
-
-
-

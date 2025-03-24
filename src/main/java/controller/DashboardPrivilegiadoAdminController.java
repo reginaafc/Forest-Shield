@@ -88,19 +88,6 @@ public class DashboardPrivilegiadoAdminController {
         Platform.runLater(() -> logoIcon.getParent().requestFocus());
     }
 
-    private void mostrarHistorial(List<HistorialSensor> cambiosArray) {
-        vboxHistorialCambios.getChildren().clear();
-        for (HistorialSensor cambio : cambiosArray) {
-            Label cambioLabel = new Label(
-                    "Cambio en " + cambio.getTipo() + ": " + cambio.getDato() + " el " +
-                            cambio.getFecha().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"))
-            );
-            cambioLabel.setStyle("-fx-background-color: #FFFDFD66; -fx-padding: 10px;");
-            cambioLabel.setWrapText(true);
-            vboxHistorialCambios.getChildren().add(cambioLabel);
-        }
-    }
-
 
     private void updateResponsiveLayout() {
         // Escuchar cambios en dimensiones

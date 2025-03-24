@@ -84,15 +84,15 @@ public class DashboardCiudadanoController {
      * Actualiza la opacidad de los rectángulos en función de las condiciones.
      */
     public void actualizarIndicadores() {
-        DatosSensoresController datosController = DatosSensoresController.getInstance();
-
+        DatosSensoresController datosController = DatosSensoresController.getInstance(); // Utiliza el método getInstance
         // Últimos valores del guardia
-        Integer temperaturaLimite = datosController.obtenerUltimaTemperaturalimite();
-        Integer humedadLimite = datosController.obtenerUltimaHumedadlimite();
+        Double humedadLimite = HistorialSensorDAO.obtenerUltimaHumedadLimite();
+        Double temperaturaLimite = HistorialSensorDAO.obtenerUltimaTemperaturaLimite();
 
         // Últimas lecturas del sensor
         Integer ultimaTemperatura = datosController.obtenerUltimaTemperatura();
         Integer ultimaHumedad = datosController.obtenerUltimaHumedad();
+
 
         // Validar que no haya valores nulos
         if (temperaturaLimite == null || humedadLimite == null || ultimaTemperatura == null || ultimaHumedad == null) {
@@ -100,19 +100,22 @@ public class DashboardCiudadanoController {
             return;
         }
 
+        // Simular el valor del sensor de gas (true o false)
         boolean sensorGas = new Random().nextBoolean();
 
         Platform.runLater(() -> {
             if (sensorGas && ultimaHumedad < humedadLimite) {
+                // Cambiar el color a un rojo translúcido
                 square1.setFill(Color.rgb(255, 0, 0, 0.8));
                 modoAlerta();
             } else if (ultimaHumedad >= humedadLimite && ultimaTemperatura < temperaturaLimite) {
+                // Cambiar el color a un verde translúcido
                 square3.setFill(Color.rgb(76, 227, 38, 0.8));
             } else {
+                // Cambiar el color a un ámbar translúcido
                 square2.setFill(Color.rgb(252, 255, 96, 0.8));
             }
         });
-
     }
 
     /**

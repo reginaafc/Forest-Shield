@@ -24,7 +24,12 @@ public class UsuarioDAO {
             stmt.setString(1, usuario.getNombre());
             stmt.setString(2, usuario.getRol());
             stmt.setString(3, usuario.getEmail());
-            stmt.setString(4, BCrypt.hashpw(usuario.getPassword(), BCrypt.gensalt()));
+            String passwordPlano = usuario.getPassword();
+            if (passwordPlano == null || passwordPlano.trim().isEmpty()) {
+                throw new IllegalArgumentException("La contraseña no puede estar vacía al insertar un nuevo usuario.");
+            }
+            stmt.setString(4, BCrypt.hashpw(passwordPlano, BCrypt.gensalt()));
+
             stmt.setInt(5, idZona);
             stmt.executeUpdate();
 
@@ -87,26 +92,33 @@ public class UsuarioDAO {
 
     // Actualizar usuario
     public static void actualizarUsuario(Usuario usuario, int idZona) {
-        String queryUsuario = "UPDATE Usuario SET nombre = ?, rol = ?, email = ?, password = ?, idZona = ? WHERE ID = ?";
+        String query;
+        boolean actualizarPassword = usuario.getPassword() != null && !usuario.getPassword().isEmpty();
+
+        if (actualizarPassword) {
+            query = "UPDATE Usuario SET nombre = ?, rol = ?, email = ?, password = ?, idZona = ? WHERE ID = ?";
+        } else {
+            query = "UPDATE Usuario SET nombre = ?, rol = ?, email = ?, idZona = ? WHERE ID = ?";
+        }
 
         try (Connection conn = DatabaseConection.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(queryUsuario)) {
+             PreparedStatement stmt = conn.prepareStatement(query)) {
 
-            // Actualizar los datos del usuario
             stmt.setString(1, usuario.getNombre());
             stmt.setString(2, usuario.getRol());
             stmt.setString(3, usuario.getEmail());
-            stmt.setString(4, usuario.getPassword());
-            stmt.setInt(5, idZona);
-            stmt.setInt(6, usuario.getId());
-            stmt.executeUpdate();
+            stmt.setString(4, usuario.getPassword()); // que ya viene hasheada
 
+
+
+            stmt.executeUpdate();
             System.out.println("Usuario actualizado correctamente.");
 
         } catch (SQLException e) {
             System.err.println("Error al actualizar usuario: " + e.getMessage());
         }
     }
+
 
 
     // Obtener usuario por email
