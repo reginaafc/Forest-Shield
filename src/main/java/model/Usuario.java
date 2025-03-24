@@ -1,4 +1,6 @@
 package model;
+import org.mindrot.jbcrypt.BCrypt;
+
 
 public class Usuario {
     private int id;
@@ -16,7 +18,7 @@ public class Usuario {
         this.nombre = nombre;
         this.rol = rol;
         this.email = email;
-        this.password = password;
+        this.password = password; // 🔥 Ya está hasheada en la BD, no la vuelvas a encriptar
         this.idZona = idZona;
     }
 
@@ -28,6 +30,31 @@ public class Usuario {
         this.password = password;
         this.idZona = -1;  // Valor por defecto indicando que no tiene zona asignada
     }
+
+    // 🔐 Método para encriptar contraseñas con BCrypt
+    private String hashPassword(String password) {
+        return BCrypt.hashpw(password, BCrypt.gensalt());
+    }
+
+    public boolean verificarPassword(String passwordIngresada) {
+        if (this.password == null || this.password.isEmpty()) {
+            System.err.println("Error: La contraseña almacenada es nula o vacía.");
+            return false;
+        }
+
+        try {
+            return BCrypt.checkpw(passwordIngresada, this.password);
+        } catch (Exception e) {
+            System.err.println("Error en la verificación de contraseña: " + e.getMessage());
+            return false;
+        }
+    }
+
+
+
+    public String getPassword() { return password; } // ⚠️ No exponer contraseñas reales
+    public void setPassword(String password) { this.password = hashPassword(password); } // Encriptar siempre
+
 
     // Getters y Setters
     public String getNombre() {
@@ -47,12 +74,6 @@ public class Usuario {
     }
     public void setEmail(String email) {
         this.email = email;
-    }
-    public String getPassword() {
-        return password;
-    }
-    public void setPassword(String password) {
-        this.password = password;
     }
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }

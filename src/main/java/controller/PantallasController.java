@@ -25,14 +25,27 @@ public class PantallasController {
             windowWidth = stage.getWidth();
             windowHeight = stage.getHeight();
 
+            // Liberar la escena anterior para evitar acumulación de memoria
+            if (stage.getScene() != null) {
+                stage.getScene().setRoot(new Parent() {});
+            }
+
+            // Forzar el recolector de basura para liberar memoria
+            System.gc();
+
             // Cargar el archivo FXML correspondiente
             FXMLLoader loader = new FXMLLoader(getClass().getResource(URL));
-            Parent root = loader.load(); // Cargar el contenido FXML en la escena
+            Parent root = loader.load();
             stage.setResizable(true);
 
             // Crear una nueva escena con el contenido FXML cargado
             Scene scene = new Scene(root);
-            scene.getStylesheets().add(getClass().getResource("/Mockups/styles.css").toExternalForm());
+
+            // Agregar la hoja de estilos solo si no está ya aplicada
+            String stylesheet = getClass().getResource("/Mockups/styles.css").toExternalForm();
+            if (!scene.getStylesheets().contains(stylesheet)) {
+                scene.getStylesheets().add(stylesheet);
+            }
 
             // Establecer la nueva escena en el escenario
             stage.setScene(scene);
@@ -41,7 +54,7 @@ public class PantallasController {
             stage.setWidth(windowWidth);
             stage.setHeight(windowHeight);
 
-            stage.show(); // Mostrar la nueva escena
+            stage.show();
 
         } catch (IOException e) {
             System.err.println("Error al redirigir a la pantalla: " + e.getMessage());
@@ -55,6 +68,12 @@ public class PantallasController {
     public void regresar(Stage stage) {
         // Obtener el tipo de usuario para determinar la ruta del dashboard
         Usuario usuario = SesionController.getUsuarioLogueado();
+
+        if (usuario == null) {
+            System.err.println("Error: No hay usuario logueado.");
+            return;
+        }
+
         String url = "";
 
         switch (usuario.getRol()) {
@@ -67,6 +86,9 @@ public class PantallasController {
             case "GUARDIA":
                 url = "/Mockups/DashboardGuardia.fxml";
                 break;
+            default:
+                System.err.println("Error: Rol de usuario desconocido.");
+                return;
         }
 
         try {

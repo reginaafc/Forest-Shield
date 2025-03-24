@@ -16,8 +16,8 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import java.awt.*;
 import java.io.IOException;
+import java.util.List;
 import java.util.Random;
-
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.chart.*;
@@ -77,38 +77,36 @@ public class DasboardGuardiaController {
      * Actualiza la opacidad de los rectángulos según las condiciones del sensor.
      */
     public void actualizarIndicadores() {
-        System.out.println("Aca estaran los limites establecidos por el guardia: ");
+        DatosSensoresController datosController = DatosSensoresController.getInstance(); // Utiliza el método getInstance
+        // Últimos valores del guardia
+        Double humedadLimite = HistorialSensorDAO.obtenerUltimaHumedadLimite();
+        Double temperaturaLimite = HistorialSensorDAO.obtenerUltimaTemperaturaLimite();
 
-        // Obtener datos del controlador de sensores
-        DatosSensoresController datosController = DatosSensoresController.getInstance();
-
-        // Obtener límites y lecturas de los sensores
-        Integer temperaturaLimite = datosController.obtenerUltimaTemperaturalimite();
-        Integer humedadLimite = datosController.obtenerUltimaHumedadlimite();
+        // Últimas lecturas del sensor
         Integer ultimaTemperatura = datosController.obtenerUltimaTemperatura();
         Integer ultimaHumedad = datosController.obtenerUltimaHumedad();
 
-        // Validar que los datos no sean nulos
+
+        // Validar que no haya valores nulos
         if (temperaturaLimite == null || humedadLimite == null || ultimaTemperatura == null || ultimaHumedad == null) {
             System.err.println("Faltan datos para calcular los indicadores.");
             return;
         }
 
-        // Simular un valor de sensor de gas (true o false)
+        // Simular el valor del sensor de gas (true o false)
         boolean sensorGas = new Random().nextBoolean();
 
-        // Actualizar la interfaz en el hilo de la UI
         Platform.runLater(() -> {
-            // Si hay gas y la humedad es baja, se activa el indicador rojo
             if (sensorGas && ultimaHumedad < humedadLimite) {
-                square1.setFill(Color.rgb(255, 0, 0, 0.8)); // Luz roja translúcida
-                modoAlerta();  // Activar modo alerta
-            } else if ((ultimaHumedad >= humedadLimite) && (ultimaTemperatura < temperaturaLimite)) {
-                // Si la humedad es buena y la temperatura es adecuada, luz verde
-                square3.setFill(Color.rgb(76, 227, 38, 0.8)); // Luz verde translúcida
+                // Cambiar el color a un rojo translúcido
+                square1.setFill(Color.rgb(255, 0, 0, 0.8));
+                modoAlerta();
+            } else if (ultimaHumedad >= humedadLimite && ultimaTemperatura < temperaturaLimite) {
+                // Cambiar el color a un verde translúcido
+                square3.setFill(Color.rgb(76, 227, 38, 0.8));
             } else {
-                // Si las condiciones no son óptimas, luz amarilla
-                square2.setFill(Color.rgb(252, 255, 96, 0.8));  // Luz ámbar translúcida
+                // Cambiar el color a un ámbar translúcido
+                square2.setFill(Color.rgb(252, 255, 96, 0.8));
             }
         });
     }
@@ -265,8 +263,9 @@ public class DasboardGuardiaController {
     }
 
     private void mostrarGraficoDeHumedades() {
-        // Obtener instancia de DatosSensoresController
-        DatosSensoresController datosManager = DatosSensoresController.getInstance();
+
+        List<Double> humedadesPorDia = HistorialSensorDAO.obtenerHumedadesPorDia(1);
+        int longitudhumedades= humedadesPorDia.size();
 
         // Crear una lista observable para las series del gráfico
         ObservableList<XYChart.Series<String, Number>> seriesList = FXCollections.observableArrayList();
@@ -275,10 +274,10 @@ public class DasboardGuardiaController {
         XYChart.Series<String, Number> humedadSeries = new XYChart.Series<>();
         humedadSeries.setName("Humedad");
 
-        // Cargar los datos de humedad en la serie
-        for (int i = 0; i < datosManager.getListaHumedades().size(); i++) {
+        // Cargar los datos de humedad en la serie hasta terminar la lista de humedades (despues posibilidad de limitarlo)
+        for (int i = 0; i < longitudhumedades; i++) {
             String fecha = "Día " + (i + 1);  // Puede cambiarse según el formato que desees
-            int humedad = datosManager.getListaHumedades().get(i);
+            double humedad = humedadesPorDia.get(i);
 
             humedadSeries.getData().add(new XYChart.Data<>(fecha, humedad));
         }
@@ -292,8 +291,8 @@ public class DasboardGuardiaController {
 
 
     private void mostrarGraficoDeTemperaturas() {
-        // Obtener instancia de DatosSensoresController
-        DatosSensoresController datosManager = DatosSensoresController.getInstance();
+        List<Double> TemperaturasPorDia = HistorialSensorDAO.obtenerTemperaturasPorDia(1);
+        int longitudTemperaturas= TemperaturasPorDia.size();
 
         // Crear una lista observable para las series del gráfico
         ObservableList<XYChart.Series<String, Number>> seriesList = FXCollections.observableArrayList();
@@ -303,9 +302,9 @@ public class DasboardGuardiaController {
         temperaturaSeries.setName("Temperatura");
 
         // Cargar los datos de temperatura en la serie
-        for (int i = 0; i < datosManager.getListaTemperaturas().size(); i++) {
+        for (int i = 0; i < longitudTemperaturas; i++) {
             String fecha = "Día " + (i + 1);  // Etiqueta para el eje X
-            int temperatura = datosManager.getListaTemperaturas().get(i);
+            double temperatura = TemperaturasPorDia.get(i);
 
             temperaturaSeries.getData().add(new XYChart.Data<>(fecha, temperatura));
         }

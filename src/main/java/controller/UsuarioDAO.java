@@ -1,6 +1,8 @@
 package controller;
 
 import model.Usuario;
+import org.mindrot.jbcrypt.BCrypt;
+
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -22,7 +24,12 @@ public class UsuarioDAO {
             stmt.setString(1, usuario.getNombre());
             stmt.setString(2, usuario.getRol());
             stmt.setString(3, usuario.getEmail());
-            stmt.setString(4, usuario.getPassword());
+            String passwordPlano = usuario.getPassword();
+            if (passwordPlano == null || passwordPlano.trim().isEmpty()) {
+                throw new IllegalArgumentException("La contraseña no puede estar vacía al insertar un nuevo usuario.");
+            }
+            stmt.setString(4, BCrypt.hashpw(passwordPlano, BCrypt.gensalt()));
+
             stmt.setInt(5, idZona);
             stmt.executeUpdate();
 
@@ -85,20 +92,26 @@ public class UsuarioDAO {
 
     // Actualizar usuario
     public static void actualizarUsuario(Usuario usuario, int idZona) {
-        String queryUsuario = "UPDATE Usuario SET nombre = ?, rol = ?, email = ?, password = ?, idZona = ? WHERE ID = ?";
+        String query;
+        boolean actualizarPassword = usuario.getPassword() != null && !usuario.getPassword().isEmpty();
+
+        if (actualizarPassword) {
+            query = "UPDATE Usuario SET nombre = ?, rol = ?, email = ?, password = ?, idZona = ? WHERE ID = ?";
+        } else {
+            query = "UPDATE Usuario SET nombre = ?, rol = ?, email = ?, idZona = ? WHERE ID = ?";
+        }
 
         try (Connection conn = DatabaseConection.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(queryUsuario)) {
+             PreparedStatement stmt = conn.prepareStatement(query)) {
 
-            // Actualizar los datos del usuario
             stmt.setString(1, usuario.getNombre());
             stmt.setString(2, usuario.getRol());
             stmt.setString(3, usuario.getEmail());
-            stmt.setString(4, usuario.getPassword());
-            stmt.setInt(5, idZona);
-            stmt.setInt(6, usuario.getId());
-            stmt.executeUpdate();
+            stmt.setString(4, usuario.getPassword()); // que ya viene hasheada
 
+
+
+            stmt.executeUpdate();
             System.out.println("Usuario actualizado correctamente.");
 
         } catch (SQLException e) {
@@ -106,33 +119,7 @@ public class UsuarioDAO {
         }
     }
 
-    // Obtener usuario por email y password
-    public static Usuario obtenerUsuarioPorCredenciales(String email, String password) {
-        String query = "SELECT * FROM Usuario WHERE email = ? AND password = ?";
 
-        try (Connection conn = DatabaseConection.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(query)) {
-
-            stmt.setString(1, email);
-            stmt.setString(2, password);
-            ResultSet rs = stmt.executeQuery();
-
-            if (rs.next()) {
-                return new Usuario(
-                        rs.getInt("ID"),
-                        rs.getString("nombre"),
-                        rs.getString("rol"),
-                        rs.getString("email"),
-                        rs.getString("password"),
-                        rs.getInt("idZona") // Traemos el idZona directamente
-                );
-            }
-
-        } catch (SQLException e) {
-            System.err.println("Error validando credenciales: " + e.getMessage());
-        }
-        return null;  // Si no se encontró el usuario, devuelve null
-    }
 
     // Obtener usuario por email
     public static Usuario obtenerUsuarioPorEmail(String email) {
@@ -150,16 +137,17 @@ public class UsuarioDAO {
                         rs.getString("nombre"),
                         rs.getString("rol"),
                         rs.getString("email"),
-                        rs.getString("password"),
-                        rs.getInt("idZona") // Traemos el idZona directamente
+                        rs.getString("password"), // 🔥 Aquí se obtiene la contraseña hasheada
+                        rs.getInt("idZona")
                 );
             }
         } catch (SQLException e) {
             System.err.println("Error al obtener usuario por email: " + e.getMessage());
         }
 
-        return null;  // Si no se encuentra, se devuelve null
+        return null;
     }
+
 
     // Obtener el ID de la zona de un usuario dado su ID de usuario
     public static int obtenerIdZonaPorUsuario(int idUsuario) {
