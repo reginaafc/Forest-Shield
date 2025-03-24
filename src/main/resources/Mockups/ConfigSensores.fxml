@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- Pantalla de configuración de sensores -->
+<AnchorPane fx:id="rootPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" stylesheets="@configSensores.css" xmlns="http://javafx.com/javafx/17.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ConfigSensoresController">
+   <children>
+      <!-- Imagen de fondo -->
+      <ImageView fx:id="backgroundImage" layoutX="0" layoutY="0" pickOnBounds="true" preserveRatio="false">
+         <image>
+            <Image url="@../Images/fondo.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="logoImage" styleClass="logo-icon"
+                 AnchorPane.rightAnchor="20.0"
+                 AnchorPane.bottomAnchor="20.0">
+         <image>
+            <Image url="@../Images/logo.png" />
+         </image>
+      </ImageView>
+      <!-- Imagen de regreso (Back) -->
+      <ImageView fx:id="imvwRegresar" pickOnBounds="true" fitHeight="30.0" fitWidth="30.0" layoutX="14.0" layoutY="14.0" onMouseClicked="#navegar">
+         <image>
+            <Image url="@../Images/back.png" />
+         </image>
+      </ImageView>
+      <!-- Contenedor principal -->
+      <AnchorPane fx:id="root" maxHeight="600.0" maxWidth="535.0" prefHeight="429.0" prefWidth="354.0" styleClass="card-container" AnchorPane.bottomAnchor="101.0" AnchorPane.leftAnchor="258.0" AnchorPane.rightAnchor="188.0" AnchorPane.topAnchor="70.0">
+
+         <!-- Encabezado con fondo verde -->
+         <AnchorPane prefHeight="72.0" prefWidth="363.0" styleClass="top-container" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <children>
+
+               <!-- Contenedor para centrar la tipografía -->
+               <VBox alignment="CENTER" layoutX="65.0" prefHeight="80.0" prefWidth="289.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0">
+                  <ImageView fitHeight="50.0" fitWidth="200.0" preserveRatio="true" smooth="true">
+                     <image>
+                        <Image url="@../Images/tipografia.png" />
+                     </image>
+                  </ImageView>
+               </VBox>
+            </children>
+         </AnchorPane>
+
+         <AnchorPane prefHeight="367.0" prefWidth="447.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="-47.0" AnchorPane.rightAnchor="-46.0" AnchorPane.topAnchor="52.0">
+
+            <!-- Contenido principal -->
+            <VBox fx:id="mainVBox" alignment="CENTER" prefHeight="199.0" prefWidth="202.0" spacing="15.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="55.0" AnchorPane.rightAnchor="46.0">
+               <!-- Campo para Temperatura -->
+
+               <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="label-style">
+                  <Label styleClass="label-style" text="Temperatura límite:" />
+               </HBox>
+               <HBox alignment="CENTER_LEFT" spacing="10.0">
+                  <TextField fx:id="txtTemperatura" prefWidth="100.0" promptText="" HBox.hgrow="ALWAYS" />
+               </HBox>
+
+               <!-- Campo para Humedad -->
+               <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="label-style">
+                  <Label styleClass="label-style" text="Humedad límite:" />
+               </HBox>
+               <HBox alignment="CENTER_LEFT" spacing="10.0">
+                  <TextField fx:id="txtHumedad" prefWidth="100.0" promptText="" HBox.hgrow="ALWAYS" />
+               </HBox>
+
+               <!-- Botón de Aceptar -->
+               <HBox alignment="CENTER">
+                  <Button fx:id="btnAceptar" onAction="#handleAceptar" prefWidth="120.0" styleClass="accept-button" text="Aceptar" />
+               </HBox>
+               <!-- Etiqueta de confirmación-->
+               <HBox alignment="CENTER">
+                  <Label fx:id="lblMensajeConfirmacion" layoutX="211.0" layoutY="330.0" prefHeight="28.0" prefWidth="173.0" style="-fx-text-fill: green; -fx-font-size: 12px;" text="Umbrales guardados con éxito" visible="false" />
+               </HBox>
+            </VBox>
+         </AnchorPane>
+      </AnchorPane>
+   </children>
+</AnchorPane>
