@@ -2,6 +2,9 @@ package controller;
 
 import model.HistorialSensor;
 import model.Usuario;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.util.Duration;
 
 import java.util.ArrayList;
 
@@ -14,6 +17,7 @@ public class DatosSensoresController {
     private ArrayList<Integer> mayoreshumedadespordia;
     private ArrayList<Integer> mayorestemperaturapordia;
     private int idZonaActual;
+    private Timeline timeline; // Para la actualizacion de zona
 
     // Constructor privado
     private DatosSensoresController() {
@@ -26,6 +30,9 @@ public class DatosSensoresController {
         // Obtener la zona del usuario logueado
         idZonaActual = UsuarioDAO.obtenerIdZonaPorUsuario(SesionController.getUsuarioLogueado().getId());
         cargarDatosDesdeBaseDeDatos(idZonaActual);
+        // Iniciar la actualización automática
+        iniciarActualizacionAutomatica();
+
         // Verificar que los datos se están cargando correctamente
         System.out.println("Temperaturas cargadas: " + listaTemperaturas.size());
         System.out.println("Humedades cargadas: " + listaHumedades.size());
@@ -53,6 +60,17 @@ public class DatosSensoresController {
             listaHumedades.add((int)sensor.getDato());
         }
     }
+    public void actualizarDatos() {
+        int nuevaZona = UsuarioDAO.obtenerIdZonaPorUsuario(SesionController.getUsuarioLogueado().getId());
+
+        // Si la zona ha cambiado, actualizar
+        if (nuevaZona != idZonaActual) {
+            idZonaActual = nuevaZona;
+            System.out.println("Zona cambiada a: " + idZonaActual);
+        }
+
+        cargarDatosDesdeBaseDeDatos(idZonaActual);
+    }
 
     public ArrayList<Integer> getListaTemperaturas() {
         return listaTemperaturas;
@@ -77,5 +95,11 @@ public class DatosSensoresController {
         }
         return null; // Si no hay humedades en la lista
     }
+    private void iniciarActualizacionAutomatica() {
+        timeline = new Timeline(new KeyFrame(Duration.seconds(5), event -> actualizarDatos()));
+        timeline.setCycleCount(Timeline.INDEFINITE);
+        timeline.play();
+    }
+
 }
 

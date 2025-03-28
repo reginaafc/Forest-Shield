@@ -50,6 +50,9 @@ public class DasboardGuardiaController {
      * Inicializa el controlador.
      */
     public void initialize() {
+        // Actualizar datos al entrar
+        DatosSensoresController.getInstance().actualizarDatos();
+        actualizarIndicadores();
         // Actualiza los indicadores y muestra la información inicial
         actualizarIndicadores();
         lblDatosUsuario.setText(SesionController.getUsuarioLogueado().getRol() + ": " + SesionController.getUsuarioLogueado().getNombre());
@@ -232,14 +235,10 @@ public class DasboardGuardiaController {
     // Método para mostrar la última temperatura en el Label
     public void mostrarUltimaTemperatura() {
         DatosSensoresController datosManager = DatosSensoresController.getInstance();
-
-        // Obtener la última temperatura usando el método obtenerUltimaTemperatura
         Integer ultimaTemperatura = datosManager.obtenerUltimaTemperatura();
 
         if (ultimaTemperatura != null) {
-            // Actualizar el texto del Label con el símbolo º
             lblUltimaTemperatura.setText(ultimaTemperatura + "º");
-            System.out.println("La última temperatura es: " + ultimaTemperatura + "º"); // Agregar el símbolo º
         } else {
             lblUltimaTemperatura.setText("No hay datos de temperatura disponibles.");
         }
@@ -263,8 +262,9 @@ public class DasboardGuardiaController {
     }
 
     private void mostrarGraficoDeHumedades() {
+        int idZonaActual = UsuarioDAO.obtenerIdZonaPorUsuario(SesionController.getUsuarioLogueado().getId());
 
-        List<Double> humedadesPorDia = HistorialSensorDAO.obtenerHumedadesPorDia(1);
+        List<Double> humedadesPorDia = HistorialSensorDAO.obtenerHumedadesPorDia(idZonaActual);
         int longitudhumedades= humedadesPorDia.size();
 
         // Crear una lista observable para las series del gráfico
@@ -291,8 +291,10 @@ public class DasboardGuardiaController {
 
 
     private void mostrarGraficoDeTemperaturas() {
-        List<Double> TemperaturasPorDia = HistorialSensorDAO.obtenerTemperaturasPorDia(1);
+        int idZonaActual = UsuarioDAO.obtenerIdZonaPorUsuario(SesionController.getUsuarioLogueado().getId());
+        List<Double> TemperaturasPorDia = HistorialSensorDAO.obtenerTemperaturasPorDia(idZonaActual);
         int longitudTemperaturas= TemperaturasPorDia.size();
+
 
         // Crear una lista observable para las series del gráfico
         ObservableList<XYChart.Series<String, Number>> seriesList = FXCollections.observableArrayList();
