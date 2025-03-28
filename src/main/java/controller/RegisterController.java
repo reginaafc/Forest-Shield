@@ -124,18 +124,18 @@ public class RegisterController {
                 return;
             }
 
-            // Crear usuario (asegurarse de que se encripta la contraseña correctamente)
             Usuario nuevoUsuario = new Usuario(
                     0,
                     txtNombre.getText(),
                     "Ciudadano",
                     txtEmail.getText(),
-                    BCrypt.hashpw(txtPassword.getText(), BCrypt.gensalt()) // 🔥 Aquí se encripta antes de guardarla
+                    txtPassword.getText() // ← sin hashear
             );
 
 
+
             // Guardar el usuario en la base de datos
-            UsuarioDAO.insertarUsuario(nuevoUsuario, idZona);
+            UsuarioDAO.insertarUsuario(nuevoUsuario, idZona, true);
 
             System.out.println("Usuario registrado con éxito.");
 
