@@ -23,7 +23,7 @@
       <!-- Logotipo en la esquina inferior derecha -->
       <ImageView fx:id="logoIcon" styleClass="logo-icon" AnchorPane.rightAnchor="20.0" AnchorPane.bottomAnchor="20.0">
          <image>
-            <Image url="" />
+            <Image url="@../Images/logo.png" />
          </image>
       </ImageView>
 

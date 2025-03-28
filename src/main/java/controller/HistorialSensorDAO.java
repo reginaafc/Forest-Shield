@@ -7,15 +7,9 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * DAO para la tabla HistorialSensor.
- * Todas las conexiones se realizan a través de DatabaseConection.getConnection().
- */
 public class HistorialSensorDAO {
 
-    /**
-     * Devuelve todos los registros de la tabla HistorialSensor para una zona específica.
-     */
+    // Obtener todos los registros de sensores por zona
     public static List<HistorialSensor> obtenerHistorialPorZona(int idZona) {
         List<HistorialSensor> lista = new ArrayList<>();
         String query = "SELECT * FROM HistorialSensor WHERE idZona = ?";
@@ -43,10 +37,8 @@ public class HistorialSensorDAO {
         return lista;
     }
 
-    /**
-     * Devuelve todos los registros de la tabla HistorialSensor para una zona,
-     * filtrando solo aquellos que tengan umbral > 0.
-     */
+
+    // Obtener valores límite de sensores por zona
     public static List<HistorialSensor> obtenerHistorialLimitePorZona(int idZona) {
         List<HistorialSensor> lista = new ArrayList<>();
         String query = "SELECT * FROM HistorialSensor WHERE idZona = ? AND umbral > 0";
@@ -57,7 +49,7 @@ public class HistorialSensorDAO {
             stmt.setInt(1, idZona);
             try (ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {
-                    lista.add(new HistorialSensor(
+                    HistorialSensor sensor = new HistorialSensor(
                             rs.getInt("IDhistorial"),
                             rs.getInt("idZona"),
                             rs.getString("nombreSensor"),
@@ -65,33 +57,27 @@ public class HistorialSensorDAO {
                             rs.getString("tipo"),
                             rs.getDouble("dato"),
                             rs.getTimestamp("fecha").toLocalDateTime()
-                    ));
+                    );
+                    lista.add(sensor);
                 }
             }
+
         } catch (SQLException e) {
             System.err.println("Error obteniendo historial límite: " + e.getMessage());
         }
         return lista;
     }
 
-    /**
-     * Inserta un nuevo registro en la tabla HistorialSensor.
-     * @param idZona        ID de la zona
-     * @param nombreSensor  Nombre del sensor
-     * @param tipo          Tipo de registro (ej: 'temperatura', 'humedad')
-     * @param umbral        Umbral configurado
-     * @param dato          Valor medido
-     * @param fechaHora     Fecha y hora de la medición
-     */
-    public static void insertarHistorial(int idZona, String nombreSensor, String tipo, double umbral, double dato, LocalDateTime fechaHora) {
+    // Insertar nuevo registro en el historial de sensores
+    public static void insertarHistorial(int idZona, String nombreSensor,String tipo, double umbral, double dato, LocalDateTime fechaHora) {
         String query = "INSERT INTO HistorialSensor (idZona, nombreSensor, tipo, umbral, dato, fecha) VALUES (?, ?, ?, ?, ?, ?)";
 
         try (Connection conn = DatabaseConection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(query)) {
 
             stmt.setInt(1, idZona);
-            stmt.setString(2, nombreSensor);
-            stmt.setString(3, tipo);
+            stmt.setString(2, nombreSensor); // Nombre del sensor dinámico
+            stmt.setString(3, tipo); // Se guarda como umbral para mantener coherencia
             stmt.setDouble(4, umbral);
             stmt.setDouble(5, dato);
             stmt.setTimestamp(6, Timestamp.valueOf(fechaHora));
@@ -107,13 +93,8 @@ public class HistorialSensorDAO {
             System.err.println("Error al insertar historial de sensores: " + e.getMessage());
         }
     }
-
-    /**
-     * Obtiene el último registro de temperatura para la zona especificada,
-     * ordenado por fecha DESC y limitado a 1.
-     */
     public static HistorialSensor obtenerUltimaTemperaturaPorZona(int idZona) {
-        String query = "SELECT * FROM HistorialSensor WHERE tipo = 'temperatura' AND idZona = ? ORDER BY fecha DESC LIMIT 1";
+        String query = "SELECT * FROM HistorialSensor WHERE tipo = 'Temperatura' AND idZona = ? ORDER BY fecha DESC LIMIT 1";
 
         try (Connection conn = DatabaseConection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(query)) {
@@ -138,12 +119,11 @@ public class HistorialSensorDAO {
         return null;
     }
 
-    /**
-     * Devuelve todos los registros de tipo 'temperatura' para una zona.
-     */
+    //----------------------------------- Obtener solo registros de temperatura por zona------------------------------
     public static List<HistorialSensor> obtenerTemperaturasPorZona(int idZona) {
         List<HistorialSensor> lista = new ArrayList<>();
-        String query = "SELECT * FROM HistorialSensor WHERE tipo = 'temperatura' AND idZona = ?";
+        String query = "SELECT * FROM HistorialSensor WHERE tipo = 'Temperatura' AND idZona = ? ORDER BY fecha DESC";
+
 
         try (Connection conn = DatabaseConection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(query)) {
@@ -151,7 +131,7 @@ public class HistorialSensorDAO {
             stmt.setInt(1, idZona);
             try (ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {
-                    lista.add(new HistorialSensor(
+                    HistorialSensor sensor = new HistorialSensor(
                             rs.getInt("IDhistorial"),
                             rs.getInt("idZona"),
                             rs.getString("nombreSensor"),
@@ -159,21 +139,22 @@ public class HistorialSensorDAO {
                             rs.getString("tipo"),
                             rs.getDouble("dato"),
                             rs.getTimestamp("fecha").toLocalDateTime()
-                    ));
+                    );
+                    lista.add(sensor);
                 }
             }
+
         } catch (SQLException e) {
             System.err.println("Error obteniendo temperaturas por zona: " + e.getMessage());
         }
         return lista;
     }
 
-    /**
-     * Devuelve todos los registros de tipo 'humedad' para una zona.
-     */
+    // Obtener solo registros de humedad por zona
     public static List<HistorialSensor> obtenerHumedadesPorZona(int idZona) {
         List<HistorialSensor> lista = new ArrayList<>();
-        String query = "SELECT * FROM HistorialSensor WHERE tipo = 'humedad' AND idZona = ?";
+        String query = "SELECT * FROM HistorialSensor WHERE tipo = 'Humedad' AND idZona = ? ORDER BY fecha DESC";
+
 
         try (Connection conn = DatabaseConection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(query)) {
@@ -181,7 +162,7 @@ public class HistorialSensorDAO {
             stmt.setInt(1, idZona);
             try (ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {
-                    lista.add(new HistorialSensor(
+                    HistorialSensor sensor = new HistorialSensor(
                             rs.getInt("IDhistorial"),
                             rs.getInt("idZona"),
                             rs.getString("nombreSensor"),
@@ -189,32 +170,37 @@ public class HistorialSensorDAO {
                             rs.getString("tipo"),
                             rs.getDouble("dato"),
                             rs.getTimestamp("fecha").toLocalDateTime()
-                    ));
+                    );
+                    lista.add(sensor);
                 }
             }
+
         } catch (SQLException e) {
             System.err.println("Error obteniendo humedades por zona: " + e.getMessage());
         }
         return lista;
     }
+    //------------------------------- Ajustes UMBRAL -----------------------------------------------
+    // Método genérico para obtener el último umbral de cualquier sensor
 
-    /**
-     * Método privado auxiliar para obtener el último umbral de un tipo de sensor (temperatura/humedad).
-     */
-    private static Double obtenerUltimoUmbral(String tipoSensor) {
-        String query = "SELECT umbral FROM HistorialSensor WHERE tipo = ? ORDER BY fecha DESC LIMIT 1";
+    // MÉTODO GENÉRICO CORREGIDO
+    private static Double obtenerUltimoUmbral(String tipoSensor, int idZona) {
+        String query = "SELECT umbral FROM HistorialSensor WHERE tipo = ? AND idZona = ? ORDER BY fecha DESC LIMIT 1";
 
         try (Connection conn = DatabaseConection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(query)) {
 
-            stmt.setString(1, tipoSensor);
+            stmt.setString(1, tipoSensor.toLowerCase()); // usar minúscula por consistencia
+            stmt.setInt(2, idZona);
+
             ResultSet rs = stmt.executeQuery();
+
             if (rs.next()) {
                 Double umbral = rs.getDouble("umbral");
-                System.out.println("🔍 Último umbral de " + tipoSensor + ": " + umbral);
+                System.out.println("🔍 Umbral de " + tipoSensor + " para zona " + idZona + ": " + umbral);
                 return umbral;
             } else {
-                System.out.println("⚠️ No se encontró un umbral para " + tipoSensor);
+                System.out.println("⚠️ No se encontró un umbral para " + tipoSensor + " en zona " + idZona);
             }
         } catch (SQLException e) {
             System.err.println("❌ Error obteniendo umbral para " + tipoSensor + ": " + e.getMessage());
@@ -222,24 +208,15 @@ public class HistorialSensorDAO {
         return null;
     }
 
-    /**
-     * Devuelve el último valor de temperatura límite registrado (campo 'umbral' donde tipo = 'Temperatura').
-     */
-    public static Double obtenerUltimaTemperaturaLimite() {
-        return obtenerUltimoUmbral("Temperatura");
+    // MÉTODOS PÚBLICOS ACTUALIZADOS
+    public static Double obtenerUltimaTemperaturaLimite(int idZona) {
+        return obtenerUltimoUmbral("Temperatura", idZona);
     }
 
-    /**
-     * Devuelve el último valor de humedad límite registrado (campo 'umbral' donde tipo = 'Humedad').
-     */
-    public static Double obtenerUltimaHumedadLimite() {
-        return obtenerUltimoUmbral("Humedad");
+    public static Double obtenerUltimaHumedadLimite(int idZona) {
+        return obtenerUltimoUmbral("Humedad", idZona);
     }
 
-    /**
-     * Actualiza el umbral de un tipo de sensor (temperatura/humedad) para una zona dada.
-     * Si no existe registro, inserta uno nuevo.
-     */
     public static void actualizarUmbral(int idZona, String tipo, double nuevoUmbral) {
         String checkQuery = "SELECT COUNT(*) FROM HistorialSensor WHERE idZona = ? AND tipo = ?";
         String updateQuery = "UPDATE HistorialSensor SET umbral = ?, fecha = ? WHERE idZona = ? AND tipo = ?";
@@ -254,85 +231,80 @@ public class HistorialSensorDAO {
             int count = rs.getInt(1);
 
             if (count > 0) {
-                // Actualizar
                 try (PreparedStatement updateStmt = conn.prepareStatement(updateQuery)) {
                     updateStmt.setDouble(1, nuevoUmbral);
                     updateStmt.setTimestamp(2, Timestamp.valueOf(LocalDateTime.now()));
                     updateStmt.setInt(3, idZona);
                     updateStmt.setString(4, tipo);
                     updateStmt.executeUpdate();
-                    System.out.println("Umbral actualizado: " + tipo + " = " + nuevoUmbral);
+                    System.out.println("✅ Umbral actualizado: " + tipo + " = " + nuevoUmbral);
                 }
             } else {
-                // Insertar
-                System.out.println(" No se encontró el registro. Insertando nuevo...");
+                System.out.println("⚠️ No se encontró el registro. Insertando nuevo...");
                 insertarHistorial(idZona, "Sensor-" + tipo, tipo, nuevoUmbral, 0.0, LocalDateTime.now());
             }
 
         } catch (SQLException e) {
-            System.err.println(" Error al actualizar umbral: " + e.getMessage());
+            System.err.println("❌ Error al actualizar umbral: " + e.getMessage());
         }
     }
-
-    /**
-     * Devuelve una lista con las mayores temperaturas diarias (max(dato)) para la zona dada.
-     */
+    //--------------Crear lista con las mayores temperaturas por dia ------
     public static List<Double> obtenerTemperaturasPorDia(int idZona) {
-        String query = """
-            SELECT DATE(fecha) AS fecha, MAX(dato) AS mayorTemperatura
-            FROM HistorialSensor
-            WHERE tipo = 'temperatura' AND idZona = ?
-            GROUP BY DATE(fecha)
-            ORDER BY DATE(fecha)
-        """;
+        String query = "SELECT DATE(fecha) AS fecha, MAX(dato) AS mayorTemperatura " +
+                "FROM HistorialSensor " +
+                "WHERE tipo = 'Temperatura' AND idZona = ? " +
+                "GROUP BY DATE(fecha) " +
+                "ORDER BY DATE(fecha)";
 
         List<Double> temperaturasPorDia = new ArrayList<>();
 
         try (Connection conn = DatabaseConection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(query)) {
 
-            stmt.setInt(1, idZona);
+            stmt.setInt(1, idZona); // Set the zona parameter
+
             ResultSet rs = stmt.executeQuery();
+
             while (rs.next()) {
                 double mayorTemperatura = rs.getDouble("mayorTemperatura");
                 temperaturasPorDia.add(mayorTemperatura);
             }
+
         } catch (SQLException e) {
             System.err.println("❌ Error al obtener temperaturas por día: " + e.getMessage());
         }
+
         return temperaturasPorDia;
     }
-
-    /**
-     * Devuelve una lista con las mayores humedades diarias (max(dato)) para la zona dada.
-     */
     public static List<Double> obtenerHumedadesPorDia(int idZona) {
-        String query = """
-            SELECT DATE(fecha) AS fecha, MAX(dato) AS mayorHumedad
-            FROM HistorialSensor
-            WHERE tipo = 'humedad' AND idZona = ?
-            GROUP BY DATE(fecha)
-            ORDER BY DATE(fecha)
-        """;
+        String query = "SELECT DATE(fecha) AS fecha, MAX(dato) AS mayorHumedad " +
+                "FROM HistorialSensor " +
+                "WHERE tipo = 'humedad' AND idZona = ? " +
+                "GROUP BY DATE(fecha) " +
+                "ORDER BY DATE(fecha)";
 
         List<Double> humedadesPorDia = new ArrayList<>();
 
         try (Connection conn = DatabaseConection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(query)) {
 
-            stmt.setInt(1, idZona);
+            stmt.setInt(1, idZona); // Set the zona parameter
+
             ResultSet rs = stmt.executeQuery();
+
             while (rs.next()) {
                 double mayorHumedad = rs.getDouble("mayorHumedad");
                 humedadesPorDia.add(mayorHumedad);
             }
+
         } catch (SQLException e) {
             System.err.println("❌ Error al obtener humedades por día: " + e.getMessage());
         }
+
         return humedadesPorDia;
     }
 
-    // ------------------------------------------------------------------------
+// ------------------------------------------------------------------------
     // Métodos adicionales para “sensores disponibles/inactivos” y “últimos datos”
     // ------------------------------------------------------------------------
 
