@@ -38,6 +38,8 @@ public class DashboardCiudadanoController {
      */
     public void initialize() {
         Platform.runLater(this::updateResponsiveLayoutright);
+        // Actualizar datos al entrar
+        DatosSensoresController.getInstance().actualizarDatos();
         actualizarIndicadores();
 
         // Ajustar dinámicamente el tamaño del logo
