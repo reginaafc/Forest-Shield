@@ -45,6 +45,8 @@ public class LoginController {
     private Label lblInicioSesion;
     @FXML
     private ImageView imgUsuario;
+    @FXML
+    private ImageView logoImage;
 
 
     public void initialize() {
@@ -100,7 +102,11 @@ public class LoginController {
             backgroundImage.setFitHeight(height);
         }
 
-        ImageView logoImage = (ImageView) rootPane.lookup("#logoImage");
+        Image logo = obtenerLogoDesdeBD();
+        if (logoImage != null) {
+            logoImage.setImage(logo);
+        }
+
         logoImage.fitWidthProperty().bind(rootPane.widthProperty().multiply(0.08)); // 8% del ancho de la ventana
         logoImage.fitHeightProperty().bind(logoImage.fitWidthProperty()); // Mantener proporción
 

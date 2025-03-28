@@ -15,6 +15,9 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.util.Duration;
 
 import java.io.IOException;
 import java.util.Random;
@@ -37,6 +40,7 @@ public class DashboardAdminController {
 
     @FXML
     private Rectangle square1, square2, square3;
+    private Timeline refreshTimeline;
 
     /**
      * Inicializa el controlador.
@@ -44,7 +48,6 @@ public class DashboardAdminController {
     public void initialize() throws IOException {
         // Ejecutar actualización de layout en el hilo de la aplicación
         Platform.runLater(this::updateResponsiveLayoutright);
-        actualizarIndicadores();
 
         // Ajustar imagen de fondo
         backgroundImage.fitWidthProperty().bind(root.widthProperty());
@@ -70,11 +73,19 @@ public class DashboardAdminController {
         topBar.prefHeightProperty().bind(root.heightProperty().multiply(0.1)); // 10% de la altura
         topBar.prefWidthProperty().bind(root.widthProperty()); // 100% del ancho
 
+
+        // Actualizar datos al entrar
+        DatosSensoresController.getInstance().actualizarDatos();
+        actualizarIndicadores();
+
         // Mostrar datos del usuario logueado
         lblDatosUsuario.setText(SesionController.getUsuarioLogueado().getRol() + ": " + SesionController.getUsuarioLogueado().getNombre());
         mostrarUltimaTemperaturaadmin();
         mostrarUltimaHumedadadmin();
+
+
     }
+
 
     /**
      * Actualiza la opacidad de los rectángulos en función de las condiciones.
@@ -82,8 +93,10 @@ public class DashboardAdminController {
     public void actualizarIndicadores() {
         DatosSensoresController datosController = DatosSensoresController.getInstance(); // Utiliza el método getInstance
         // Últimos valores del guardia
-        Double humedadLimite = HistorialSensorDAO.obtenerUltimaHumedadLimite();
-        Double temperaturaLimite = HistorialSensorDAO.obtenerUltimaTemperaturaLimite();
+        int idZonaActual = UsuarioDAO.obtenerIdZonaPorUsuario(SesionController.getUsuarioLogueado().getId());
+
+        Double humedadLimite = HistorialSensorDAO.obtenerUltimaHumedadLimite(idZonaActual);
+        Double temperaturaLimite = HistorialSensorDAO.obtenerUltimaTemperaturaLimite(idZonaActual);
 
         // Últimas lecturas del sensor
         Integer ultimaTemperatura = datosController.obtenerUltimaTemperatura();
