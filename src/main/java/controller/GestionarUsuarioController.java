@@ -101,7 +101,7 @@ public class GestionarUsuarioController {
         );
 
         // Guardar usuario y asignar zona
-        UsuarioDAO.insertarUsuario(nuevoUsuario, idZona);
+        UsuarioDAO.insertarUsuario(nuevoUsuario, idZona, true);
 
         // Limpiar y recargar usuarios
         limpiarCampos();
@@ -152,11 +152,6 @@ public class GestionarUsuarioController {
         return imageView;
     }
 
-    public static void debugHash(String input) {
-        String hashed = BCrypt.hashpw(input, BCrypt.gensalt());
-        System.out.println("HASH DEBUG: " + hashed);
-        Thread.dumpStack();
-    }
 
     private void editarUsuario(Usuario usuario) {
         txtNombreUsuario.setText(usuario.getNombre());
@@ -229,41 +224,44 @@ public class GestionarUsuarioController {
     }
 
 
-    private void guardarCambiosUsuario(Usuario usuario) {
-        if (!validarCampos()) {
-            return;
-        }
+    private void guardarCambiosUsuario(Usuario usuarioAntiguo) {
+        if (!validarCampos()) return;
 
-
-        // Obtener la nueva zona seleccionada
+        // 1. Obtener la nueva zona
         int idZona = obtenerIdZonaDesdeUI(txtUbicacion.getValue());
 
-        // Actualizar usuario en la BD
-        usuario.setNombre(txtNombreUsuario.getText());
-        usuario.setEmail(txtEmailUsuario.getText());
-        String nuevaPassword = txtPasswordUsuario.getText().trim();
-        if (!nuevaPassword.isEmpty()) {
-            System.out.println("Contraseña nueva escrita por usuario: " + nuevaPassword);
-            String hashed = BCrypt.hashpw(nuevaPassword, BCrypt.gensalt());
-            System.out.println("Contraseña hasheada antes de guardar: " + hashed);
-            usuario.setPassword(hashed);
+        // 2. Eliminar usuario antiguo
+        UsuarioDAO.eliminarUsuario(usuarioAntiguo.getId());
 
+        // 3. Construir nuevo usuario con los datos actualizados
+        String nombre = txtNombreUsuario.getText();
+        String email = txtEmailUsuario.getText();
+        String rol = menuTipoUsuario.getText();
+        String password = txtPasswordUsuario.getText().trim();
+        boolean nuevaPassword = !password.isEmpty();
 
-        } else {
-            System.out.println("Reutilizando contraseña original: " + contraseñaOriginal);
-            usuario.setPassword(contraseñaOriginal);
-        }
+        String finalPassword = nuevaPassword
+                ? password  // texto plano, se hashea
+                : contraseñaOriginal; // ya hasheada
 
+        boolean debeHashearse = nuevaPassword;
 
+        Usuario nuevoUsuario = new Usuario(
+                0,
+                nombre,
+                rol,
+                email,
+                finalPassword
+        );
 
-        usuario.setRol(menuTipoUsuario.getText());
+        // 4. Insertar nuevamente
+        UsuarioDAO.insertarUsuario(nuevoUsuario, idZona, debeHashearse);
 
-        UsuarioDAO.actualizarUsuario(usuario, idZona);
-
-        // Limpiar y recargar
+        // 5. Refrescar vista
         cargarUsuarios();
         limpiarCampos();
     }
+
 
     private void limpiarCampos() {
         txtNombreUsuario.clear();

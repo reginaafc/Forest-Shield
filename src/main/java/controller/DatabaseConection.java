@@ -10,10 +10,9 @@ public class DatabaseConection {
 
     static {
         HikariConfig config = new HikariConfig();
-        // Actualización de la URL, usuario y contraseña para la BD remota
-        config.setJdbcUrl("jdbc:mariadb://195.235.211.197:3306/pii2_ForestShield?useSSL=false&serverTimezone=UTC");
-        config.setUsername("db_ASerrghini");
-        config.setPassword("22372286");
+        config.setJdbcUrl("jdbc:mariadb://195.235.211.197:3306/pii2_ForestShield");
+        config.setUsername("pii2_ForestShield");
+        config.setPassword("secure_password");
 
         // Configuración avanzada del pool de conexiones
         config.setMaximumPoolSize(15); // Máximo de 15 conexiones
@@ -30,3 +29,4 @@ public class DatabaseConection {
         return dataSource.getConnection();
     }
 }
+

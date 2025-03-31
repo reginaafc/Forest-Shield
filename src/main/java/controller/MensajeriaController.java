@@ -24,6 +24,10 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.util.Duration;
+
 public class MensajeriaController {
 
 
@@ -64,6 +68,10 @@ public class MensajeriaController {
     private Usuario usuarioSeleccionado;
     private List<Usuario> cacheUsuarios = new ArrayList<>();
 
+    private Timeline refrescoMensajes;
+    private int ultimoTamañoMensajes = 0;
+
+
 
     @FXML
     public void initialize() throws IOException {
@@ -95,8 +103,34 @@ public class MensajeriaController {
 
         // Ajuste inicial basado en el tamaño de la ventana
         adjustLayout(rootPane.getWidth(), rootPane.getHeight());
+        iniciarRefrescoAutomático();
+
 
     }
+
+    private void iniciarRefrescoAutomático() {
+        refrescoMensajes = new Timeline(
+                new KeyFrame(Duration.seconds(2), event -> {
+                    if (usuarioSeleccionado != null) {
+                        new Thread(() -> {
+                            List<Mensaje> mensajes = MensajeDAO.getHistorialMensajes(usuarioLogueado.getId(), usuarioSeleccionado.getId());
+                            if (mensajes.size() > ultimoTamañoMensajes) {
+                                List<Mensaje> nuevos = mensajes.subList(ultimoTamañoMensajes, mensajes.size());
+                                ultimoTamañoMensajes = mensajes.size();
+                                Platform.runLater(() -> {
+                                    for (Mensaje m : nuevos) {
+                                        agregarMensajeUI(m);
+                                    }
+                                });
+                            }
+                        }).start();
+                    }
+                })
+        );
+        refrescoMensajes.setCycleCount(Timeline.INDEFINITE);
+        refrescoMensajes.play();
+    }
+
 
     private void mostrarUsuarios(List<Usuario> usuarios) {
         vBox.getChildren().clear();
@@ -170,9 +204,9 @@ public class MensajeriaController {
         nombreChat.setText(usuario.getNombre());
         vBoxMensajes.getChildren().clear();
 
-        // Carga de mensajes en segundo plano para no bloquear la UI
         new Thread(() -> {
             List<Mensaje> mensajes = MensajeDAO.getHistorialMensajes(usuarioLogueado.getId(), usuario.getId());
+            ultimoTamañoMensajes = mensajes.size();
             Platform.runLater(() -> {
                 for (Mensaje mensaje : mensajes) {
                     agregarMensajeUI(mensaje);
@@ -180,8 +214,6 @@ public class MensajeriaController {
             });
         }).start();
     }
-
-
 
     public void cargarMensajesEnSegundoPlano(int idUsuario1, int idUsuario2) {
         new Thread(() -> {
@@ -218,8 +250,13 @@ public class MensajeriaController {
             Mensaje mensaje = new Mensaje(0, usuarioLogueado.getId(), usuarioSeleccionado.getId(), contenido, LocalDateTime.now());
             agregarMensajeUI(mensaje); // Agregar el mensaje de inmediato a la UI
 
-            // Guardar mensaje en la BD en un hilo separado
-            new Thread(() -> MensajeDAO.insertMensaje(mensaje)).start();
+            new Thread(() -> {
+                MensajeDAO.insertMensaje(mensaje);
+                Platform.runLater(() -> {
+                    ultimoTamañoMensajes++; // Solo si se guarda bien
+                });
+            }).start();
+
         }
     }
 

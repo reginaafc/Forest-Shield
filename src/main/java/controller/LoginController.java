@@ -6,6 +6,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
@@ -14,6 +15,10 @@ import javafx.stage.Stage;
 import javafx.scene.control.TextField;
 
 import java.io.IOException;
+import java.io.InputStream;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 
 
 public class LoginController {
@@ -40,6 +45,8 @@ public class LoginController {
     private Label lblInicioSesion;
     @FXML
     private ImageView imgUsuario;
+    @FXML
+    private ImageView logoImage;
 
 
     public void initialize() {
@@ -50,6 +57,15 @@ public class LoginController {
 
         // Ajuste inicial basado en el tamaño de la ventana
         adjustLayout(rootPane.getWidth(), rootPane.getHeight());
+
+        Image logo = obtenerLogoDesdeBD();
+        if (logo != null) {
+            ImageView logoImage = (ImageView) rootPane.lookup("#logoImage");
+            if (logoImage != null) {
+                logoImage.setImage(logo);
+            }
+        }
+
     }
 
     private void adjustLayout(double width, double height) {
@@ -86,7 +102,11 @@ public class LoginController {
             backgroundImage.setFitHeight(height);
         }
 
-        ImageView logoImage = (ImageView) rootPane.lookup("#logoImage");
+        Image logo = obtenerLogoDesdeBD();
+        if (logoImage != null) {
+            logoImage.setImage(logo);
+        }
+
         logoImage.fitWidthProperty().bind(rootPane.widthProperty().multiply(0.08)); // 8% del ancho de la ventana
         logoImage.fitHeightProperty().bind(logoImage.fitWidthProperty()); // Mantener proporción
 
@@ -128,6 +148,24 @@ public class LoginController {
         lblError.setVisible(true);
     }
 
+    private Image obtenerLogoDesdeBD() {
+        String query = "SELECT imagen FROM Imagenes WHERE nombre = 'logo'";
+
+        try (Connection conn = DatabaseConection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(query);
+             ResultSet rs = stmt.executeQuery()) {
+
+            if (rs.next()) {
+                InputStream is = rs.getBinaryStream("imagen");
+                if (is != null) {
+                    return new Image(is);
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("❌ Error al obtener el logo: " + e.getMessage());
+        }
+        return null;
+    }
 
     // Método auxiliar para determinar la pantalla según el rol del usuario
     private String determinarPantallaPorRol(String rol) {

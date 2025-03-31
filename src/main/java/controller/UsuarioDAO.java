@@ -8,13 +8,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class UsuarioDAO {
-    private static final String URL = "jdbc:mariadb://localhost:3306/forest_shield";
-    private static final String USER = "root";
-    private static final String PASSWORD = "";
-
-
     // Insertar un usuario y asignarlo a una zona (ahora directamente en la tabla Usuario)
-    public static void insertarUsuario(Usuario usuario, int idZona) {
+    public static void insertarUsuario(Usuario usuario, int idZona, boolean hashear) {
         String queryUsuario = "INSERT INTO Usuario (nombre, rol, email, password, idZona) VALUES (?, ?, ?, ?, ?)";
 
         try (Connection conn = DatabaseConection.getConnection();
@@ -28,7 +23,12 @@ public class UsuarioDAO {
             if (passwordPlano == null || passwordPlano.trim().isEmpty()) {
                 throw new IllegalArgumentException("La contraseña no puede estar vacía al insertar un nuevo usuario.");
             }
-            stmt.setString(4, BCrypt.hashpw(passwordPlano, BCrypt.gensalt()));
+            if (hashear == true) {
+                stmt.setString(4, BCrypt.hashpw(passwordPlano, BCrypt.gensalt()));
+            } else {
+                stmt.setString(4, passwordPlano);
+            }
+
 
             stmt.setInt(5, idZona);
             stmt.executeUpdate();
@@ -165,5 +165,6 @@ public class UsuarioDAO {
         }
         return -1; // Retorna -1 si no se encuentra el usuario o la zona
     }
+
 
 }

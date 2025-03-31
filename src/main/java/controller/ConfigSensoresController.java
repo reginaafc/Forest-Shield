@@ -72,8 +72,10 @@ public class ConfigSensoresController {
      * Actualiza los textos de los campos con los valores actuales de los límites.
      */
     private void updateTexto() throws IOException {
-        Double temperaturaLimite = HistorialSensorDAO.obtenerUltimaTemperaturaLimite();
-        Double humedadLimite = HistorialSensorDAO.obtenerUltimaHumedadLimite();
+        int idZonaActual = UsuarioDAO.obtenerIdZonaPorUsuario(SesionController.getUsuarioLogueado().getId());
+
+        Double temperaturaLimite = HistorialSensorDAO.obtenerUltimaTemperaturaLimite(idZonaActual);
+        Double humedadLimite = HistorialSensorDAO.obtenerUltimaHumedadLimite(idZonaActual);
 
         // Establecer los valores como texto de sugerencia en los campos
         if (temperaturaLimite != null) {
