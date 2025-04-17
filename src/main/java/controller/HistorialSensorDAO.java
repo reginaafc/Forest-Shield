@@ -403,4 +403,32 @@ public class HistorialSensorDAO {
         }
         return sensores;
     }
+    public static int obtenerDatoLlama(int idZona) {
+        String query = """
+        SELECT dato
+        FROM HistorialSensor
+        WHERE idZona = ?
+          AND tipo = 'Llama'
+        ORDER BY fecha DESC
+        LIMIT 1
+    """;
+
+        try (Connection conn = DatabaseConection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(query)) {
+
+            stmt.setInt(1, idZona);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt("dato"); // Retorna 0 o 1
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("Error obteniendo dato de llama: " + e.getMessage());
+        }
+
+        return 0; // Si no se encuentra, asumimos que no hay llama
+    }
+
+
 }

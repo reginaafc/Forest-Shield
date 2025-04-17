@@ -66,6 +66,13 @@
             <artifactId>slf4j-api</artifactId>
             <version>1.7.36</version>
         </dependency>
+        <!-- Conexion serial -->
+        <dependency>
+            <groupId>com.fazecast</groupId>
+            <artifactId>jSerialComm</artifactId>
+            <version>2.7.0</version>  <!-- O la versión más reciente -->
+        </dependency>
+
 
     </dependencies>
 

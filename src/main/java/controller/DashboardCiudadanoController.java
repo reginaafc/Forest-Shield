@@ -86,7 +86,7 @@ public class DashboardCiudadanoController {
      * Actualiza la opacidad de los rectángulos en función de las condiciones.
      */
     public void actualizarIndicadores() {
-        DatosSensoresController datosController = DatosSensoresController.getInstance(); // Utiliza el método getInstance
+        DatosSensoresController datosController = DatosSensoresController.getInstance(); // Utiliza el método getInstance()
         // Últimos valores del guardia
         int idZonaActual = UsuarioDAO.obtenerIdZonaPorUsuario(SesionController.getUsuarioLogueado().getId());
 
@@ -97,18 +97,17 @@ public class DashboardCiudadanoController {
         Integer ultimaTemperatura = datosController.obtenerUltimaTemperatura();
         Integer ultimaHumedad = datosController.obtenerUltimaHumedad();
 
-
         // Validar que no haya valores nulos
         if (temperaturaLimite == null || humedadLimite == null || ultimaTemperatura == null || ultimaHumedad == null) {
             System.err.println("Faltan datos para calcular los indicadores.");
             return;
         }
 
-        // Simular el valor del sensor de gas (true o false)
-        boolean sensorGas = new Random().nextBoolean();
+        // Obtener el dato de la llama (0 o 1)
+        int datoLlama = HistorialSensorDAO.obtenerDatoLlama(idZonaActual);
 
         Platform.runLater(() -> {
-            if (sensorGas && ultimaHumedad < humedadLimite) {
+            if (datoLlama == 1 && ultimaHumedad < humedadLimite) {
                 // Cambiar el color a un rojo translúcido
                 square1.setFill(Color.rgb(255, 0, 0, 0.8));
                 modoAlerta();
@@ -122,75 +121,84 @@ public class DashboardCiudadanoController {
         });
     }
 
+
     /**
      * Activa el modo de alerta.
      */
     private void modoAlerta() {
-        alertlabel.setOpacity(1.0); // Prender imagen de fuego
+        // Obtener el valor de la llama (0 o 1)
+        int idZonaActual = UsuarioDAO.obtenerIdZonaPorUsuario(SesionController.getUsuarioLogueado().getId());
+        int datoLlama = HistorialSensorDAO.obtenerDatoLlama(idZonaActual);
 
-        // Crear pop-up de alerta
-        StackPane popUpPane = new StackPane();
-        popUpPane.setPrefSize(400, 300);
+        // Si la llama está activa (datoLlama == 1), mostrar alerta
+        if (datoLlama == 1) {
+            alertlabel.setOpacity(1.0); // Prender imagen de fuego
 
-        // Fondo del Pop-Up
-        Rectangle fondoRectangulo = new Rectangle(400.0, 300.0);
-        fondoRectangulo.setFill(Color.WHITE);
-        fondoRectangulo.setArcWidth(20.0);
-        fondoRectangulo.setArcHeight(20.0);
-        fondoRectangulo.setEffect(new javafx.scene.effect.DropShadow(20, Color.BLACK));
+            // Crear pop-up de alerta
+            StackPane popUpPane = new StackPane();
+            popUpPane.setPrefSize(400, 300);
 
-        // Barra superior (roja, opaca)
-        Rectangle barraSuperior = new Rectangle(400.0, 50.0);
-        barraSuperior.setFill(Color.web("#a81313"));
-        barraSuperior.setTranslateY(-125.0);
+            // Fondo del Pop-Up
+            Rectangle fondoRectangulo = new Rectangle(400.0, 300.0);
+            fondoRectangulo.setFill(Color.WHITE);
+            fondoRectangulo.setArcWidth(20.0);
+            fondoRectangulo.setArcHeight(20.0);
+            fondoRectangulo.setEffect(new javafx.scene.effect.DropShadow(20, Color.BLACK));
 
-        // Imagen de alerta
-        ImageView imagenAlerta = new ImageView(new Image(getClass().getResourceAsStream("/Images/alertaAmarilla.png")));
-        imagenAlerta.setFitWidth(50.0);
-        imagenAlerta.setFitHeight(50.0);
+            // Barra superior (roja, opaca)
+            Rectangle barraSuperior = new Rectangle(400.0, 50.0);
+            barraSuperior.setFill(Color.web("#a81313"));
+            barraSuperior.setTranslateY(-125.0);
 
-        // Texto de alerta
-        Text textoAlerta = new Text("¡Peligro!");
-        textoAlerta.setFill(Color.web("#a91111"));
-        textoAlerta.setStyle("-fx-font-size: 30; -fx-font-weight: bold;");
+            // Imagen de alerta
+            ImageView imagenAlerta = new ImageView(new Image(getClass().getResourceAsStream("/Images/alertaAmarilla.png")));
+            imagenAlerta.setFitWidth(50.0);
+            imagenAlerta.setFitHeight(50.0);
 
-        // Descripción de la alerta
-        Text descripcionAlerta = new Text("Incendio en tu zona, tomar precauciones.");
-        descripcionAlerta.setStyle("-fx-font-size: 16; -fx-text-fill: #333;");
+            // Texto de alerta
+            Text textoAlerta = new Text("¡Peligro!");
+            textoAlerta.setFill(Color.web("#a91111"));
+            textoAlerta.setStyle("-fx-font-size: 30; -fx-font-weight: bold;");
 
-        // Botón de cierre
-        Label cerrarLabel = new Label("Enterad@");
-        cerrarLabel.setPadding(new javafx.geometry.Insets(10, 20, 10, 20));
-        cerrarLabel.setStyle("-fx-background-color: #A91111; -fx-border-radius: 30; -fx-background-radius: 30;");
-        cerrarLabel.setTextFill(Color.WHITE);
-        cerrarLabel.setOnMouseClicked(event -> cerrarPopUp(event, popUpPane));
+            // Descripción de la alerta
+            Text descripcionAlerta = new Text("Incendio en tu zona, tomar precauciones.");
+            descripcionAlerta.setStyle("-fx-font-size: 16; -fx-text-fill: #333;");
 
-        // Layout interno del Pop-Up
-        VBox contenidoPopUp = new VBox(20, imagenAlerta, textoAlerta, descripcionAlerta, cerrarLabel);
-        contenidoPopUp.setAlignment(Pos.CENTER);
-        contenidoPopUp.setPrefSize(400, 300);
-        contenidoPopUp.setPadding(new javafx.geometry.Insets(60, 10, 10, 10));
+            // Botón de cierre
+            Label cerrarLabel = new Label("Enterad@");
+            cerrarLabel.setPadding(new javafx.geometry.Insets(10, 20, 10, 20));
+            cerrarLabel.setStyle("-fx-background-color: #A91111; -fx-border-radius: 30; -fx-background-radius: 30;");
+            cerrarLabel.setTextFill(Color.WHITE);
+            cerrarLabel.setOnMouseClicked(event -> cerrarPopUp(event, popUpPane));
 
-        // Añadir fondo, barra roja y contenido al StackPane
-        popUpPane.getChildren().addAll(fondoRectangulo, contenidoPopUp, barraSuperior);
+            // Layout interno del Pop-Up
+            VBox contenidoPopUp = new VBox(20, imagenAlerta, textoAlerta, descripcionAlerta, cerrarLabel);
+            contenidoPopUp.setAlignment(Pos.CENTER);
+            contenidoPopUp.setPrefSize(400, 300);
+            contenidoPopUp.setPadding(new javafx.geometry.Insets(60, 10, 10, 10));
 
-        // Añadir el pop-up al root
-        root.getChildren().add(popUpPane);
+            // Añadir fondo, barra roja y contenido al StackPane
+            popUpPane.getChildren().addAll(fondoRectangulo, contenidoPopUp, barraSuperior);
 
-        // Listener para mantener el pop-up centrado
-        root.widthProperty().addListener((observable, oldValue, newValue) -> {
-            popUpPane.setLayoutX((root.getWidth() - popUpPane.getPrefWidth()) / 2);
-        });
-        root.heightProperty().addListener((observable, oldValue, newValue) -> {
-            popUpPane.setLayoutY((root.getHeight() - popUpPane.getPrefHeight()) / 2);
-        });
+            // Añadir el pop-up al root
+            root.getChildren().add(popUpPane);
 
-        // Centrar inicialmente el pop-up
-        Platform.runLater(() -> {
-            popUpPane.setLayoutX((root.getWidth() - popUpPane.getPrefWidth()) / 2);
-            popUpPane.setLayoutY((root.getHeight() - popUpPane.getPrefHeight()) / 2);
-        });
+            // Listener para mantener el pop-up centrado
+            root.widthProperty().addListener((observable, oldValue, newValue) -> {
+                popUpPane.setLayoutX((root.getWidth() - popUpPane.getPrefWidth()) / 2);
+            });
+            root.heightProperty().addListener((observable, oldValue, newValue) -> {
+                popUpPane.setLayoutY((root.getHeight() - popUpPane.getPrefHeight()) / 2);
+            });
+
+            // Centrar inicialmente el pop-up
+            Platform.runLater(() -> {
+                popUpPane.setLayoutX((root.getWidth() - popUpPane.getPrefWidth()) / 2);
+                popUpPane.setLayoutY((root.getHeight() - popUpPane.getPrefHeight()) / 2);
+            });
+        }
     }
+
 
     /**
      * Método para cerrar el Pop-Up.
