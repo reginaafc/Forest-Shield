@@ -88,8 +88,10 @@ public class DashboardCiudadanoController {
     public void actualizarIndicadores() {
         DatosSensoresController datosController = DatosSensoresController.getInstance(); // Utiliza el método getInstance
         // Últimos valores del guardia
-        Double humedadLimite = HistorialSensorDAO.obtenerUltimaHumedadLimite();
-        Double temperaturaLimite = HistorialSensorDAO.obtenerUltimaTemperaturaLimite();
+        int idZonaActual = UsuarioDAO.obtenerIdZonaPorUsuario(SesionController.getUsuarioLogueado().getId());
+
+        Double humedadLimite = HistorialSensorDAO.obtenerUltimaHumedadLimite(idZonaActual);
+        Double temperaturaLimite = HistorialSensorDAO.obtenerUltimaTemperaturaLimite(idZonaActual);
 
         // Últimas lecturas del sensor
         Integer ultimaTemperatura = datosController.obtenerUltimaTemperatura();

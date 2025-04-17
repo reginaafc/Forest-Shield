@@ -11,6 +11,7 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import model.Usuario;
+import org.mindrot.jbcrypt.BCrypt;
 
 import java.io.IOException;
 
@@ -123,17 +124,18 @@ public class RegisterController {
                 return;
             }
 
-            // Crear nuevo usuario sin la zona, ya que la zona se manejará por separado
             Usuario nuevoUsuario = new Usuario(
-                    0,  // ID auto-generado
+                    0,
                     txtNombre.getText(),
-                    "Ciudadano",  // Rol por defecto
+                    "Ciudadano",
                     txtEmail.getText(),
-                    txtPassword.getText()
+                    txtPassword.getText() // ← sin hashear
             );
 
+
+
             // Guardar el usuario en la base de datos
-            UsuarioDAO.insertarUsuario(nuevoUsuario, idZona);
+            UsuarioDAO.insertarUsuario(nuevoUsuario, idZona, true);
 
             System.out.println("Usuario registrado con éxito.");
 

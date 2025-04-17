@@ -16,6 +16,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import model.Usuario;
+import org.mindrot.jbcrypt.BCrypt;
 
 import java.io.IOException;
 import java.util.List;
@@ -47,6 +48,8 @@ public class GestionarUsuarioController {
     private VBox topBar, sideBar;
     @FXML
     private ComboBox<String> txtUbicacion;
+    private String contraseñaOriginal;
+
 
 
     public void initialize() throws IOException {
@@ -98,7 +101,7 @@ public class GestionarUsuarioController {
         );
 
         // Guardar usuario y asignar zona
-        UsuarioDAO.insertarUsuario(nuevoUsuario, idZona);
+        UsuarioDAO.insertarUsuario(nuevoUsuario, idZona, true);
 
         // Limpiar y recargar usuarios
         limpiarCampos();
@@ -149,13 +152,19 @@ public class GestionarUsuarioController {
         return imageView;
     }
 
+
     private void editarUsuario(Usuario usuario) {
         txtNombreUsuario.setText(usuario.getNombre());
         txtEmailUsuario.setText(usuario.getEmail());
-        txtPasswordUsuario.setText(usuario.getPassword());
+        txtPasswordUsuario.setText("");
         menuTipoUsuario.setText(usuario.getRol());
 
-        // Obtener el nombre de la zona a partir del ID
+        // Guardar la contraseña original para reutilizarla si no se cambia
+        this.contraseñaOriginal = usuario.getPassword();
+        System.out.println("Contraseña original cargada desde el usuario: " + this.contraseñaOriginal);
+
+
+        // Obtener la zona
         String nombreZona = ZonaDAO.obtenerNombreZonaPorId(usuario.getIdZona());
         txtUbicacion.setValue(nombreZona);
 
@@ -164,9 +173,10 @@ public class GestionarUsuarioController {
         btnCrearUsuario.setOnAction(event -> {
             guardarCambiosUsuario(usuario);
         });
-        // MUESTRA el botón "Back" porque ahora estamos en modo edición
+
         btnBack.setVisible(true);
     }
+
 
     private void eliminarUsuario(Usuario usuario) {
         UsuarioDAO.eliminarUsuario(usuario.getId());
@@ -189,10 +199,6 @@ public class GestionarUsuarioController {
         menuTipoUsuario.setText("Tipo de usuario");
         txtUbicacion.getSelectionModel().clearSelection();
         txtUbicacion.setPromptText("Provincia");
-
-        // Cambia el botón de "Guardar" a "Crear"
-        btnGuardarUsuario.setText("Crear");
-        btnGuardarUsuario.setOnAction(evento -> handleCrearUsuario()); // Restablece la función original
     }
 
 
@@ -218,28 +224,44 @@ public class GestionarUsuarioController {
     }
 
 
+    private void guardarCambiosUsuario(Usuario usuarioAntiguo) {
+        if (!validarCampos()) return;
 
-
-    private void guardarCambiosUsuario(Usuario usuario) {
-        if (!validarCampos()) {
-            return;
-        }
-
-        // Obtener la nueva zona seleccionada
+        // 1. Obtener la nueva zona
         int idZona = obtenerIdZonaDesdeUI(txtUbicacion.getValue());
 
-        // Actualizar usuario en la BD
-        usuario.setNombre(txtNombreUsuario.getText());
-        usuario.setEmail(txtEmailUsuario.getText());
-        usuario.setPassword(txtPasswordUsuario.getText());
-        usuario.setRol(menuTipoUsuario.getText());
+        // 2. Eliminar usuario antiguo
+        UsuarioDAO.eliminarUsuario(usuarioAntiguo.getId());
 
-        UsuarioDAO.actualizarUsuario(usuario, idZona);
+        // 3. Construir nuevo usuario con los datos actualizados
+        String nombre = txtNombreUsuario.getText();
+        String email = txtEmailUsuario.getText();
+        String rol = menuTipoUsuario.getText();
+        String password = txtPasswordUsuario.getText().trim();
+        boolean nuevaPassword = !password.isEmpty();
 
-        // Limpiar y recargar
+        String finalPassword = nuevaPassword
+                ? password  // texto plano, se hashea
+                : contraseñaOriginal; // ya hasheada
+
+        boolean debeHashearse = nuevaPassword;
+
+        Usuario nuevoUsuario = new Usuario(
+                0,
+                nombre,
+                rol,
+                email,
+                finalPassword
+        );
+
+        // 4. Insertar nuevamente
+        UsuarioDAO.insertarUsuario(nuevoUsuario, idZona, debeHashearse);
+
+        // 5. Refrescar vista
         cargarUsuarios();
         limpiarCampos();
     }
+
 
     private void limpiarCampos() {
         txtNombreUsuario.clear();
@@ -280,16 +302,21 @@ public class GestionarUsuarioController {
             txtNombreUsuario.requestFocus();
             return false;
         }
-        if (txtPasswordUsuario.getText().trim().isEmpty()) {
+
+        // Solo validar la contraseña si estás creando un usuario
+        boolean esModoCreacion = btnCrearUsuario.getText().equals("Crear");
+        if (esModoCreacion && txtPasswordUsuario.getText().trim().isEmpty()) {
             mostrarAlerta("Error: El campo Contraseña está vacío.");
             txtPasswordUsuario.requestFocus();
             return false;
         }
+
         if (menuTipoUsuario.getText().equals("Tipo de usuario")) {
             mostrarAlerta("Error: Seleccione un tipo de usuario.");
             menuTipoUsuario.requestFocus();
             return false;
         }
+
         if (txtEmailUsuario.getText().trim().isEmpty()) {
             mostrarAlerta("Error: El campo Email está vacío.");
             txtEmailUsuario.requestFocus();
@@ -298,6 +325,7 @@ public class GestionarUsuarioController {
 
         return true;
     }
+
 
     public void navegar(MouseEvent event) {
         ImageView selectedImageView = (ImageView) event.getSource();

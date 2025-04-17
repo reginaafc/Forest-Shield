@@ -10,9 +10,9 @@ public class DatabaseConection {
 
     static {
         HikariConfig config = new HikariConfig();
-        config.setJdbcUrl("jdbc:mariadb://localhost:3306/forest_shield");
-        config.setUsername("root");
-        config.setPassword("123456");
+        config.setJdbcUrl("jdbc:mariadb://195.235.211.197:3306/pii2_ForestShield");
+        config.setUsername("pii2_ForestShield");
+        config.setPassword("secure_password");
 
         // Configuración avanzada del pool de conexiones
         config.setMaximumPoolSize(15); // Máximo de 15 conexiones
@@ -29,4 +29,3 @@ public class DatabaseConection {
         return dataSource.getConnection();
     }
 }
-

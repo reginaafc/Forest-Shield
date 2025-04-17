@@ -102,7 +102,7 @@
                      </image>
                   </ImageView>
                </graphic>
-               </Button>
+            </Button>
             <Label fx:id="lblCrearUsuario" text="Crear nuevo usuario" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
             <TextField fx:id="txtNombreUsuario" promptText="Nombre"
                        style="-fx-background-radius: 30; -fx-background-color: #D9D9D9;" />
@@ -114,7 +114,7 @@
                         prefWidth="200">
                <items>
                   <MenuItem mnemonicParsing="false" onAction="#seleccionarRol" text="CIUDADANO" />
-                  <MenuItem mnemonicParsing="false" onAction="#seleccionarRol" text="GUARIA" />
+                  <MenuItem mnemonicParsing="false" onAction="#seleccionarRol" text="GUARDIA" />
                   <MenuItem mnemonicParsing="false" onAction="#seleccionarRol" text="ADMIN" />
                </items>
             </MenuButton>
