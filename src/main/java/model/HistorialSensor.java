@@ -93,4 +93,8 @@ public class HistorialSensor {
                 ", fecha='" + fecha + '\'' +
                 '}';
     }
+
+    public double getValor() {
+        return dato;
+    }
 }
