@@ -139,4 +139,3 @@ public class ConfigSensoresController {
         new PantallasController().regresar((Stage) imvwRegresar.getScene().getWindow());
     }
 }
-2
