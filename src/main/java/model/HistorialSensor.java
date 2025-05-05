@@ -95,6 +95,6 @@ public class HistorialSensor {
     }
 
     public double getValor() {
-        return dato;    
+        return dato;
     }
 }

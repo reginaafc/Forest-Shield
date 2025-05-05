@@ -11,7 +11,6 @@ import model.HistorialSensor;
 import model.Usuario;
 
 import java.io.IOException;
-import java.time.LocalDateTime;
 import java.util.List;
 
 /**
@@ -19,12 +18,12 @@ import java.util.List;
  * con opción de auto-ajustar umbrales usando un algoritmo de optimización.
  */
 public class ConfigSensoresController {
-    @FXML private VBox        mainVBox;
-    @FXML private AnchorPane  root, rootPane;
-    @FXML private TextField   txtTemperatura, txtHumedad;
-    @FXML private Label       lblMensajeConfirmacion;
-    @FXML private ImageView   imvwRegresar;
-    @FXML private Button      btnAceptar, btnAutoAjuste;
+    @FXML private VBox       mainVBox;
+    @FXML private AnchorPane root, rootPane;
+    @FXML private TextField  txtTemperatura, txtHumedad;
+    @FXML private Label      lblMensajeConfirmacion;
+    @FXML private ImageView  imvwRegresar;
+    @FXML private Button     btnAceptar, btnAutoAjuste;
 
     @FXML
     public void initialize() throws IOException {
@@ -81,11 +80,14 @@ public class ConfigSensoresController {
             double limHum  = Double.parseDouble(txtHumedad.getText());
             int idZona = SesionController.getUsuarioLogueado().getIdZona();
             if (idZona == -1) throw new IllegalStateException("Usuario sin zona asignada");
+
             HistorialSensorDAO.actualizarUmbral(idZona, "Temperatura", limTemp);
             HistorialSensorDAO.actualizarUmbral(idZona, "Humedad",    limHum);
+
             lblMensajeConfirmacion.setText("✅ Umbrales guardados correctamente");
             lblMensajeConfirmacion.setTextFill(javafx.scene.paint.Color.GREEN);
             lblMensajeConfirmacion.setVisible(true);
+
         } catch (Exception e) {
             lblMensajeConfirmacion.setText("⚠️ Valores inválidos o zona no asignada.");
             lblMensajeConfirmacion.setTextFill(javafx.scene.paint.Color.RED);
@@ -98,23 +100,33 @@ public class ConfigSensoresController {
         try {
             int idZona = SesionController.getUsuarioLogueado().getIdZona();
             if (idZona == -1) throw new IllegalStateException("Usuario sin zona");
+
             // Obtener datos históricos
             List<HistorialSensor> datosTemp = HistorialSensorDAO.obtenerHistorialPorZonaYTipo(idZona, "temperatura");
             List<HistorialSensor> datosHum  = HistorialSensorDAO.obtenerHistorialPorZonaYTipo(idZona, "humedad");
+
             // Calcular umbrales óptimos
             UmbralOptimizer opt = new UmbralOptimizer();
             double umbralTemp = opt.findOptimalThreshold(datosTemp);
             double umbralHum  = opt.findOptimalThreshold(datosHum);
+
+            // Formatear con puntos en lugar de comas
+            String txtTemp = String.format("%.2f", umbralTemp).replace(',', '.');
+            String txtHum  = String.format("%.2f", umbralHum).replace(',', '.');
+
             // Actualizar campos y BD
-            txtTemperatura.setText(String.format("%.2f", umbralTemp));
-            txtHumedad.setText(   String.format("%.2f", umbralHum));
+            txtTemperatura.setText(txtTemp);
+            txtHumedad   .setText(txtHum);
+
             HistorialSensorDAO.actualizarUmbral(idZona, "Temperatura", umbralTemp);
             HistorialSensorDAO.actualizarUmbral(idZona, "Humedad",    umbralHum);
+
             lblMensajeConfirmacion.setText(
-                    String.format("✅ Umbrales optimizados: Temp=%.2f°C, Hum=%.2f%%", umbralTemp, umbralHum)
+                    "✅ Umbrales optimizados: Temp=" + txtTemp + "°C, Hum=" + txtHum + "%"
             );
             lblMensajeConfirmacion.setTextFill(javafx.scene.paint.Color.GREEN);
             lblMensajeConfirmacion.setVisible(true);
+
         } catch (Exception e) {
             lblMensajeConfirmacion.setText("⚠️ Error optimizando umbrales.");
             lblMensajeConfirmacion.setTextFill(javafx.scene.paint.Color.RED);
@@ -127,3 +139,4 @@ public class ConfigSensoresController {
         new PantallasController().regresar((Stage) imvwRegresar.getScene().getWindow());
     }
 }
+2

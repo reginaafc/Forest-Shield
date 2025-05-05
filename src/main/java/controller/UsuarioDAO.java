@@ -72,23 +72,76 @@ public class UsuarioDAO {
         return usuarios;
     }
 
-
-    // Eliminar usuario
-    public static void eliminarUsuario(int id) {
-        String queryUsuario = "DELETE FROM Usuario WHERE ID = ?";
+    public static Usuario obtenerUsuarioPorId(int id) {
+        String query = "SELECT * FROM Usuario WHERE ID = ?";
 
         try (Connection conn = DatabaseConection.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(queryUsuario)) {
+             PreparedStatement stmt = conn.prepareStatement(query)) {
 
-            // Eliminar usuario
             stmt.setInt(1, id);
-            stmt.executeUpdate();
+            ResultSet rs = stmt.executeQuery();
 
-            System.out.println("Usuario eliminado correctamente.");
+            if (rs.next()) {
+                return new Usuario(
+                        rs.getInt("ID"),
+                        rs.getString("nombre"),
+                        rs.getString("rol"),
+                        rs.getString("email"),
+                        rs.getString("password"),
+                        rs.getInt("idZona")
+                );
+            }
         } catch (SQLException e) {
-            System.err.println("Error al eliminar usuario: " + e.getMessage());
+            System.err.println("Error al obtener usuario por ID: " + e.getMessage());
+        }
+
+        return null;
+    }
+
+    // Eliminar usuario
+    public static boolean eliminarUsuario(int id) {
+        // Verificar existencia del usuario
+        Usuario usuario = obtenerUsuarioPorId(id);
+        if (usuario == null) {
+            System.err.println("El usuario con ID " + id + " no existe.");
+            return false;
+        }
+
+        String eliminarMensajes = "DELETE FROM Chatea WHERE ID_emisor = ? OR ID_receptor = ?";
+        String eliminarUsuario = "DELETE FROM Usuario WHERE ID = ?";
+
+        try (Connection conn = DatabaseConection.getConnection()) {
+            conn.setAutoCommit(false);  // Inicia transacción
+
+            try (
+                    PreparedStatement stmtMensajes = conn.prepareStatement(eliminarMensajes);
+                    PreparedStatement stmtUsuario = conn.prepareStatement(eliminarUsuario)
+            ) {
+                // 1. Eliminar mensajes asociados
+                stmtMensajes.setInt(1, id);
+                stmtMensajes.setInt(2, id);
+                stmtMensajes.executeUpdate();
+
+                // 2. Eliminar usuario
+                stmtUsuario.setInt(1, id);
+                int filasAfectadas = stmtUsuario.executeUpdate();
+
+                conn.commit(); // Confirmar cambios
+                System.out.println("Usuario eliminado correctamente.");
+                return filasAfectadas > 0;
+
+            } catch (SQLException e) {
+                conn.rollback();  // Revertir si algo falla
+                System.err.println("Error durante la eliminación, se revirtió la transacción: " + e.getMessage());
+                return false;
+            }
+
+        } catch (SQLException e) {
+            System.err.println("Error general al eliminar usuario: " + e.getMessage());
+            return false;
         }
     }
+
 
     // Actualizar usuario
     public static void actualizarUsuario(Usuario usuario, int idZona) {
