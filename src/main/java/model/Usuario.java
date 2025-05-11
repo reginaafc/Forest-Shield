@@ -18,7 +18,7 @@ public class Usuario {
         this.nombre = nombre;
         this.rol = rol;
         this.email = email;
-        this.password = password; // 🔥 Ya está hasheada en la BD, no la vuelvas a encriptar
+        this.password = password; //
         this.idZona = idZona;
     }
 
@@ -31,7 +31,7 @@ public class Usuario {
         this.idZona = -1;  // Valor por defecto indicando que no tiene zona asignada
     }
 
-    // 🔐 Método para encriptar contraseñas con BCrypt
+    // Método para encriptar contraseñas con BCrypt
     private String hashPassword(String password) {
         return BCrypt.hashpw(password, BCrypt.gensalt());
     }
@@ -52,8 +52,8 @@ public class Usuario {
 
 
 
-    public String getPassword() { return password; } // ⚠️ No exponer contraseñas reales
-    public void setPassword(String password) { this.password = hashPassword(password); } // Encriptar siempre
+    public String getPassword() { return password; } //
+    public void setPassword(String password) { this.password = hashPassword(password); }
 
 
     // Getters y Setters

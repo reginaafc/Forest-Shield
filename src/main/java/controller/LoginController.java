@@ -107,8 +107,8 @@ public class LoginController {
             logoImage.setImage(logo);
         }
 
-        logoImage.fitWidthProperty().bind(rootPane.widthProperty().multiply(0.08)); // 8% del ancho de la ventana
-        logoImage.fitHeightProperty().bind(logoImage.fitWidthProperty()); // Mantener proporción
+        logoImage.fitWidthProperty().bind(rootPane.widthProperty().multiply(0.08));
+        logoImage.fitHeightProperty().bind(logoImage.fitWidthProperty());
 
     }
 
@@ -116,7 +116,7 @@ public class LoginController {
         String emailIngresado = txtEmail.getText().trim();
         String passwordIngresada = txtPassword.getText().trim();
 
-        lblError.setVisible(false); // 🔥 Ocultar el mensaje antes de validar
+        lblError.setVisible(false); //
 
         if (emailIngresado.isEmpty() || passwordIngresada.isEmpty()) {
             lblError.setText("Por favor, completa todos los campos.");
@@ -139,7 +139,7 @@ public class LoginController {
                     Stage stage = (Stage) txtEmail.getScene().getWindow();
                     pc.navegar(fxmlFile, stage);
                 }
-                return; // 🔥 Si entra aquí, evitamos que muestre el mensaje de error
+                return;
             }
         }
 

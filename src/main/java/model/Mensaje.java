@@ -3,9 +3,9 @@ package model;
 import java.time.LocalDateTime;
 
 public class Mensaje {
-    private int idMensaje; // Cambiado de String a int
-    private int remitente; // Cambiado de String a int (ID de Usuario)
-    private int destinatario; // Cambiado de String a int (ID de Usuario)
+    private int idMensaje;
+    private int remitente;
+    private int destinatario;
     private String contenido;
     private LocalDateTime fechaEnvio;
 

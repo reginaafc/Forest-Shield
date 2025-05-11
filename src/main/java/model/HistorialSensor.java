@@ -79,8 +79,7 @@ public class HistorialSensor {
         this.fecha = fecha;
     }
 
-
-    // Sobrescribir toString para facilitar la impresión
+    
     @Override
     public String toString() {
         return "HistorialSensor{" +

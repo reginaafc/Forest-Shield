@@ -15,12 +15,12 @@ public class DatabaseConection {
         config.setPassword("secure_password");
 
         // Configuración avanzada del pool de conexiones
-        config.setMaximumPoolSize(15); // Máximo de 15 conexiones
-        config.setMinimumIdle(3); // Mínimo de 3 conexiones activas
-        config.setIdleTimeout(30000); // Tiempo antes de cerrar conexiones inactivas (30s)
-        config.setConnectionTimeout(20000); // Máximo de espera para una conexión (20s)
-        config.setMaxLifetime(600000); // Vida útil de cada conexión (10 min)
-        config.setLeakDetectionThreshold(15000); // Detección de conexiones no cerradas (15s)
+        config.setMaximumPoolSize(15);
+        config.setMinimumIdle(3);
+        config.setIdleTimeout(30000);
+        config.setConnectionTimeout(20000);
+        config.setMaxLifetime(600000);
+        config.setLeakDetectionThreshold(15000);
 
         dataSource = new HikariDataSource(config);
     }

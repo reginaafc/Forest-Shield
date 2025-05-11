@@ -37,9 +37,9 @@ public class GestionarUsuarioController {
     @FXML
     private VBox vboxUsuarios;
     @FXML
-    private VBox vboxEditarUsuario; // Rectángulo de "Editar usuario"
+    private VBox vboxEditarUsuario;
     @FXML
-    private Button btnBack; // Botón de retroceso
+    private Button btnBack;
     @FXML
     private Button btnGuardarUsuario;
     @FXML
@@ -62,11 +62,11 @@ public class GestionarUsuarioController {
         cargarUsuarios();
         Platform.runLater(() -> txtNombreUsuario.getParent().requestFocus());
         // Ajusta dinámicamente la altura y el ancho de la barra top-barra
-        topBar.prefHeightProperty().bind(rootPane.heightProperty().multiply(0.1)); // 10% de la altura
-        topBar.prefWidthProperty().bind(rootPane.widthProperty()); // 100% del ancho
+        topBar.prefHeightProperty().bind(rootPane.heightProperty().multiply(0.1));
+        topBar.prefWidthProperty().bind(rootPane.widthProperty());
         // Ajusta dinámicamente el ancho y la altura de la barra lateral
-        sideBar.prefWidthProperty().bind(rootPane.widthProperty().multiply(0.07)); // 20% del ancho
-        sideBar.prefHeightProperty().bind(rootPane.heightProperty()); // 100% de la altura
+        sideBar.prefWidthProperty().bind(rootPane.widthProperty().multiply(0.07));
+        sideBar.prefHeightProperty().bind(rootPane.heightProperty());
         txtUbicacion.setPromptText("Provincia");
     }
 
@@ -186,7 +186,6 @@ public class GestionarUsuarioController {
 
     @FXML
     private void volver(MouseEvent event) {
-        // 🔥 Asegurar que el botón Back se oculte al volver al estado inicial
         btnBack.setVisible(false);
 
         // Cambia el título a "Crear nuevo usuario"
@@ -227,13 +226,13 @@ public class GestionarUsuarioController {
     private void guardarCambiosUsuario(Usuario usuarioAntiguo) {
         if (!validarCampos()) return;
 
-        // 1. Obtener la nueva zona
+        // Obtener la nueva zona
         int idZona = obtenerIdZonaDesdeUI(txtUbicacion.getValue());
 
-        // 2. Eliminar usuario antiguo
+        // Eliminar usuario antiguo
         UsuarioDAO.eliminarUsuario(usuarioAntiguo.getId());
 
-        // 3. Construir nuevo usuario con los datos actualizados
+        // Construir nuevo usuario con los datos actualizados
         String nombre = txtNombreUsuario.getText();
         String email = txtEmailUsuario.getText();
         String rol = menuTipoUsuario.getText();
@@ -254,10 +253,10 @@ public class GestionarUsuarioController {
                 finalPassword
         );
 
-        // 4. Insertar nuevamente
+        // Insertar nuevamente
         UsuarioDAO.insertarUsuario(nuevoUsuario, idZona, debeHashearse);
 
-        // 5. Refrescar vista
+        // Refrescar vista
         cargarUsuarios();
         limpiarCampos();
     }
